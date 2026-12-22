@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Kyodai Dokumushi" nameDescription="a kyodai dokumushi" race="blood" experience="8200"
+  speed="510" manacost="3500">
+  <health now="2600" max="2600" />
+  <look type="211" corpse="2864" />
+  <targetchange interval="2000" chance="1" />
+  <strategy attack="100" defense="0" />
+  <flags>
+    <flag summonable="1" />
+    <flag attackable="1" />
+    <flag hostile="1" />
+    <flag illusionable="1" />
+    <flag convinceable="1" />
+    <flag pushable="0" />
+    <flag canpushitems="1" />
+    <flag canpushcreatures="1" />
+    <flag targetdistance="0" />
+    <flag staticattack="90" />
+    <flag runonhealth="0" />
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" skill="54" attack="56" />
+    <attack name="insect poison one" interval="1500" chance="8" range="1" />
+    <attack name="doku insect poison" interval="1500" chance="15" range="3" min="-100" max="-180" />
+  </attacks>
+  <defenses armor="15" defense="20" />
+  <elements>
+    <element firePercent="120" />
+  </elements>
+  <voices interval="5000" chance="12">
+    <voice sentence="GRRRRZZZZRRRR!" />
+    <voice sentence="CRACK! CLICK!" />
+    <voice sentence="BZZZZZZZZT!" />
+    <voice sentence="ZRRRRR-K-RRRRR!" />
+    <voice sentence="Fissssss..." />
+  </voices>
+  <loot>
+    <item id="2148" countmax="90" chance1="70000" chancemax="0" />
+    <item id="2148" countmax="98" chance1="74000" chancemax="0" />
+    <item id="2148" countmax="100" chance1="62000" chancemax="0" />
+    <item id="2148" countmax="86" chance1="64000" chancemax="0" />
+    <item id="2148" countmax="100" chance1="62000" chancemax="0" />
+    <item id="2148" countmax="100" chance1="88000" chancemax="0" />
+    <item id="2422" chance1="600" chancemax="0" />
+    <item id="2488" chance1="500" chancemax="0" />
+    <item id="5910" countmax="3" chance1="2000" chancemax="0" />
+  </loot>
+  <script>
+    <event name="mkillm" />
+  </script>
+</monster>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Dokumushi" nameDescription="a dokumushi" race="blood" experience="2800" speed="305"
+  manacost="1800">
+  <health now="950" max="950" />
+  <look type="51" corpse="6016" />
+  <targetchange interval="5000" chance="8" />
+  <strategy attack="100" defense="0" />
+  <flags>
+    <flag summonable="1" />
+    <flag attackable="1" />
+    <flag hostile="1" />
+    <flag illusionable="1" />
+    <flag convinceable="1" />
+    <flag pushable="0" />
+    <flag canpushitems="1" />
+    <flag canpushcreatures="1" />
+    <flag targetdistance="0" />
+    <flag staticattack="90" />
+    <flag runonhealth="0" />
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" skill="40" attack="42" />
+    <attack name="insect poison one" interval="1500" chance="5" range="1" />
+  </attacks>
+  <defenses armor="10" defense="15" />
+  <elements>
+    <element firePercent="120" />
+  </elements>
+  <voices interval="5000" chance="10">
+    <voice sentence="ZzzZzzrrr..." />
+    <voice sentence="Click! Click!" />
+    <voice sentence="Bzzzz..." />
+    <voice sentence="Sssshhh..." />
+  </voices>
+  <loot>
+    <item id="2148" countmax="80" chance1="40000" chancemax="0" />
+    <item id="2148" countmax="78" chance1="44000" chancemax="0" />
+    <item id="2148" countmax="100" chance1="42000" chancemax="0" />
+    <item id="2148" countmax="36" chance1="44000" chancemax="0" />
+    <item id="2422" chance1="300" chancemax="0" />
+    <item id="2488" chance1="100" chancemax="0" />
+    <item id="5910" countmax="1" chance1="1000" chancemax="0" />
+  </loot>
+  <script>
+    <event name="mkillm" />
+  </script>
+</monster>

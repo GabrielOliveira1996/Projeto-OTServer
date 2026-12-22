@@ -1,0 +1,105 @@
+HealthOverlay < UIWidget
+  anchors.fill: parent
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: healthCircle
+    image-source: /images/game/circle/left_empty
+    size: 63 208
+    anchors.right: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 60
+    phantom: true
+    opacity: 0.2
+
+  UIWidget
+    id: healthCircleFront
+    image-source: /images/game/circle/left_full
+    size: 63 208
+    anchors.fill: healthCircle
+    phantom: true
+    opacity: 0.4
+
+  UIWidget
+    id: manaCircle
+    image-source: /images/game/circle/right_empty
+    size: 63 208
+    anchors.left: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 60
+    phantom: true
+    opacity: 0.2
+
+  UIWidget
+    id: manaCircleFront
+    image-source: /images/game/circle/right_full
+    size: 63 208
+    anchors.fill: manaCircle
+    phantom: true
+    opacity: 0.4
+
+UIWidget
+  id: healthInfoWindow
+  size: 290 122
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 18
+  margin-left: 14
+  phantom: true
+  visible: false
+
+  Panel
+    id: cardBackground
+    anchors.fill: parent
+    background-color: #101722ee
+    border-width: 1
+    border-color: #35465c
+    phantom: true
+
+  Label
+    id: playerName
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 8
+    margin-left: 10
+    font: verdana-11px-rounded
+    color: #FFFFFF
+    text-auto-resize: true
+    phantom: true
+
+  ProgressBar
+    id: healthBar
+    background-color: #ff0000
+    anchors.top: playerName.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 16
+    margin: 4 10 0 10
+
+  ProgressBar
+    id: manaBar
+    background-color: #0000ff
+    anchors.top: healthBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 16
+    margin: 4 10 0 10
+
+  ProgressBar
+    id: soulBar
+    background-color: #00a71c
+    anchors.top: manaBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 12
+    margin: 4 10 0 10
+
+  UIWidget
+    id: conditionPanel
+    layout: horizontalBox
+    anchors.top: soulBar.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 3 10 0 10
+    height: 20

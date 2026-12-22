@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<monsters>
+
+    <monster name="Xp" file="xp.xml" />
+
+    <monster name="Mushi Bunshin" file="bunshins/shino/mushi_bunshin.xml" />
+
+    <monster name="Akamaru" file="akamaru/akamaru.xml" />
+
+    <!-- Kurois -->
+    <monster name="Kuroi Warfan" file="kuroi/kuroi_warfan.xml" />
+    <monster name="Kuroi Warlord" file="kuroi/kuroi_warlord.xml" />
+    <monster name="Kuroi Infiltrator" file="kuroi/kuroi_infiltrator.xml" />
+    <monster name="Kuroi Scout" file="kuroi/kuroi_scout.xml" />
+    <monster name="Kuroi Ascendant" file="kuroi/kuroi_ascendant.xml" />
+
+    <!-- Naruto Bunshins -->
+    <monster name="Bunshin Meditate" file="bunshins/naruto/1.bunshin_meditate.xml" />
+    <monster name="1Bunshin" file="bunshins/naruto/1.bunshin.xml" />
+    <monster name="2Bunshin" file="bunshins/naruto/2.bunshin.xml" />
+    <monster name="3Bunshin" file="bunshins/naruto/3.bunshin.xml" />
+    <monster name="4Bunshin" file="bunshins/naruto/4.bunshin.xml" />
+    <monster name="5Bunshin" file="bunshins/naruto/5.bunshin.xml" />
+    <monster name="6Bunshin" file="bunshins/naruto/6.bunshin.xml" />
+    <monster name="7Bunshin" file="bunshins/naruto/7.bunshin.xml" />
+    <monster name="8Bunshin" file="bunshins/naruto/8.bunshin.xml" />
+    <monster name="9Bunshin" file="bunshins/naruto/9.bunshin.xml" />
+    <monster name="10Bunshin" file="bunshins/naruto/10.bunshin.xml" />
+
+    <!-- Pets -->
+    <monster name="Gamakichi" file="pets/gamakichi.xml" />
+    <monster name="Katsuyo" file="pets/katsuyo.xml" />
+
+    <!-- Sagas -->
+
+    <!-- Monstros adicionais de saga -->
+    <monster name="Kakashi Bunshin" file="sagas/1.introduction/3.kakashi_bunshin.xml" />
+    <monster name="Zabuza Bunshin" file="sagas/2.road_to_waves/2.zabuza_bunshin.xml" />
+    <monster name="Haku Bunshin" file="sagas/3.the_battle_on_the_bridge/2.haku_bunshin.xml" />
+    <monster name="Haku Glass" file="sagas/3.the_battle_on_the_bridge/2.haku_glass.xml" />
+
+    <!-- Monstros auxiliares de saga -->
+    <monster name="Failed Bunshin" file="sagas/helper_monsters/1.failed_bunshin.xml" />
+    <monster name="Iruka Protectors" file="sagas/helper_monsters/2.iruka_protectors.xml" />
+    <monster name="Konohamaru" file="sagas/helper_monsters/3.konohamaru.xml" />
+    <monster name="Tazuna" file="sagas/helper_monsters/4.tazuna.xml" />
+
+    <!-- Introduction -->
+    <monster name="Mizuki" file="sagas/1.introduction/1.mizuki.xml" />
+    <monster name="Ebisu" file="sagas/1.introduction/2.ebisu.xml" />
+
+    <!-- O caminho para as ondas (Escolta de Tazuna) -->
+    <monster name="Gozu" file="sagas/2.road_to_waves/1.gozu.xml" />
+    <monster name="Meizu" file="sagas/2.road_to_waves/1.meizu.xml" />
+    <monster name="Zabuza Momochi [Hidden Mist]" file="sagas/2.road_to_waves/2.zabuza.xml" />
+
+    <!-- A batalha na ponto (Final do arco das ondas) -->
+    <monster name="Zabuza Momochi [The Final Mist]"
+        file="sagas/3.the_battle_on_the_bridge/1.zabuza.xml" />
+    <monster name="Haku" file="sagas/3.the_battle_on_the_bridge/2.haku.xml" />
+
+    <!-- A floresta da morte -->
+    <monster name="Orochimaru" file="sagas/6.orochimaru.xml" />
+    <monster name="Kimimaru Cursed" file="sagas/kimimaru cursed.xml" />
+    <monster name="Kimimaru" file="sagas/kimimaru.xml" />
+    <monster name="Doki" file="sagas/doki.xml" />
+    <monster name="Tayuya Cursed" file="sagas/tayuya cursed.xml" />
+    <monster name="Tayuya" file="sagas/tayuya.xml" />
+    <monster name="Sakon And Ukon Cursed" file="sagas/sakon and ukon cursed.xml" />
+    <monster name="Sakon And Ukon" file="sagas/sakon and ukon.xml" />
+    <monster name="Spider" file="sagas/spider.xml" />
+    <monster name="Kidomaru Cursed" file="sagas/kidomaru cursed.xml" />
+    <monster name="Kidomaru" file="sagas/kidomaru.xml" />
+    <monster name="Jiroubou Cursed" file="sagas/jiroubou cursed.xml" />
+    <monster name="Jiroubou" file="sagas/jiroubou.xml" />
+    <monster name="Sasuke" file="sagas/sasuke.xml" />
+    <monster name="Kabuto" file="sagas/kabuto.xml" />
+    <monster name="Gaara" file="sagas/gaara.xml" />
+    <monster name="Shukaku One" file="sagas/shukaku one.xml" />
+    <monster name="Shukaku Two" file="sagas/shukaku two.xml" />
+    <monster name="Temari" file="sagas/temari.xml" />
+    <monster name="Kuroari" file="sagas/kuroari.xml" />
+    <monster name="Karasu" file="sagas/karasu.xml" />
+    <monster name="Kankuro" file="sagas/kankuro.xml" />
+    <monster name="Neji" file="sagas/neji.xml" />
+    <monster name="Kiba" file="sagas/kiba.xml" />
+    <monster name="Rain Shinobi Clon" file="sagas/rain shinobi clon.xml" />
+    <monster name="Rain Shinobi" file="sagas/rain shinobi.xml" />
+    <monster name="Manda" file="sagas/manda.xml" />
+    <monster name="Zaku" file="sagas/zaku.xml" />
+    <monster name="Kin" file="sagas/kin.xml" />
+    <monster name="Dosu" file="sagas/dosu.xml" />
+
+
+    <!-- missions -->
+    <monster name="Jhon Lee" file="missions/kuroi_hasu/jhon_lee_and_natalia/jhon_lee.xml" />
+    <monster name="Natalia Prisoner"
+        file="missions/kuroi_hasu/jhon_lee_and_natalia/natalia_prisoner.xml" />
+    <monster name="Kuroi's Henchman"
+        file="missions/kuroi_hasu/jhon_lee_and_natalia/kurois_henchman.xml" />
+    <monster name="Isac" file="missions/isac.xml" />
+    <monster name="Utaka" file="missions/utaka.xml" />
+
+
+    <!--Bosses-->
+    <!--<monster
+    name="Sasuke Uchiha" file="sasuke uchiha.xml" />-->
+
+    <!-- animals -->
+    <monster name="Wolf" file="animals/wolf.xml" />
+    <monster name="Snake" file="animals/snake.xml" />
+    <monster name="Javali" file="animals/javali.xml" />
+
+    <!-- humans -->
+    <monster name="Bandit" file="humans/bandit.xml" />
+    <monster name="Road Outlaw" file="humans/road_outlaw.xml" />
+    <monster name="Heavy Brawler" file="humans/heavy_brawler.xml" />
+    <monster name="Ninja" file="humans/ninja.xml" />
+    <monster name="Assassin" file="humans/assassin.xml" />
+    <monster name="Shinobazu" file="humans/shinobazu.xml" />
+    <monster name="Savager" file="humans/savager.xml" />
+
+    <!-- insects -->
+    <monster name="Dokumushi" file="insects/dokumushi.xml" />
+    <monster name="Kyodai Dokumushi" file="insects/kyodai_dokumushi.xml" />
+
+    <!-- dark creatures -->
+    <monster name="Cursed Wolf" file="dark_creatures/cursed_wolf.xml" />
+    <monster name="Cursed Skeleton" file="dark_creatures/cursed_skeleton.xml" />
+
+    <!-- suna creatures -->
+    <monster name="Sandbound Soul" file="suna_creatures/sandbound_soul.xml" />
+    <monster name="Suna Demon" file="suna_creatures/suna_demon.xml" />
+
+    <!--world
+    shinobi monsters-->
+    <monster name="trainer" file="trainer.xml" />
+    <monster name="Hoshi Chunnin" file="hoshi chunnin.xml" />
+    <monster name="Hoshi Gennin" file="hoshi gennin.xml" />
+    <monster name="Elite Cyborg" file="elite cyborg.xml" />
+    <monster name="Kusa Shinobi" file="kusa shinobi.xml" />
+    <monster name="Shadown Man" file="shadown man.xml" />
+    <monster
+        name="Oto-Nin Mutant" file="otogakure_creatures/oto-nin_mutant.xml" />
+    <monster
+        name="Oto-Nin Specialist" file="otogakure_creatures/oto-nin_specialist.xml" />
+    <monster name="Fishman" file="fishman.xml" />
+    <monster name="White Ninja" file="white ninja.xml" />
+    <monster name="Water Shinobi" file="water shinobi.xml" />
+    <monster name="Vampire" file="vampire.xml" />
+    <monster name="Monk" file="monk.xml" />
+    <monster name="Ashar" file="ashar.xml" />
+    <monster name="Juhi Member" file="juhi member.xml" />
+    <monster name="Fuuton Shinobi" file="fuuton shinobi.xml" />
+    <monster name="Cyborg" file="cyborg.xml" />
+    <monster name="Cursed Man" file="cursed man.xml" />
+    <monster name="Bandit Hunter" file="bandit hunter.xml" />
+    <monster name="Samurai" file="samurai.xml" />
+
+    <monster
+        name="Uchiha Elite Renegade" file="uchiha elite renegade.xml" />
+    <monster
+        name="Uchiha Anbu Renegade" file="uchiha anbu renegade.xml" />
+
+    <monster name="Paralize Snake" file="paralize snake.xml" />
+    <monster name="Juujin Bunshin" file="juujin bunshin.xml" />
+    <monster name="Tajuu Bunshin" file="tajuu bunshin.xml" />
+
+    <!--kikaichu-->
+    <monster name="Kikaichu[1]" file="kikaichu/kikaichu[1].xml" />
+    <monster name="Kikaichu[2]" file="kikaichu/kikaichu[2].xml" />
+    <monster name="Kikaichu[3]" file="kikaichu/kikaichu[3].xml" />
+    <monster name="Kikaichu[4]" file="kikaichu/kikaichu[4].xml" />
+    <monster name="Kikaichu[5]" file="kikaichu/kikaichu[5].xml" />
+    <monster name="Kikaichu[6]" file="kikaichu/kikaichu[6].xml" />
+    <monster name="Kikaichu[7]" file="kikaichu/kikaichu[7].xml" />
+    <monster name="Kikaichu[8]" file="kikaichu/kikaichu[8].xml" />
+    <monster name="Kikaichu[9]" file="kikaichu/kikaichu[9].xml" />
+    <monster name="Kikaichu[10]" file="kikaichu/kikaichu[10].xml" />
+    <monster name="Kikaichu[11]" file="kikaichu/kikaichu[11].xml" />
+    <monster name="Kikaichu[12]" file="kikaichu/kikaichu[12].xml" />
+    <monster name="Kikaichu[13]" file="kikaichu/kikaichu[13].xml" />
+    <monster name="Kikaichu[14]" file="kikaichu/kikaichu[14].xml" />
+    <monster name="Kikaichu[15]" file="kikaichu/kikaichu[15].xml" />
+    <monster name="Kikaichu[16]" file="kikaichu/kikaichu[16].xml" />
+    <monster name="Kikaichu[17]" file="kikaichu/kikaichu[17].xml" />
+    <monster name="Kikaichu[18]" file="kikaichu/kikaichu[18].xml" />
+    <monster name="Kikaichu[19]" file="kikaichu/kikaichu[19].xml" />
+    <monster name="Kikaichu[20]" file="kikaichu/kikaichu[20].xml" />
+    <monster name="Kikaichu[21]" file="kikaichu/kikaichu[21].xml" />
+    <monster name="Kikaichu[22]" file="kikaichu/kikaichu[22].xml" />
+    <monster name="Kikaichu[23]" file="kikaichu/kikaichu[23].xml" />
+    <monster name="Kikaichu[24]" file="kikaichu/kikaichu[24].xml" />
+    <monster name="Kikaichu[25]" file="kikaichu/kikaichu[25].xml" />
+    <monster name="Kikaichu[26]" file="kikaichu/kikaichu[26].xml" />
+    <monster name="Kikaichu[27]" file="kikaichu/kikaichu[27].xml" />
+    <monster name="Kikaichu[28]" file="kikaichu/kikaichu[28].xml" />
+    <monster name="Kikaichu[29]" file="kikaichu/kikaichu[29].xml" />
+    <monster name="Kikaichu[30]" file="kikaichu/kikaichu[30].xml" />
+    <monster name="Kikaichu[31]" file="kikaichu/kikaichu[31].xml" />
+    <monster name="Kikaichu[32]" file="kikaichu/kikaichu[32].xml" />
+    <monster name="Kikaichu[33]" file="kikaichu/kikaichu[33].xml" />
+    <monster name="Kikaichu[34]" file="kikaichu/kikaichu[34].xml" />
+    <monster name="Kikaichu[35]" file="kikaichu/kikaichu[35].xml" />
+    <monster name="Kikaichu[36]" file="kikaichu/kikaichu[36].xml" />
+    <monster name="Kikaichu[37]" file="kikaichu/kikaichu[37].xml" />
+    <monster name="Kikaichu[38]" file="kikaichu/kikaichu[38].xml" />
+    <monster name="Kikaichu[39]" file="kikaichu/kikaichu[39].xml" />
+    <monster name="Kikaichu[40]" file="kikaichu/kikaichu[40].xml" />
+    <monster name="Kikaichu[41]" file="kikaichu/kikaichu[41].xml" />
+    <monster name="Kikaichu[42]" file="kikaichu/kikaichu[42].xml" />
+    <monster name="Kikaichu[43]" file="kikaichu/kikaichu[43].xml" />
+    <monster name="Kikaichu[44]" file="kikaichu/kikaichu[44].xml" />
+    <monster name="Kikaichu[45]" file="kikaichu/kikaichu[45].xml" />
+    <monster name="Kikaichu[46]" file="kikaichu/kikaichu[46].xml" />
+    <monster name="Kikaichu[47]" file="kikaichu/kikaichu[47].xml" />
+    <monster name="Kikaichu[48]" file="kikaichu/kikaichu[48].xml" />
+    <monster name="Kikaichu[49]" file="kikaichu/kikaichu[49].xml" />
+    <monster name="Kikaichu[50]" file="kikaichu/kikaichu[50].xml" />
+    <monster name="Kikaichu[51]" file="kikaichu/kikaichu[51].xml" />
+    <monster name="Kikaichu[52]" file="kikaichu/kikaichu[52].xml" />
+    <monster name="Kikaichu[53]" file="kikaichu/kikaichu[53].xml" />
+    <monster name="Kikaichu[54]" file="kikaichu/kikaichu[54].xml" />
+    <monster name="Kikaichu[55]" file="kikaichu/kikaichu[55].xml" />
+    <monster name="Kikaichu[56]" file="kikaichu/kikaichu[56].xml" />
+    <monster name="Kikaichu[57]" file="kikaichu/kikaichu[57].xml" />
+    <monster name="Kikaichu[58]" file="kikaichu/kikaichu[58].xml" />
+    <monster name="Kikaichu[59]" file="kikaichu/kikaichu[59].xml" />
+    <monster name="Kikaichu[60]" file="kikaichu/kikaichu[60].xml" />
+
+    <!--sanshouou-->
+    <!--
+    <monster name="Sasori[1]" file="sasori/sasori[1].xml" />
+    <monster name="Sasori[2]" file="sasori/sasori[2].xml" />
+    -->
+    <!--sanshouou-->
+    <!--
+    <monster name="Sanshouou[1]" file="sanshouou/sanshouou[1].xml" />
+    <monster name="Sanshouou[2]" file="sanshouou/sanshouou[2].xml" />
+    <monster name="Sanshouou[3]" file="sanshouou/sanshouou[3].xml" />
+    <monster name="Sanshouou[4]" file="sanshouou/sanshouou[4].xml" />
+    <monster name="Sanshouou[5]" file="sanshouou/sanshouou[5].xml" />
+    <monster name="Sanshouou[6]" file="sanshouou/sanshouou[6].xml" />
+    <monster name="Sanshouou[7]" file="sanshouou/sanshouou[7].xml" />
+    <monster name="Sanshouou[8]" file="sanshouou/sanshouou[8].xml" />
+    <monster name="Sanshouou[9]" file="sanshouou/sanshouou[9].xml" />
+    <monster name="Sanshouou[10]" file="sanshouou/sanshouou[10].xml" />
+    <monster name="Sanshouou[11]" file="sanshouou/sanshouou[11].xml" />
+    <monster name="Sanshouou[12]" file="sanshouou/sanshouou[12].xml" />
+    <monster name="Sanshouou[13]" file="sanshouou/sanshouou[13].xml" />
+    <monster name="Sanshouou[14]" file="sanshouou/sanshouou[14].xml" />
+    <monster name="Sanshouou[15]" file="sanshouou/sanshouou[15].xml" />
+    <monster name="Sanshouou[16]" file="sanshouou/sanshouou[16].xml" />
+    <monster name="Sanshouou[17]" file="sanshouou/sanshouou[17].xml" />
+    <monster name="Sanshouou[18]" file="sanshouou/sanshouou[18].xml" />
+    <monster name="Sanshouou[19]" file="sanshouou/sanshouou[19].xml" />
+    <monster name="Sanshouou[20]" file="sanshouou/sanshouou[20].xml" />
+    <monster name="Sanshouou[21]" file="sanshouou/sanshouou[21].xml" />
+-->
+    <!--kuroari-->
+    <!--
+    <monster name="Kuroari[1]" file="kuroari/kuroari[1].xml" />
+    <monster name="Kuroari[2]" file="kuroari/kuroari[2].xml" />
+    <monster name="Kuroari[3]" file="kuroari/kuroari[3].xml" />
+    <monster name="Kuroari[4]" file="kuroari/kuroari[4].xml" />
+    <monster name="Kuroari[5]" file="kuroari/kuroari[5].xml" />
+    <monster name="Kuroari[6]" file="kuroari/kuroari[6].xml" />
+    <monster name="Kuroari[7]" file="kuroari/kuroari[7].xml" />
+    <monster name="Kuroari[8]" file="kuroari/kuroari[8].xml" />
+    <monster name="Kuroari[9]" file="kuroari/kuroari[9].xml" />
+    <monster name="Kuroari[10]" file="kuroari/kuroari[10].xml" />
+    <monster name="Kuroari[11]" file="kuroari/kuroari[11].xml" />
+    <monster name="Kuroari[12]" file="kuroari/kuroari[12].xml" />
+    <monster name="Kuroari[13]" file="kuroari/kuroari[13].xml" />
+    <monster name="Kuroari[14]" file="kuroari/kuroari[14].xml" />
+    <monster name="Kuroari[15]" file="kuroari/kuroari[15].xml" />
+    <monster name="Kuroari[16]" file="kuroari/kuroari[16].xml" />
+    <monster name="Kuroari[17]" file="kuroari/kuroari[17].xml" />
+    <monster name="Kuroari[18]" file="kuroari/kuroari[18].xml" />
+    <monster name="Kuroari[19]" file="kuroari/kuroari[19].xml" />
+    <monster name="Kuroari[20]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[21]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[22]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[23]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[24]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[25]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[26]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[27]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[28]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[29]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[30]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[31]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[32]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[33]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[34]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[35]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[36]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[37]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[38]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[39]" file="kuroari/kuroari[20].xml" />
+    <monster name="Kuroari[40]" file="kuroari/kuroari[20].xml" />
+-->
+
+    <!--karasu-->
+    <!--
+    <monster name="Karasu[1]" file="karasu/karasu[1].xml" />
+    <monster name="Karasu[2]" file="karasu/karasu[2].xml" />
+    <monster name="Karasu[3]" file="karasu/karasu[3].xml" />
+    <monster name="Karasu[4]" file="karasu/karasu[4].xml" />
+    <monster name="Karasu[5]" file="karasu/karasu[5].xml" />
+    <monster name="Karasu[6]" file="karasu/karasu[6].xml" />
+    <monster name="Karasu[7]" file="karasu/karasu[7].xml" />
+    <monster name="Karasu[8]" file="karasu/karasu[8].xml" />
+    <monster name="Karasu[9]" file="karasu/karasu[9].xml" />
+    <monster name="Karasu[10]" file="karasu/karasu[10].xml" />
+    <monster name="Karasu[11]" file="karasu/karasu[11].xml" />
+    <monster name="Karasu[12]" file="karasu/karasu[12].xml" />
+    <monster name="Karasu[13]" file="karasu/karasu[13].xml" />
+    <monster name="Karasu[14]" file="karasu/karasu[14].xml" />
+    <monster name="Karasu[15]" file="karasu/karasu[15].xml" />
+    <monster name="Karasu[16]" file="karasu/karasu[16].xml" />
+    <monster name="Karasu[17]" file="karasu/karasu[17].xml" />
+    <monster name="Karasu[18]" file="karasu/karasu[18].xml" />
+    <monster name="Karasu[19]" file="karasu/karasu[19].xml" />
+    <monster name="Karasu[20]" file="karasu/karasu[20].xml" />
+    <monster name="Karasu[21]" file="karasu/karasu[21].xml" />
+    <monster name="Karasu[22]" file="karasu/karasu[22].xml" />
+    <monster name="Karasu[23]" file="karasu/karasu[23].xml" />
+    <monster name="Karasu[24]" file="karasu/karasu[24].xml" />
+    <monster name="Karasu[25]" file="karasu/karasu[25].xml" />
+    <monster name="Karasu[26]" file="karasu/karasu[26].xml" />
+    <monster name="Karasu[27]" file="karasu/karasu[27].xml" />
+    <monster name="Karasu[28]" file="karasu/karasu[28].xml" />
+    <monster name="Karasu[29]" file="karasu/karasu[29].xml" />
+    <monster name="Karasu[30]" file="karasu/karasu[30].xml" />
+    <monster name="Karasu[31]" file="karasu/karasu[31].xml" />
+    <monster name="Karasu[32]" file="karasu/karasu[32].xml" />
+    <monster name="Karasu[33]" file="karasu/karasu[33].xml" />
+    <monster name="Karasu[34]" file="karasu/karasu[34].xml" />
+    <monster name="Karasu[35]" file="karasu/karasu[35].xml" />
+    <monster name="Karasu[36]" file="karasu/karasu[36].xml" />
+    <monster name="Karasu[37]" file="karasu/karasu[37].xml" />
+    <monster name="Karasu[38]" file="karasu/karasu[38].xml" />
+    <monster name="Karasu[39]" file="karasu/karasu[39].xml" />
+    <monster name="Karasu[40]" file="karasu/karasu[40].xml" />
+-->
+
+    <!--akamaru-->
+    <!--
+    <monster name="Akamaru[1]" file="akamaru/akamaru[1].xml" />
+    <monster name="Akamaru[2]" file="akamaru/akamaru[2].xml" />
+    <monster name="Akamaru[3]" file="akamaru/akamaru[3].xml" />
+    <monster name="Akamaru[4]" file="akamaru/akamaru[4].xml" />
+    <monster name="Akamaru[5]" file="akamaru/akamaru[5].xml" />
+    <monster name="Akamaru[6]" file="akamaru/akamaru[6].xml" />
+    <monster name="Akamaru[7]" file="akamaru/akamaru[7].xml" />
+    <monster name="Akamaru[8]" file="akamaru/akamaru[8].xml" />
+    <monster name="Akamaru[9]" file="akamaru/akamaru[9].xml" />
+    <monster name="Akamaru[10]" file="akamaru/akamaru[10].xml" />
+    <monster name="Akamaru[11]" file="akamaru/akamaru[11].xml" />
+    <monster name="Akamaru[12]" file="akamaru/akamaru[12].xml" />
+    <monster name="Akamaru[13]" file="akamaru/akamaru[13].xml" />
+    <monster name="Akamaru[14]" file="akamaru/akamaru[14].xml" />
+    <monster name="Akamaru[15]" file="akamaru/akamaru[15].xml" />
+    <monster name="Akamaru[16]" file="akamaru/akamaru[16].xml" />
+    <monster name="Akamaru[17]" file="akamaru/akamaru[17].xml" />
+    <monster name="Akamaru[18]" file="akamaru/akamaru[18].xml" />
+    <monster name="Akamaru[19]" file="akamaru/akamaru[19].xml" />
+    <monster name="Akamaru[20]" file="akamaru/akamaru[20].xml" />
+    <monster name="Akamaru[21]" file="akamaru/akamaru[21].xml" />
+    <monster name="Akamaru[22]" file="akamaru/akamaru[22].xml" />
+    <monster name="Akamaru[23]" file="akamaru/akamaru[23].xml" />
+    <monster name="Akamaru[24]" file="akamaru/akamaru[24].xml" />
+    <monster name="Akamaru[25]" file="akamaru/akamaru[25].xml" />
+    <monster name="Akamaru[26]" file="akamaru/akamaru[26].xml" />
+    <monster name="Akamaru[27]" file="akamaru/akamaru[27].xml" />
+    <monster name="Akamaru[28]" file="akamaru/akamaru[28].xml" />
+    <monster name="Akamaru[29]" file="akamaru/akamaru[29].xml" />
+    <monster name="Akamaru[30]" file="akamaru/akamaru[30].xml" />
+    <monster name="Akamaru[31]" file="akamaru/akamaru[31].xml" />
+    <monster name="Akamaru[32]" file="akamaru/akamaru[32].xml" />
+    <monster name="Akamaru[33]" file="akamaru/akamaru[33].xml" />
+    <monster name="Akamaru[34]" file="akamaru/akamaru[34].xml" />
+    <monster name="Akamaru[35]" file="akamaru/akamaru[35].xml" />
+    <monster name="Akamaru[36]" file="akamaru/akamaru[36].xml" />
+    <monster name="Akamaru[37]" file="akamaru/akamaru[37].xml" />
+    <monster name="Akamaru[38]" file="akamaru/akamaru[38].xml" />
+    <monster name="Akamaru[39]" file="akamaru/akamaru[39].xml" />
+    <monster name="Akamaru[40]" file="akamaru/akamaru[40].xml" />
+    -->
+
+</monsters>

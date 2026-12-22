@@ -1,0 +1,10 @@
+<npc name="Shirt Seller" script="data/npc/scripts/seller.lua" access="5" lookdir="1">
+	<health now="100" max="100" />
+	<look type="394" head="134" body="110" legs="84" feet="3" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Hello, how can I help?" />
+		<parameter key="shop_sellable"
+			value="Ragged Shirt,2467,100;Vampire Shirt,2509,1500;Blue Shirt,2650,2000;Black Shirt,2651,300;Shinobazu Shirt,2660,800;Assassin Armor,2472,600;Hoshi Armor,2487,800;Cyborg Armor,2466,700;Samurai Armor,11295,4000" />
+	</parameters>
+</npc>  

@@ -1,0 +1,151 @@
+HealthOverlay < UIWidget
+  anchors.fill: parent
+  phantom: true
+  focusable: false
+
+  UIWidget
+    id: healthCircle
+    image-source: /images/game/circle/left_empty
+    size: 63 208
+    anchors.right: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 60
+    phantom: true
+    opacity: 0.2
+
+  UIWidget
+    id: healthCircleFront
+    image-source: /images/game/circle/left_full
+    size: 63 208
+    anchors.fill: healthCircle
+    phantom: true
+    opacity: 0.4
+
+  UIWidget
+    id: manaCircle
+    image-source: /images/game/circle/right_empty
+    size: 63 208
+    anchors.left: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 60
+    phantom: true
+    opacity: 0.2
+
+  UIWidget
+    id: manaCircleFront
+    image-source: /images/game/circle/right_full
+    size: 63 208
+    anchors.fill: manaCircle
+    phantom: true
+    opacity: 0.4
+
+UIWidget
+  id: healthInfoWindow
+  size: 360 143
+  anchors.top: parent.top
+  anchors.left: parent.left
+  margin-top: 18
+  margin-left: 14
+  phantom: true
+  visible: false
+
+  UIWidget
+    id: hudFrame
+    anchors.fill: parent
+    image-source: /images/hud/hud_frame
+    image-size: 360 143
+    image-smooth: true
+    phantom: true
+
+  Label
+    id: playerName
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 23
+    margin-left: 86
+    font: verdana-11px-rounded
+    color: #FFFFFF
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: healthBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 259 16
+    margin-left: 90
+    margin-top: 50
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.fill: parent
+      image-source: /images/hud/bar_hp_rounded
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: value
+      anchors.fill: parent
+      font: verdana-9px
+      color: #FFFFFF
+      text-align: center
+      phantom: true
+
+  UIWidget
+    id: manaBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 239 16
+    margin-left: 90
+    margin-top: 75
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.fill: parent
+      image-source: /images/hud/bar_chakra_rounded
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: value
+      anchors.fill: parent
+      font: verdana-9px
+      color: #FFFFFF
+      text-align: center
+      phantom: true
+
+  UIWidget
+    id: soulBar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 210 16
+    margin-left: 90
+    margin-top: 103
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: fill
+      anchors.fill: parent
+      image-source: /images/hud/bar_nature_chakra_rounded
+      image-smooth: true
+      phantom: true
+
+    Label
+      id: value
+      anchors.fill: parent
+      font: verdana-9px
+      color: #FFFFFF
+      text-align: center
+      phantom: true
+
+  UIWidget
+    id: conditionPanel
+    layout: horizontalBox
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-left: 180
+    margin-top: 22
+    size: 180 20

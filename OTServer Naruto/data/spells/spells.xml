@@ -1,0 +1,2175 @@
+<?xml version="1.0" encoding="ISO-8859-15"?>
+<spells>
+
+	<!-- Jutsus de Naruto-->
+	<instant
+		spellid="1"
+		icon="1"
+		name="Kage Bunshin No Jutsu"
+		words="kage bunshin no jutsu"
+		lvl="10"
+		mana="40"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Summons up to 4 clones of the user. The clones share the summoner's appearance and serve as distraction, offensive support, or escape."
+		needlearn="0"
+		event="script"
+		value="1.naruto/1.kage_bunshin_no_jutsu.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="2"
+		icon="2"
+		name="Dai Rendan"
+		words="dai rendan"
+		lvl="20"
+		mana="90"
+		exhaustion="2000"
+		description="&#10;A high-speed coordinated strike that scales with level and Taijutsu against the target. Requirement: At least 1 active Kage Bunshin summoned within 7 tiles and not meditating (cannot be used in Kyuubi forms). Extra Effect: Each additional active clone increases final combo damage by +12% cumulatively, up to +48% with 4 extra clones."
+		range="2"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="1.naruto/2.dai_rendan.lua">
+		<vocation id="1;2;3;4;10" />
+	</instant>
+
+	<instant
+		spellid="3"
+		icon="3"
+		name="Kyuubi Form"
+		words="kyuubi form"
+		lvl="30"
+		mana="0"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;The red chakra cloak protects while consuming the user. To master the tails without the corrosive chakra burning your own vitality, you must have high Chakra Control (15 to 30 depending on the form). Only in the Full Kyuubi Form, in complete sync with Kurama, is the control requirement removed, allowing full power without sacrificing health or restricting Bunshins.&#10; &#10;Kyuubi Chakra Cloak: Level 30 (Requires: 15 Chakra Control)&#10; &#10;1st Tail: Level 60 (Requires: 20 Chakra Control)&#10; &#10;3rd Tail: Level 100 (Requires: 25 Chakra Control)&#10; &#10;4th Tail: Level 140 (Requires: 30 Chakra Control)&#10; &#10;Full Kyuubi Form: Level 200 (No Requirements)&#10; &#10;Warning: While transformed in early stages, you cannot use Kage Bunshin properly if control is insufficient. Cast again to revert."
+		needlearn="0"
+		event="script"
+		value="1.naruto/3.kyuubi_form.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="4"
+		icon="4"
+		name="Rasengan"
+		words="rasengan"
+		lvl="40"
+		mana="250"
+		exhaustion="2000"
+		description="&#10;Dashes forward up to 3 tiles and strikes with a rotating chakra sphere, dealing Fuuton damage that scales with Taijutsu and Ninjutsu.&#10;Stops on contact with a target or obstacle, with higher damage scaling in advanced forms.&#10;Requires 5 Nature Energy (Soul) when used in Sage/Sanin forms; cannot be cast while meditating."
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="1.naruto/4.rasengan.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="5"
+		icon="5"
+		name="Daihoko"
+		words="daihoko"
+		lvl="50"
+		mana="110"
+		exhaustion="3000"
+		description="&#10;Extends a dense Kyuubi chakra arm toward the target up to 6 tiles away, dealing Katon damage that scales with Taijutsu and Ninjutsu.&#10;Applies a brief movement slow on impact.&#10;Requires a Kyuubi form and cannot be used while meditating."
+		range="6"
+		needlearn="0"
+		event="script"
+		value="1.naruto/6.daihoko.lua">
+		<vocation id="5;6;7;8;9;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="6"
+		icon="6"
+		name="Oodama Rasengan"
+		words="oodama rasengan"
+		lvl="70"
+		mana="420"
+		exhaustion="2000"
+		description="&#10;Creates a giant rotating chakra sphere in front of the user, dealing multi-hit Fuuton damage that scales with Taijutsu, Ninjutsu, and level.&#10;Hits at the impact point first and then expands into a 3x3 area shockwave, damaging targets that remain in the zone.&#10;Requires 15 Soul Points in Sage/Sanin forms; cannot be used while meditating."
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="1.naruto/8.oodama_rasengan.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="7"
+		icon="7"
+		name="Rasenshuriken"
+		words="rasenshuriken"
+		lvl="110"
+		mana="540"
+		exhaustion="3000"
+		description="&#10;Throws a spinning chakra shuriken in a straight line up to 6 tiles, detonating on impact with a creature or obstacle or at maximum range.&#10;Deals multi-hit Fuuton damage that scales with Ninjutsu, Taijutsu, and level, hitting the center first and then expanding into a 3x3 area.&#10;Requires 20 Nature Chakra (Soul) in Sage/Sanin forms; cannot be cast while meditating."
+		needlearn="0"
+		event="script"
+		value="1.naruto/11.rasenshuriken.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="8"
+		icon="8"
+		name="Meditate"
+		words="meditate"
+		lvl="120"
+		mana="0"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Enters a focused meditation state, locking movement and changing your appearance while meditating.&#10;Cast again to stop meditating and restore your previous appearance."
+		needlearn="0"
+		event="script"
+		value="1.naruto/12.meditate.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="9"
+		icon="9"
+		name="Bunshin Meditate"
+		words="bunshin meditate"
+		lvl="120"
+		mana="0"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;An advanced Nature Chakra management tactic that puts your active Kage Bunshins into deep meditation to gather Nature Chakra.&#10;Effect: Each meditating clone generates +1 Nature Chakra per second while locked in place, allowing you to build energy passively.&#10;Cast again to return meditating clones to active form; requires at least one summoned Bunshin."
+		needlearn="0"
+		event="script"
+		value="1.naruto/12.bunshin_meditate.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="10"
+		icon="10"
+		name="Sanin Mode"
+		words="sanin mode"
+		lvl="120"
+		mana="0"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Awakens Nature Chakra to empower the user's body, boosting combat stats and jutsu effectiveness while active.&#10;Cast again to deactivate; cannot be used while meditating."
+		needlearn="0"
+		event="script"
+		value="1.naruto/12.modo_sanin.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="11"
+		icon="11"
+		name="Senpo Oodama Rasengan"
+		words="senpo oodama rasengan"
+		lvl="130"
+		mana="560"
+		exhaustion="2000"
+		description="&#10;Unleashes an amplified Sage-enhanced giant rotating chakra sphere in front of the user, dealing multi-hit Fuuton damage that scales with Ninjutsu, Taijutsu, and level.&#10;Hits the impact point first and then expands into a 3x3 area shockwave, damaging targets that remain in the area.&#10;Requires 15 Nature Chakra (Soul) in Sage/Sanin forms; cannot be cast while meditating."
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="1.naruto/13.senpo_oodama_rasengan.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<instant
+		spellid="12"
+		icon="12"
+		name="Bijudama"
+		words="bijudama"
+		lvl="140"
+		mana="520"
+		exhaustion="3000"
+		description="&#10;Charges and fires a dense chakra sphere in a straight line up to 6 tiles forward, detonating on impact with a creature or obstacle or at maximum range.&#10;Deals heavy Katon damage across a 3x3 area scaling with Taijutsu, Ninjutsu, and level.&#10;Requires an advanced Kyuubi form and cannot be cast while meditating."
+		needlearn="0"
+		event="script"
+		value="1.naruto/15.bijudama.lua">
+		<vocation id="1;2;3;4;5;6;7;8;9;10;11;12;13" />
+	</instant>
+
+	<!-- Wakusei Rasengan - level 190 -->
+
+	<!-- Jutsus de Sasuke -->
+	<instant
+		spellid="100"
+		icon="100"
+		name="Katon Goukakyu No Jutsu"
+		words="katon goukakyu no jutsu"
+		lvl="10"
+		mana="100"
+		exhaustion="2000"
+		description="&#10;Expels a massive fireball that travels in a straight line up to 5 tiles forward, detonating on impact with a creature or obstacle or at maximum range.&#10;Deals Katon damage scaling with Ninjutsu and level, hitting the impact point first and then spreading across a 3x3 area with a brief burn effect."
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="2.sasuke/1.katon_goukakyu_no_jutsu.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant
+		spellid="101"
+		name="Sharingan"
+		words="sharingan"
+		lvl="20"
+		mana="45"
+		exhaustion="3000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Awakens Uchiha visual perception to read incoming attacks and dodge the next hit received.&#10;Cannot be cast again while this dodge perception is already active."
+		needlearn="0"
+		event="script"
+		value="2.sasuke/2.sharingan.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant spellid="102"
+		icon="102"
+		name="Katon Housenka No Jutsu"
+		words="katon housenka no jutsu"
+		lvl="20"
+		mana="135"
+		exhaustion="1000"
+		description="&#10;Launches a rapid volley of 8 fireballs toward a target up to 6 tiles away, dealing Katon damage that scales with Ninjutsu and level.&#10;The first 4 shots track the target while the remaining 4 scatter around its initial position, ideal for pressure while repositioning."
+		range="6"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="2.sasuke/5.katon_housenka_no_jutsu.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant
+		spellid="103"
+		icon="103"
+		name="Cursed Seal"
+		words="cursed seal"
+		lvl="30"
+		mana="0"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Unleashes the Cursed Seal to boost speed and combat power, scaling through stages as you level up.&#10;Requires enough Chakra Control to avoid taking ongoing strain damage while active (Stages at Lv. 30 / 10 Chakra Control, Lv. 50 / 15 Chakra Control, Lv. 70 / 20 Chakra Control, and Shippuden Lv. 100 / 20 Chakra Control).&#10;Cast again to suppress the seal and return to your base form."
+		needlearn="0"
+		event="script"
+		value="2.sasuke/3.cursed_seal.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant
+		spellid="104"
+		name="Chidori"
+		words="chidori"
+		lvl="40"
+		mana="450"
+		exhaustion="2000"
+		description="&#10;Dashes forward up to 5 tiles in a straight line, stopping early if blocked by an obstacle or enemy to deliver a piercing strike.&#10;Deals heavy Raiton damage in normal forms or cursed Raiton damage while under the Cursed Seal, scaling with Ninjutsu, Taijutsu, and level."
+		range="1"
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="2.sasuke/4.chidori.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant spellid="105"
+		icon="105"
+		name="Katon Ryuuka No Jutsu"
+		words="katon ryuuka no jutsu"
+		lvl="70"
+		mana="350"
+		exhaustion="2000"
+		description="&#10;Projects a concentrated stream of flames in a straight line up to 6 tiles forward, hitting aligned enemies along the path and applying a burn effect.&#10;Damage scales with Ninjutsu and level; stops if blocked by an impassable obstacle."
+		needlearn="0"
+		event="script"
+		value="2.sasuke/6.katon_ryuuka.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant spellid="106"
+		icon="106"
+		name="Chidori Nagashi"
+		words="chidori nagashi"
+		lvl="100"
+		mana="440"
+		exhaustion="3000"
+		description="&#10;Surrounds the user with a brief electric barrier for 3 seconds, pulsing Raiton energy around the body.&#10;While active, incoming attacks trigger a Raiton counter-strike scaling with level and slow the attacker's movement speed by 400 for 1 second."
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="2.sasuke/10.chidori_nagashi.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant spellid="107"
+		name="Katon Gouryuuka No Jutsu"
+		words="katon gouryuuka no jutsu"
+		lvl="110"
+		mana="350"
+		exhaustion="2000"
+		description="&#10;Launches a dragon fireball up to 7 tiles forward that detonates on impact or at maximum range, expanding in 3 diamond waves.&#10;Deals Katon damage scaling with Ninjutsu and level, burning enemies caught in the expanding flames."
+		needlearn="0"
+		event="script"
+		value="2.sasuke/11.katon_gouryuuka_no_jutsu.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant spellid="108"
+		name="Kirin"
+		words="kirin"
+		lvl="120"
+		mana="1000"
+		exhaustion="3000"
+		description="&#10;Calls down multiple Raiton lightning waves across a wide area centered on the caster after a brief charge.&#10;Damage scales with level and magic level."
+		needlearn="0"
+		event="script"
+		value="2.sasuke/12.kirin.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant
+		spellid="109"
+		name="Susanoo"
+		words="susanoo"
+		lvl="130"
+		mana="700"
+		exhaustion="3000"
+		description="&#10;Summons a protective Susano'o shroud that drains health periodically while active.&#10;Automatically dissipates if health drops to 20% or lower, or can be dismissed manually by casting again."
+		needlearn="0"
+		event="script"
+		value="2.sasuke/13.susanoo_i.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<instant
+		spellid="110"
+		name="Amaterasu"
+		words="amaterasu"
+		lvl="130"
+		mana="1000"
+		exhaustion="3000"
+		description="&#10;Conjures black flames that track a target up to 7 tiles away and burn continuously until extinguished or the target falls.&#10;Damage scales with Ninjutsu and level while dealing minor strain damage to the caster; cast again to extinguish the flames."
+		range="7"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="2.sasuke/13.amaterasu.lua">
+		<vocation id="14;15;16;17;18;19;20;21;22" />
+	</instant>
+
+	<!-- Jutsus de Sakura -->
+	<instant
+		spellid="200"
+		icon="200"
+		name="Bunshin No Jutsu"
+		words="bunshin no jutsu"
+		lvl="10"
+		mana="50"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Summons 1 clone of the user that matches the caster's appearance and moves with them.&#10;Acts as a distraction and offensive support while active, up to 1 clone at a time."
+		needlearn="0"
+		event="script"
+		value="3.sakura/1.bunshin_no_jutsu.lua">
+		<vocation id="23;24;25;26;27;28;29;30;31;32;33;34;35" />
+	</instant>
+
+	<instant spellid="201"
+		icon="201"
+		name="Shannaro"
+		words="shannaro"
+		lvl="10"
+		mana="100"
+		exhaustion="1000"
+		description="&#10;Channeling inner willpower into combat, granting +10 Taijutsu for 60 seconds.&#10;Casting again while active refreshes the duration without stacking."
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="3.sakura/2.shannaro.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant spellid="202"
+		icon="202"
+		name="Gangeki"
+		words="gangeki"
+		lvl="20"
+		mana="150"
+		exhaustion="2000"
+		description="&#10;Delivers a heavy physical strike up to 3 tiles in a straight line, dealing damage scaling with Taijutsu and level.&#10;Reduces hit targets' movement speed by 100 for 2 seconds."
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/2.gangeki.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="203"
+		icon="203"
+		name="Chiyute"
+		words="chiyute"
+		lvl="20"
+		mana="120"
+		exhaustion="1000"
+		description="&#10;Medical chakra technique that restores health to the target.&#10;Can be cast on yourself or nearby allies, scaling with Ninjutsu and level."
+		aggressive="0"
+		needtarget="1"
+		params="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/3.chiyute_no_jutsu.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="204"
+		icon="204"
+		name="Doku Chiyo"
+		words="doku chiyo"
+		lvl="30"
+		mana="100"
+		exhaustion="1000"
+		description="&#10;Medical technique specialized in neutralizing toxins, curing Poison on the user or an ally.&#10;Can target yourself or a nearby ally."
+		aggressive="0"
+		needtarget="1"
+		params="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/3.doku_chiyo.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="205"
+		icon="205"
+		name="Create Genin Pill"
+		words="create genin pill"
+		lvl="40"
+		mana="250"
+		exhaustion="1000"
+		description="&#10;Distills medicinal properties using chakra and 1 Strawberry to synthesize 5 Genin Pills.&#10;Adds to an existing stack up to 100 or creates a new stack if space is available."
+		aggressive="0"
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/4.create_genin_pill.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="206"
+		icon="206"
+		name="Chiyute Koumou"
+		words="chiyute koumou"
+		lvl="60"
+		mana="500"
+		exhaustion="1000"
+		description="&#10;Expands healing chakra across a 7-tile radius to restore health for party members on the same floor.&#10;Heals the caster if not in a party or if no party members are within range, scaling with Ninjutsu and level."
+		aggressive="0"
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/6.chiyute_koumou.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="207"
+		icon="207"
+		name="Create Scroll Of Healing"
+		words="create scroll of healing"
+		lvl="70"
+		mana="600"
+		exhaustion="1000"
+		description="&#10;Transcribes medicinal chakra onto a blank scroll using 1 Empty Scroll and 10 Strawberries to create 1 Scroll of Healing.&#10;Requires enough inventory space to receive the finished scroll."
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="3.sakura/7.1.scroll_of_healing.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="208"
+		icon="208"
+		name="Create Scroll Of Chakra"
+		words="create scroll of chakra"
+		lvl="70"
+		mana="600"
+		exhaustion="1000"
+		description="&#10;Transcribes chakra-infused essences onto a blank scroll using 1 Empty Scroll, 10 Brown Mushrooms, and 10 Strawberries to create 1 Scroll of Chakra.&#10;Requires enough inventory space to receive the finished scroll."
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="3.sakura/7.2.scroll_of_chakra.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="209"
+		icon="209"
+		name="Create Scroll Of Speed"
+		words="create scroll of speed"
+		lvl="70"
+		mana="600"
+		exhaustion="1000"
+		description="&#10;Transcribes chakra-infused essences onto a blank scroll using 1 Empty Scroll and 10 Brown Mushrooms to create 1 Scroll of Speed.&#10;Requires enough inventory space to receive the finished scroll."
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="3.sakura/7.3.scroll_of_speed.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="210"
+		icon="210"
+		name="Create Chunin Pill"
+		words="create chunin pill"
+		lvl="80"
+		mana="500"
+		exhaustion="1000"
+		description="&#10;Distills medicinal properties using chakra and 1 Brown Mushroom to synthesize 5 Chunin Pills.&#10;Adds to an existing stack up to 100 or creates a new stack if space is available."
+		aggressive="0"
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/8.create_chunin_pill.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="211"
+		icon="211"
+		name="Chakra no Mesu"
+		words="chakra no mesu"
+		lvl="100"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Shapes chakra into sharp blades around the hands, transforming into the Chakra no Mesu form when meeting the level and chakra control requirements for your current stage.&#10;Levels 100-179 (Shippuden), 180-299 (War), and 300+ (Shinsu); cast again while active to revert to your base form."
+		aggressive="0"
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/10.chakra_no_mesu.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="212"
+		icon="212"
+		name="Jinshin"
+		words="jinshin"
+		lvl="100"
+		mana="850"
+		exhaustion="2000"
+		description="&#10;Slams the ground to unleash a wide rectangular shockwave, dealing heavy physical damage scaling with Taijutsu and level.&#10;Hits targets across the surrounding area with a powerful ground impact."
+		needlearn="0"
+		event="script"
+		value="3.sakura/10.jinshin.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="213"
+		icon="213"
+		name="Create Jounin Pill"
+		words="create jounin pill"
+		lvl="120"
+		mana="750"
+		exhaustion="1000"
+		description="&#10;Distills medicinal properties using chakra and 1 Tulip to synthesize 5 Jounin Pills, restoring chakra.&#10;Adds to an existing stack up to 100 or creates a new stack if space is available."
+		aggressive="0"
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/12.create_jounin_pill.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="214"
+		icon="214"
+		name="Oukashou"
+		words="oukashou"
+		lvl="140"
+		mana="600"
+		exhaustion="2000"
+		description="&#10;Projects concentrated chakra into a 6-SQM shockwave along the facing direction, dealing physical damage scaling with Taijutsu and level.&#10;Slows and damages targets caught in the impact path."
+		needlearn="0"
+		event="script"
+		value="3.sakura/14.oukashou.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<instant
+		spellid="215"
+		icon="215"
+		name="Sozo Sazei"
+		words="sozo sazei"
+		lvl="150"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Releases stored chakra to trigger high cellular regeneration while active, granting strong health recovery.&#10;Chakra control improves the regeneration efficiency."
+		aggressive="0"
+		selftarget="1"
+		needlearn="0"
+		event="script"
+		value="3.sakura/15.sozo_sazei.lua">
+		<vocation id="23;24;25;26;27;28;29;30" />
+	</instant>
+
+	<!-- Jutsus de Kiba -->
+	<instant
+		spellid="300"
+		icon="300"
+		name="Akamaru"
+		words="akamaru"
+		description="&#10;Summons or recalls Akamaru as your combat companion.&#10;Cannot be summoned while fused or before its injury recovery timer expires."
+		lvl="0"
+		mana="0"
+		exhaustion="1000"
+		needlearn="0"
+		event="script"
+		value="4.kiba/0.akamaru.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="301"
+		icon="301"
+		name="Tsuuga"
+		description="&#10;Spins forward in a straight line, dealing physical damage along the center path and adjacent sides.&#10;Distance: 3 SQMs at level 10, 4 SQMs at level 50, and 5 SQMs at level 100+; damage scales with Taijutsu and level."
+		words="tsuuga"
+		lvl="10"
+		mana="90"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="4.kiba/1.tsuuga.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="302"
+		name="Shikyaku no Jutsu"
+		words="shikyaku no jutsu"
+		description="&#10;Channels beast chakra throughout the body, increasing Taijutsu (Fist) and movement speed for 12 seconds."
+		lvl="20"
+		mana="140"
+		exhaustion="2000"
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="4.kiba/2.shikyaku_no_jutsu.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="303"
+		icon="303"
+		name="Kizu"
+		words="kizu"
+		description="&#10;Commands Akamaru to blink onto the selected target, dealing physical damage and applying movement slow.&#10;Damage scales with Taijutsu and level; requires Akamaru or its clone to be summoned."
+		lvl="30"
+		mana="180"
+		range="3"
+		casterTargetOrDirection="1"
+		blockwalls="1"
+		exhaustion="3000"
+		needlearn="0"
+		event="script"
+		value="4.kiba/3.kizu.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="304"
+		icon="304"
+		name="Juujin Bunshin"
+		words="juujin bunshin"
+		description="&#10;Transforms Akamaru into a clone resembling the user, or reverts the clone back into Akamaru.&#10;Preserves health percentage and enables coordinated Inuzuka techniques."
+		lvl="40"
+		mana="50"
+		exhaustion="1000"
+		needlearn="0"
+		event="script"
+		value="4.kiba/4.juujin_bunshin.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="305"
+		icon="305"
+		name="Gatsuuga"
+		words="gatsuuga"
+		description="&#10;Spins forward in a straight line alongside Akamaru or clone, dealing physical damage along the center path and adjacent sides.&#10;Distance: 3 SQMs at level 40, 4 SQMs at level 80, and 5 SQMs at level 120+; damage scales with Taijutsu and level."
+		lvl="40"
+		mana="250"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="4.kiba/4.gatsuuga.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="306"
+		icon="306"
+		name="Tsuigeki No Ko"
+		words="tsuigeki no ko"
+		description="&#10;Tracks a specific target. Enter the player's name in the action bar parameter field to use it."
+		lvl="50"
+		mana="50"
+		exhaustion="2000"
+		params="1"
+		needlearn="0"
+		event="function"
+		value="searchPlayer">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="307"
+		icon="307"
+		name="Bakudan"
+		words="bakudan"
+		lvl="60"
+		mana="250"
+		exhaustion="2000"
+		description="&#10;Recalls Akamaru or its clone in a burst of kunai projectiles, hitting nearby enemies around its position.&#10;Damage scales with Taijutsu and level."
+		event="script"
+		value="4.kiba/6.bakudan.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant spellid="308"
+		icon="308"
+		name="Inuzuka Ryuu Jinjuu Konbi Henge Soutourou"
+		words="inuzuka ryuu jinjuu konbi henge soutourou"
+		lvl="70"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Fuses with Akamaru or a clone into a two-headed beast form, granting half of Akamaru's attack and speed attributes.&#10;Casting again cancels the fusion."
+		event="script"
+		value="4.kiba/7.soutourou.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+	
+	<instant spellid="309"
+		icon="309"
+		name="Garouga"
+		description="&#10;Spins forward in a massive wolf fang rush while fused in Soutourou or Santourou, dealing heavy physical damage along the center path and adjacent sides.&#10;Distance: 3 SQMs at level 70, 4 SQMs at level 90, and 5 SQMs at level 120+; damage scales with Taijutsu and level."
+		words="garouga"
+		lvl="70"
+		mana="350"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="4.kiba/7.1.garouga.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant spellid="310"
+		icon="310"
+		name="Dainamikku Maakingu"
+		words="dainamikku maakingu"
+		lvl="80"
+		mana="150"
+		exhaustion="2000"
+		description="&#10;Akamaru or its clone dashes forward spinning and spraying urine on the sides without dealing direct damage.&#10;Distance: 3 SQMs at level 80, 4 SQMs at level 100, and 5 SQMs at level 125+; marks hit targets for 8 seconds, increasing damage taken from Kizu and Gatsuuga."
+		event="script"
+		value="4.kiba/8.dainamikku_maakingu.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant spellid="320"
+		icon="320"
+		name="Inuzuka Ryuu Jinjuu Konbi Henge Santourou"
+		words="inuzuka ryuu jinjuu konbi henge santourou"
+		lvl="200"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Fuses with Akamaru and a Bunshin clone into a three-headed beast form, granting 100% of Akamaru's attack and speed attributes.&#10;Casting again cancels the transformation."
+		event="script"
+		value="4.kiba/20.santourou.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<instant
+		spellid="321"
+		name="Chou Garouga"
+		words="chou garouga"
+		lvl="200"
+		mana="350"
+		exhaustion="2000"
+		needlearn="0"
+		description="&#10;Unleashes a devastating 5-SQM wolf fang rush while fused, hitting the center path and adjacent sides with bonus damage on marked targets.&#10;Damage scales heavily with Taijutsu and level."
+		event="script"
+		value="4.kiba/20.1.chou_garouga.lua">
+		<vocation id="31;32;33;34;35" />
+	</instant>
+
+	<!-- Jutsus de Shino-->
+	<instant spellid="401"
+		icon="401"
+		name="Kikaichu"
+		words="kikaichu"
+		lvl="1"
+		mana="0"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Summons the Kikaichu swarm and fills all summon slots currently available to Shino.&#10;The insect form evolves every 5 player levels, up to form 60 at level 296. The swarm's speed follows its summoner.&#10;Maximum active Kikaichu: 1 from level 1, 2 from level 100, 3 from level 200, and 4 from level 300."
+		event="script"
+		value="5.shino/1.kikaichu.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant
+		spellid="402"
+		name="Mushi Bunshin"
+		words="mushi bunshin"
+		lvl="20"
+		mana="100"
+		exhaustion="15000"
+		needlearn="0"
+		description="&#10;Transforms one active Kikaichu into a clone bearing Shino's name, current appearance, and movement speed. Its Kikaichu form and health percentage are preserved.&#10;Nearby wild monsters are redirected to the clone while Shino becomes invisible and hides his health bar for 2 seconds.&#10;When struck, the clone bursts into insects, damaging and slowing nearby enemies. Cast again after exhaustion expires to restore the Kikaichu; other summoned Kikaichu remain unchanged."
+		event="script"
+		value="5.shino/2.mushi_bunshin.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant
+		spellid="403"
+		name="Mushi Dama"
+		words="mushi dama"
+		lvl="30"
+		mana="240"
+		exhaustion="2000"
+		needlearn="0"
+		description="&#10;Commands every active Kikaichu to release an insect blast around its own position, affecting creatures within 1 sqm.&#10;Each blast deals Earth damage based on Shino's level and Ninjutsu and reduces enemy movement speed by 100 for 2 seconds.&#10;Requires at least one active Kikaichu. Shino and his own summons are not damaged."
+		event="script"
+		value="5.shino/3.mushi_dama.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant
+		spellid="404"
+		name="Mushi Senpu"
+		words="mushi senpu"
+		lvl="40"
+		mana="300"
+		exhaustion="2500"
+		needlearn="0"
+		description="&#10;Releases a swirling cloud of Kikaichu around Shino, hitting all nearby enemies within 1 sqm.&#10;Deals Death damage based on Shino's level and Ninjutsu. Does not affect Shino or his own summons."
+		event="script"
+		value="5.shino/4.mushi_senpu.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant
+		spellid="405"
+		name="Kikaichu Ganseki"
+		words="kikaichu ganseki"
+		lvl="50"
+		mana="280"
+		exhaustion="2000"
+		needlearn="0"
+		description="&#10;Orders the Kikaichu to strike the selected target, dealing physical damage that scales with Shino's Ninjutsu.&#10;The strike deals increased damage if the target is already paralyzed."
+		event="script"
+		value="5.shino/5.kikaichu_ganseki.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant spellid="406"
+		icon="406"
+		name="Mushi Kabe"
+		words="mushi kabe"
+		lvl="70"
+		mana="500"
+		exhaustion="2000"
+		needlearn="0"
+		description="&#10;Forms a 2-tile-deep, 5-tile-wide insect barrier in front of Shino, based on his facing direction.&#10;The barrier pulses repeatedly, dealing Death damage and reducing the movement speed of enemies on its tiles.&#10;The barrier does not affect Shino or his own summons."
+		event="script"
+		value="5.shino/7.mushi_kabe.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant spellid="407"
+		icon="407"
+		name="Mushi Yama"
+		words="mushi yama"
+		lvl="80"
+		mana="420"
+		exhaustion="3000"
+		needlearn="0"
+		selftarget="1"
+		description="&#10;Releases a dense swarm of Kikaichu in a diamond shape around Shino, dealing Death damage based on his level and Ninjutsu.&#10;Does not affect Shino or his own summons."
+		event="script"
+		value="5.shino/8.mushi_yama.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant spellid="408"
+		icon="408"
+		name="Kikaichu Chokusen"
+		words="kikaichu chokusen"
+		lvl="100"
+		mana="450"
+		exhaustion="4000"
+		needlearn="0"
+		description="&#10;Sends the Kikaichu in a straight line up to 7 tiles in the direction Shino is facing.&#10;The insects strike creatures along the path, dealing physical damage and applying a movement slow.&#10;Damage scales with Shino's Ninjutsu."
+		event="script"
+		value="5.shino/10.kikaichu_chokusen.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant spellid="409"
+		icon="409"
+		name="Mushi Shunshin"
+		words="mushi shunshin"
+		lvl="100"
+		mana="0"
+		exhaustion="0"
+		needlearn="0"
+		selftarget="1"
+		aggressive="0"
+		description="&#10;Marks Shino's current tile with an insect signal and displays his distance to it while moving. Casting again within range begins a return channel that teleports him to the mark when complete.&#10;Moving beyond the allowed range removes the mark, requiring a new one to be placed."
+		event="script"
+		value="5.shino/10.1.mushi_shunshin.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant spellid="410"
+		icon="410"
+		name="Kikaichu Tatsumaki"
+		words="kikaichu tatsumaki"
+		lvl="120"
+		mana="550"
+		exhaustion="4500"
+		needlearn="0"
+		description="&#10;Summons a swirling tornado of Kikaichu starting in front of Shino that rapidly accelerates forward.&#10;Enemies caught along its path take Death damage based on Shino's level and Ninjutsu and are slowed briefly. Does not affect Shino or his own summons."
+		event="script"
+		value="5.shino/12.kikaichu_tatsumaki.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<instant spellid="411"
+		icon="411"
+		name="Kikaichu Kousaku"
+		words="kikaichu kousaku"
+		lvl="150"
+		mana="600"
+		exhaustion="10000"
+		needlearn="0"
+		selftarget="1"
+		aggressive="0"
+		description="&#10;Places an insect mark beneath Shino. The mark pulses while active and is canceled if Shino moves away or logs out.&#10;The first hostile creature that comes near triggers the Kikaichu pursuit. The insects move toward it and create a 3-stage Death explosion that deals increasing damage and slows enemies.&#10;Casting again replaces the existing mark."
+		event="script"
+		value="5.shino/15.kikaichu_kousaku.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+	
+	<instant
+		spellid="412"
+		name="Kikaichu Shinkon"
+		words="kikaichu shinkon"
+		lvl="200"
+		mana="650"
+		exhaustion="10000"
+		needlearn="0"
+		needtarget="1"
+		description="&#10;Marks the target creature with a Kikaichu pheromone for 10 seconds.&#10;Shino and every active Kikaichu deal double damage to the marked target. When cast, each active Kikaichu also launches a coordinated Death strike at the target."
+		event="script"
+		value="5.shino/20.kikaichu_shinkon.lua">
+		<vocation id="36;37;38;39;40" />
+	</instant>
+
+	<!-- Jutsus de Hinata-->
+	<instant spellid="501"
+		icon="501"
+		name="Juken"
+		words="juken"
+		lvl="10"
+		mana="0"
+		exhaustion="1000"
+		needtarget="1"
+		range="1"
+		needlearn="0"
+		description="&#10;A fast single-target Gentle Fist strike for an adjacent enemy. Damage scales with Hinata's level, Taijutsu, and Ninjutsu. Byakugan increases the damage at higher levels."
+		event="script"
+		value="6.hinata/1.juken.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant spellid="502"
+		icon="502"
+		name="Hakke Kaiten"
+		words="hakke kaiten"
+		lvl="20"
+		mana="250"
+		exhaustion="2000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Hinata spins a chakra barrier around herself, dealing Death damage to adjacent enemies and pushing them away. Damage scales with level, Taijutsu, and Ninjutsu. While active, it reduces incoming damage and reflects part of the prevented damage back to the attacker."
+		event="script"
+		value="6.hinata/2.hakke_kaiten.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant
+		spellid="503"
+		name="Hakke Kusho"
+		words="hakke kusho"
+		lvl="40"
+		mana="150"
+		exhaustion="0"
+		direction="1"
+		range="1"
+		blockwalls="1"
+		needlearn="0"
+		description="&#10;A directional strike that hits an enemy directly in front of Hinata, with a forward impact and a push when space allows. Damage scales equally with Taijutsu and Ninjutsu, as well as with level. Byakugan increases the damage at higher levels."
+		event="script"
+		value="6.hinata/3.hakke_kusho.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant
+		spellid="504"
+		name="Shugohakke"
+		words="shugohakke"
+		lvl="60"
+		mana="350"
+		exhaustion="0"
+		needlearn="0"
+		description="&#10;Unleashes 10 rapid physical strikes around Hinata. Damage scales with her level, Taijutsu, and Ninjutsu. She can move and targets are not immobilized. Grants 20% damage resistance for 3 seconds, increased to 25% while Byakugan is active. Byakugan also increases damage by 10% at level 10 up to 30% at level 300. Targets are pushed away on the final strike when space allows."
+		event="script"
+		value="6.hinata/4.shugohakke.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant spellid="505"
+		icon="505"
+		name="Hakke Sanjuni Sho"
+		words="hakke sanjuni sho"
+		lvl="80"
+		mana="600"
+		exhaustion="0"
+		needtarget="1"
+		range="1"
+		needlearn="0"
+		description="&#10;Requires an adjacent target. Damage scales with Hinata's level, Taijutsu, and Ninjutsu. She performs five fast strike sequences representing 2, 4, 8, 16, and 32 palms over about 1.2 seconds. If the target moves just out of reach, Hinata attempts a short jump to continue the combo. Neither combatant is immobilized. Byakugan increases damage by 10% at level 10 up to 30% at level 300. The final hit reduces the target's speed by 100 for 3 seconds."
+		event="script"
+		value="6.hinata/5.hakke_sanjuni_sho.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant spellid="506"
+		icon="506"
+		name="Jusho Soshiken"
+		words="jusho soshiken"
+		lvl="100"
+		mana="0"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Toggles Hinata's twin-lion chakra form, changing her outfit and combat power while active. It empowers Hakke Sanjuni Sho and gives her Fist attacks a chance to deal additional damage. It does not deal damage on its own. Cast again to deactivate it manually."
+		event="script"
+		value="6.hinata/6.jusho_soshiken.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant
+		spellid="507"
+		name="Juho Soshiken Ogi"
+		words="juho soshiken ogi"
+		lvl="120"
+		mana="850"
+		exhaustion="3000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Hinata unleashes a wide area attack that deals Death damage. Damage scales with level, Taijutsu, and Ninjutsu; Byakugan increases its damage at higher levels."
+		event="script"
+		value="6.hinata/7.juho_soshiken_ogi.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+	<instant spellid="508" 
+		name="Shugohakke Dai-Kaiten" 
+		words="shugohakke dai kaiten" 
+		lvl="150" 
+		mana="750" 
+		exhaustion="3500" 
+		selftarget="1" 
+		aggressive="1" 
+		needlearn="0" 
+		description="&#10;Dashes forward, dragging enemies caught in front along safe tiles. Upon landing, Hinata spins a chakra barrier that deals Death damage and pushes enemies away. Damage scales with level, Taijutsu, and Ninjutsu, and is empowered by Byakugan." event="script" value="6.hinata/8.shugohakke_dai_kaiten.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+
+	<!-- Rock Lee -->
+	<instant
+		spellid="700"
+		name="Gaiden"
+		words="gaiden"
+		lvl="10"
+		mana="0"
+		exhaustion="1000"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Essa t�cnica aumenta o Taijutsu em +10 por 1 minuto."
+		needlearn="0"
+		event="script"
+		value="rock_lee/1.gaiden.lua">
+		<vocation id="49;50;51;52;53;54;55" />
+	</instant>
+
+	<instant
+		spellid="701"
+		icon="701"
+		name="Gouken"
+		words="gouken"
+		lvl="10"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;O usu�rio desfere um soco frontal massivo, projetando o impacto do golpe em uma linha vertical de 3 SQMs � frente do personagem. Causa dano f�sico baseado no Level e Taijutsu."
+		needlearn="0"
+		event="script"
+		value="rock_lee/1.gouken.lua">
+		<vocation id="49;50;51;52;53;54;55" />
+	</instant>
+
+	<instant
+		spellid="702"
+		icon="702"
+		name="Open Gate"
+		words="open gate"
+		lvl="20"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Ao abrir a primeira porta, o usu�rio libera uma onda de energia que aumenta significativamente sua velocidade e for�a. Durante a dura��o do efeito, o personagem recebe um b�nus de +20 em Taijutsu e um aumento de 50% na velocidade de movimento. Ideal para surpreender os inimigos com ataques r�pidos e devastadores."
+		needlearn="0"
+		event="script"
+		value="rock_lee/2.open_gate.lua">
+		<vocation id="49;50;51;52;53;54;55" />
+	</instant>
+
+	<instant
+		spellid="703"
+		icon="703"
+		name="Close Gate"
+		words="close gate"
+		lvl="20"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Ao fechar a primeira porta, o usu�rio libera uma onda de energia que reduz significativamente sua velocidade e for�a. Durante a dura��o do efeito, o personagem perde o b�nus de +20 em Taijutsu e o aumento de 50% na velocidade de movimento."
+		needlearn="0"
+		event="script"
+		value="rock_lee/2.close_gate.lua">
+		<vocation id="49;50;51;52;53;54;55" />
+	</instant>
+
+	<instant
+		spellid="704"
+		icon="704"
+		name="Konoha Shoufuu"
+		words="konoha shoufuu"
+		lvl="30"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;O usu�rio desfere um soco frontal massivo, projetando o impacto do golpe em uma linha vertical de 3 SQMs � frente do personagem. Causa dano f�sico baseado no Level e Taijutsu."
+		needlearn="0"
+		event="script"
+		value="rock_lee/3.konoha_shoufuu.lua">
+		<vocation id="49;50;51;52;53;54;55" />
+	</instant>
+
+	<!-- Todos -->
+	<instant spellid="5001"
+		icon="5001"
+		name="Ranpu"
+		words="ranpu"
+		description="&#10;Creates a soft light around the user, allowing them to see in the dark.&#10;The light follows the user and lasts for 6 minutes and 10 seconds."
+		lvl="5"
+		mana="20"
+		aggressive="0"
+		selftarget="1"
+		exhaustion="1000"
+		needlearn="0"
+		event="script"
+		value="all/ranpu.lua">
+	</instant>
+
+	<instant spellid="5002"
+		icon="5002"
+		name="Orioke"
+		words="orioke"
+		aggressive="0"
+		selftarget="1"
+		description="&#10;Transforms the user into a feminine outfit for 10 seconds and releases a cloud of smoke.&#10;If Ebisu is nearby, the transformation triggers a special reaction."
+		exhaustion="2000"
+		event="script"
+		value="all/orioke.lua">
+	</instant>
+
+	<instant spellid="5003"
+		icon="5003"
+		name="Chakra Speed"
+		words="chakra speed"
+		description="&#10;Increases the user's movement speed by 50 for 20 seconds.&#10;Requires at least 5 Chakra Control to use."
+		lvl="5"
+		mana="50"
+		aggressive="0"
+		selftarget="1"
+		exhaustion="1000"
+		needlearn="0"
+		needmana="0"
+		event="script"
+		value="all/chakra_speed.lua">
+	</instant>
+
+	<!--<rune
+	name="sajin sougeki" id="2295"
+		allowfaruse="1" charges="1" lvl="40" maglv="0"
+		exhaustion="2000" blocktype="all" event="script" value="gaara/sunna wall.lua">
+	</rune>
+	<rune name="Wild Growth" id="2269"
+		allowfaruse="1" charges="2" lvl="27" maglv="8"
+		exhaustion="1000" blocktype="all" event="script" value="support/wild growth rune.lua">
+	</rune>-->
+
+	<!-- Jutsus de Sai-->
+	<!--<instant
+	<instant name="Cumulated Choju" words="cumulated choju"
+		lvl="100" mana="100" exhaustion="2000"
+		needlearn="0" event="script" value="sai/cumulated choju.lua">
+	</instant>
+	<instant name="Kireme" words="kireme" lvl="30" mana="400"
+		direction="1" exhaustion="0"
+		needlearn="0" event="script" value="sai/kireme.lua">
+	</instant>
+	<instant name="Sumi Nagashi" words="Sumi Nagashi" lvl="50"
+		mana="400" exhaustion="1000"
+		needlearn="0" event="script" value="sai/sumi nagashi.lua">
+	</instant>
+	<instant name="Choju Giga" words="choju giga" lvl="70"
+		mana="680" exhaustion="0" needlearn="0"
+		event="script" value="sai/Choju Giga.lua">
+	</instant>
+	<instant name="Sumigasumi No Jutsu"
+		words="sumigasumi no jutsu" lvl="150" mana="1750"
+		exhaustion="0" needlearn="0" event="script" value="sai/Sumigasumi No Jutsu.lua">
+	</instant>
+	<instant name="Choju Shoo" words="choju shoo" lvl="200"
+		mana="2400" exhaustion="0" needlearn="0"
+		event="script" value="sai/choju shoo.lua">
+	</instant>
+	<instant name="Koshi Shoo No Tandan"
+		words="koshi shoo no tandan" lvl="250" mana="2800"
+		exhaustion="0" needlearn="0" event="script" value="sai/Koshi Shoo No Tandan.lua">
+	</instant>-->
+
+	<!-- Jutsus de Chouji-->
+	<!--<instant
+	name="Nikudan Sensha" words="nikudan sensha"
+		lvl="30" mana="250" direction="1"
+		exhaustion="2000" needlearn="0" event="script" value="chouji/Nikudan Sensha.lua">
+	</instant>
+	<instant name="Bubun Baika no Jutsu"
+		words="Bubun Baika no Jutsu" lvl="50" mana="400"
+		exhaustion="2000" range="3" casterTargetOrDirection="1" needlearn="0" event="script"
+		value="chouji/Bubun Baika no Jutsu.lua">
+	</instant>
+	<instant name="Choudan Bakugeki" words="Choudan Bakugeki"
+		lvl="80" mana="660" exhaustion="2000"
+		range="1" casterTargetOrDirection="1" needlearn="0" event="script"
+		value="chouji/Choudan Bakugeki.lua">
+	</instant>
+	<instant name="Harite Chou" words="harite chou" lvl="130"
+		mana="1050" exhaustion="2000"
+		needlearn="0" event="script" value="chouji/Harite Chou.lua">
+	</instant>
+	<instant name="Nikudan Sensha Chou"
+		words="nikudan sensha chou" lvl="170" mana="1400"
+		direction="1" exhaustion="2000" needlearn="0" event="script"
+		value="chouji/Nikudan Sensha chou.lua">
+	</instant>
+	<instant name="Harite Nikudan" words="harite nikudan"
+		lvl="220" mana="1810" exhaustion="2000"
+		needlearn="0" event="script" value="chouji/Harite Nikudan.lua">
+	</instant>
+	<instant name="Nikudan Mizudan Senshanse"
+		words="nikudan mizudan senshanse" lvl="250"
+		mana="2050" direction="1" exhaustion="3000" needlearn="0" event="script"
+		value="chouji/Nikudan Mizudan Senshanse.lua">
+	</instant>-->
+
+	<!-- Jutsus de Tenten-->
+	<!--<instant
+	name="Dai Shoo No Me" words="dai shoo no me"
+		lvl="30" mana="250" exhaustion="2000"
+		range="3" casterTargetOrDirection="1" needlearn="0" event="script"
+		value="tenten/Dai Shoo no me.lua">
+	</instant>
+	<instant name="Dai Senkai" words="dai senkai" lvl="50"
+		mana="420" exhaustion="2000" range="3"
+		casterTargetOrDirection="1" needlearn="0" event="script" value="tenten/Dai Senkai.lua">
+	</instant>
+	<instant name="Sou Shuu Jin" words="sou shuu jin" lvl="70"
+		mana="560" exhaustion="2000"
+		needlearn="0" event="script" value="tenten/Sou Shuu Jin.lua">
+	</instant>
+	<instant name="Shou Shuu Destruction"
+		words="shou shuu destruction" lvl="130" mana="1020"
+		exhaustion="2000" range="3" casterTargetOrDirection="1" needlearn="0" event="script"
+		value="tenten/shou shuu destruction.lua">
+	</instant>
+	<instant name="Nekate Shuu Deki" words="nekate shuu deki"
+		lvl="170" mana="1400"
+		exhaustion="2000" needlearn="0" event="script" value="tenten/nekate Shuu deki.lua">
+	</instant>
+	<instant name="Sou Choju Shuu" words="sou choju shuu"
+		lvl="220" mana="1800" exhaustion="2000"
+		needlearn="0" event="script" value="tenten/sou choju shuu.lua">
+	</instant>-->
+
+	<!-- Jutsus de Ino-->
+	<!--<instant
+	name="Ninpou Hanna Kaishin"
+		words="ninpou hanna kaishin" lvl="50" mana="730"
+		exhaustion="2000" range="5" casterTargetOrDirection="1" needlearn="0" event="script"
+		value="ino/ninpou hanna kaishin.lua">
+	</instant>
+	<instant name="Ninpou Kaito" words="ninpou kaito"
+		lvl="100" mana="1300" exhaustion="2000"
+		direction="1" needlearn="0" event="script" value="ino/ninpou kaito.lua">
+	</instant>
+	<instant name="Shinteshin" words="shinteshin" lvl="150"
+		mana="2320" exhaustion="4000" range="8"
+		casterTargetOrDirection="1" needlearn="0" event="script" value="ino/shinteshin.lua">
+	</instant>
+	<instant name="Ninpou Kikaite No Jutsu"
+		words="ninpou kikaite no jutsu" lvl="200" mana="3380"
+		exhaustion="2000" needlearn="0" event="script" value="ino/ninpou kikaite no jutsu.lua">
+	</instant>
+	<instant name="Ninpou Tenkatsu No Jutsu"
+		words="ninpou tenkatsu no jutsu" lvl="250" mana="3700"
+		exhaustion="3000" needlearn="0" event="script" value="ino/ninpou tenkatsu no jutsu.lua">
+	</instant>-->
+
+	<!-- Jutsus de Rock Lee-->
+	<!--<instant
+	name="Close Gate" words="close gate" lvl="0"
+		mana="0" exhaustion="1000" needlearn="0"
+		event="script" value="rock lee/close gate.lua">
+	</instant>
+	<instant name="Gouken" words="gouken" lvl="10" mana="20"
+		exhaustion="1000" needlearn="0"
+		event="script" value="rock lee/gouken.lua">
+	</instant>
+	<instant name="Konoha Senpuu" words="konoha senpuu"
+		lvl="30" mana="140" exhaustion="0"
+		direction="1" needlearn="0" event="script" value="rock lee/konoha senpuu.lua">
+	</instant>
+	<instant name="Open Gate" words="open gate" lvl="40"
+		mana="0" exhaustion="1000" needlearn="0"
+		event="script" value="rock lee/open gate.lua">
+	</instant>
+	<instant name="Konoha Renpuu" words="konoha renpuu"
+		lvl="50" mana="240" exhaustion="0"
+		direction="1" needlearn="0" event="script" value="rock lee/konoha renpuu.lua">
+	</instant>
+	<instant name="Konoha Dai Senpuu"
+		words="konoha dai senpuu" lvl="80" mana="380" exhaustion="0"
+		direction="1" needlearn="0" event="script" value="rock lee/konoha dai senpuu.lua">
+	</instant>
+	<instant name="Omote Renge" words="omote renge" lvl="150"
+		mana="800" range="7"
+		casterTargetOrDirection="1" exhaustion="0" needlearn="0" event="script"
+		value="rock lee/omote renge.lua">
+	</instant>
+	<instant name="Ura Renge" words="ura renge" lvl="200"
+		mana="1000" exhaustion="0" selftarget="1"
+		needlearn="0" event="script" value="rock lee/ura renge.lua">
+	</instant>
+	<instant name="Reverse Lotus" words="reverse lotus"
+		lvl="250" mana="1250" exhaustion="0"
+		selftarget="1" needlearn="0" event="script" value="rock lee/reverse lotus.lua">
+	</instant>-->
+
+	<!-- Jutsus de Kankuro -->
+	<!--<instant
+	name="Karasu" words="karasu" lvl="10" mana="0" exhaustion="1000" needlearn="0"
+		event="script" value="kankurou/karasu.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Kuroari" words="kuroari" lvl="30" mana="0" exhaustion="1000" needlearn="0"
+		event="script" value="kankurou/kuroari.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Sanshouou" words="sanshouou" lvl="120" mana="0" exhaustion="1000" needlearn="0"
+		event="script" value="kankurou/sanshouou.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Sasori" words="sasori" lvl="200" mana="0" exhaustion="1000" needlearn="0"
+		event="script" value="kankurou/sasori.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Doku" words="doku" lvl="30" mana="250" exhaustion="2000" range="3"
+		casterTargetOrDirection="1" needlearn="0" event="script" value="kankurou/doku.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Doku Natsu" words="doku natsu" lvl="50" mana="400" exhaustion="2000"
+		needlearn="0" event="script" value="kankurou/doku natsu.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Doku Kenjin" words="doku kenjin" lvl="80" mana="620" exhaustion="2000" range="3"
+		casterTargetOrDirection="1" needlearn="0" event="script" value="kankurou/doku kenjin.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Toxic" words="toxic" lvl="100" mana="820" exhaustion="2000" selftarget="1"
+		needlearn="0" event="script" value="kankurou/toxic.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Dokungiri Zuyoku" words="dokungiri zuyoku" lvl="150" mana="1220"
+		exhaustion="2000" selftarget="1" needlearn="0" event="script"
+		value="kankurou/dokungiri zuyoku.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Doku Katsuko Hikiri" words="doku katsuko hikiri" lvl="200" mana="1620"
+		exhaustion="5000" needlearn="0" event="script" value="kankurou/doku katsuko hikiri.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>
+	<instant name="Doku Natsu Hikiri" words="doku natsu hikiri" lvl="250" mana="2020"
+		exhaustion="2000" selftarget="1" needlearn="0" event="script"
+		value="kankurou/doku natsu hikiri.lua">
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+		<vocation id="24" />
+	</instant>-->
+
+
+	<!-- Jutsus de Neji -->
+	<!--<instant
+	name="Hakke Hiasangi" words="hakke hiasangi"
+		lvl="30" mana="250" selftarget="1"
+		exhaustion="0" needlearn="0" event="script" value="neji/Hakke Hiasangi.lua">
+	</instant>
+	<instant name="Hakeshou Kaiten" words="hakeshou kaiten"
+		lvl="50" mana="420" selftarget="1"
+		exhaustion="0" needlearn="0" event="script" value="neji/hakeshou kaiten.lua">
+	</instant>
+	<instant name="Hakke Fujin No Jutsu"
+		words="hakke fujin no jutsu" lvl="75" mana="580" range="1"
+		casterTargetOrDirection="1" blockwalls="1" exhaustion="0" needlearn="0" event="script"
+		value="neji/hakke fujin no jutsu.lua">
+	</instant>
+	<instant name="Hakke Hiasangi Fujin"
+		words="hakke hiasangi fujin" lvl="100" mana="900"
+		selftarget="1" exhaustion="0" needlearn="0" event="script"
+		value="neji/Hakke hiasangi fujin.lua">
+	</instant>
+	<instant name="Hakke Hasangeki" words="hakke hasangeki"
+		lvl="150" mana="1320" blockwalls="0"
+		exhaustion="0" needlearn="0" event="script" value="neji/Hakke Hasangeki.lua">
+	</instant>
+	<instant name="Hakke Fujin Hari" words="hakke fujin hari"
+		lvl="200" mana="1800" selftarget="1"
+		exhaustion="0" needlearn="0" event="script" value="neji/Hakke fujin hari.lua">
+	</instant>
+	<instant name="Hakke Hyaku Nijuhachi Sho"
+		words="hakke hyaku nijuhachi sho" lvl="250"
+		mana="3100" blockwalls="0" exhaustion="0" needlearn="0" event="script"
+		value="neji/Hakke Hyaku Nijuhachi Sho.lua">
+	</instant>-->
+
+	<!-- Jutsus de Temari -->
+	<!--<instant
+	name="Fuusajin No Jutsu"
+		words="fuusajin no jutsu" lvl="30" mana="250" range="3"
+		casterTargetOrDirection="1" blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="temari/Fuusajin no jutsu.lua">
+	</instant>
+	<instant name="Reppushou No Jutsu"
+		words="reppushou no jutsu" lvl="50" mana="360"
+		exhaustion="2000" needlearn="0" event="script" value="temari/Reppushou no jutsu.lua">
+	</instant>
+	<instant name="Renkuudan No Jutsu"
+		words="renkuudan no jutsu" lvl="90" mana="640" direction="1"
+		exhaustion="2000" needlearn="0" event="script" value="temari/Renkuudan no jutsu.lua">
+	</instant>
+	<instant name="Fuuton Ninpou" words="fuuton ninpou"
+		lvl="130" mana="530" range="5"
+		casterTargetOrDirection="1" blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="temari/Fuuton Ninpou.lua">
+	</instant>
+	<instant name="Fuuton Sensha" words="fuuton sensha"
+		lvl="170" mana="830" blockwalls="1"
+		exhaustion="2000" needlearn="0" event="script" value="temari/Fuuton Sensha.lua">
+	</instant>-->
+
+	<!-- Jutsus de Gaara -->
+	<!--<instant
+		name="Suna Shuriken" words="suna shuriken"
+		lvl="10" mana="100" blockwalls="1"
+		exhaustion="1000" needlearn="0" event="script" value="gaara/suna shuriken.lua">
+	</instant>
+	<instant name="Sabaku Kyu" words="sabaku kyu" lvl="30"
+		mana="300" range="5"
+		casterTargetOrDirection="1" blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="gaara/sabaku kyu.lua">
+	</instant>
+	<instant name="Suna Wall" words="suna wall" lvl="40"
+		mana="400" blockwalls="1" exhaustion="2000"
+		needlearn="0" event="script" value="gaara/suna wall.lua">
+	</instant>
+	<instant name="Shukaku Form" words="shukaku form" lvl="40"
+		mana="100" exhaustion="1000"
+		needlearn="0" event="script" value="gaara/shukaku form.lua">
+	</instant>
+	<instant name="Suna No Yoroi" words="suna no yoroi"
+		lvl="50" mana="50" aggressive="0"
+		selftarget="1" exhaustion="1000" needlearn="0" event="script"
+		value="gaara/suna no yoroi.lua">
+	</instant>
+	<instant name="Suna No Yoroi Kyanseru"
+		words="suna no yoroi kyanseru" lvl="50" mana="50"
+		aggressive="0" selftarget="1" exhaustion="1000" needlearn="0" event="script"
+		value="gaara/suna no yoroi kyanseru.lua">
+	</instant>
+	<instant name="Sajin Sougeki" words="sajin sougeki"
+		lvl="70" mana="500" aggressive="0"
+		direction="1" exhaustion="2000" needlearn="0" event="script" value="gaara/sajin sougeki.lua">
+	</instant>
+	<instant name="Suna Ryuuna No Jutsu"
+		words="suna ryuuna no jutsu" lvl="80" mana="670" range="5"
+		casterTargetOrDirection="1" exhaustion="2000" needlearn="0"
+		script="gaara/suna ryuuna no jutsu.lua">
+	</instant>
+
+	<instant name="Suna Shigure" words="suna shigure"
+		lvl="130" mana="1200" blockwalls="1"
+		exhaustion="2000" needlearn="0" event="script" value="gaara/suna shigure.lua">
+	</instant>
+	<instant name="Suna Jinji No Jutsu"
+		words="suna jinji no jutsu" lvl="170" mana="2000"
+		direction="0" exhaustion="3000" needlearn="0" script="gaara/suna jinji no jutsu.lua">
+	</instant>
+	<instant name="Suna Bakuhatsu no Jutsu"
+		words="suna bakuhatsu no jutsu" lvl="250" mana="2550"
+		direction="0" exhaustion="3000" needlearn="0" script="gaara/Suna Bakuhatsu no Jutsu.lua">
+	</instant>-->
+
+	<!-- Jutsus de Shikamaru -->
+	<!--<instant
+		name="Kage Mane No Jutsu" words="kage mane no jutsu" lvl="10" mana="100" direction="1"
+		blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="shikamaru/kage mane no jutsu.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage Kibaku Fuuda" words="Kage kibaku fuuda"
+		lvl="30" mana="280" range="3"
+		casterTargetOrDirection="1" exhaustion="2000" needlearn="0"
+		script="shikamaru/Kage kibaku fuuda.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage Nui" words="kage nui" lvl="50"
+		mana="600" direction="1" exhaustion="2000"
+		needlearn="0" script="shikamaru/kage nui.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage Nui No Kimira"
+		words="kage nui no kimira" lvl="80" mana="720" direction="0"
+		exhaustion="2000" needlearn="0" script="shikamaru/kage nui no kimira.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="kage mane no sensha"
+		words="kage mane no sensha" lvl="100" mana="400"
+		direction="1" blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="shikamaru/kage mane no sensha.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage Mane No Kibaru"
+		words="kage mane no kibaru" lvl="120" mana="820"
+		direction="1" exhaustion="2000" needlearn="0" script="shikamaru/kage mane no kibaru.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage No Kishashou" words="kage no kishashou"
+		lvl="150" mana="910" direction="1"
+		blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="shikamaru/kage no kishashou.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage Kishabari No Jutsu"
+		words="kage kishabari no jutsu" lvl="200" mana="1500"
+		selftarget="1" exhaustion="2000" needlearn="0"
+		script="shikamaru/kage kishabari no jutsu.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>
+	<instant name="Kage Mane No Yaiba"
+		words="kage mane no yaiba" lvl="250" mana="700" direction="1"
+		blockwalls="1" exhaustion="2000" needlearn="0" event="script"
+		value="shikamaru/kage mane no yaiba.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+	</instant>-->
+
+	<!-- Jutsus de Monstros-->
+	<!-- sagas -->
+	<instant
+		spellid="10001"
+		name="Katon Goukakyu No Jutsu - Monster"
+		words="katon goukakyu no jutsu - monster"
+		lvl="0"
+		mana="0"
+		exhaustion="0"
+		direction="1"
+		needlearn="0"
+		event="script"
+		value="saga/katon_goukakyu_no_jutsu.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10002"
+		name="Ossos Um"
+		words="ossos um"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		range="4"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="monster/ossos1.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10003"
+		name="Ossos Dois"
+		words="ossos dois"
+		lvl="0"
+		mana="280"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/ossos2.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10004"
+		name="Water Dragon"
+		words="water dragon"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		range="4"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="monster/water dragon.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10005"
+		name="Stone Destruction"
+		words="stone destruction"
+		lvl="0"
+		mana="280"
+		exhaustion="2000"
+		range="4"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="stone destruction.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10006"
+		name="Stone Combusted"
+		words="stone combusted"
+		lvl="0"
+		mana="280"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="stone combusted.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10007"
+		name="Chakra Veil"
+		words="chakra veil"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		range="3"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="monster/chakra veil.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10008"
+		name="Chakra Cut"
+		words="chakra cut"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		range="3"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="monster/chakra cut.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10009"
+		name="shadown"
+		words="shadown"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="shadown.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10010"
+		name="monster kaiten"
+		words="monster kaiten"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="saga/monster kaiten.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10011"
+		name="Water Dragon"
+		words="Water Dragon"
+		event="script"
+		value="saga/dragao de agua.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10012"
+		name="Doku Insect Poison"
+		words="doku insect poison"
+		event="script"
+		value="monster/poisons/doku_insect_poison.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10013"
+		name="Fuuton Base"
+		words="fuuton base"
+		casterTargetOrDirection="1"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/fuuton_base.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10014"
+		name="Destruction On The Line"
+		words="destruction on the line"
+		direction="1"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/destruction_on_the_line.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10015"
+		name="Katon Ryuuka"
+		words="katon ryuuka"
+		direction="1"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/katon_ryuuka.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10016"
+		name="Sabaku Kyu - Monster"
+		words="sabaku kyu - monster"
+		event="script"
+		value="monster/gaara/sabaku_kyu.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10017"
+		name="Suna Jinji - Monster"
+		words="suna jinji monster"
+		direction="1"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/gaara/suna_jinji.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10018"
+		name="Suna Ryuuna - Monster"
+		words="suna ryyuuna monster"
+		direction="1"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/gaara/suna_ryuuna.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10019"
+		name="Hakke Hiasangi - Monster"
+		words="hakke hiasangi - monster"
+		lvl="0"
+		mana="0"
+		selftarget="1"
+		exhaustion="0"
+		needlearn="0"
+		event="script"
+		value="monster/neji/hakke_hiasangi.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10020"
+		name="Hakeshou Kaiten - Monster"
+		words="hakeshou kaiten - monster"
+		lvl="0"
+		mana="0"
+		selftarget="1"
+		exhaustion="0"
+		needlearn="0"
+		event="script"
+		value="monster/neji/hakeshou_kaiten.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10021"
+		name="Renkuudan - Monster"
+		words="renkuudan - monster"
+		lvl="0"
+		mana="0"
+		direction="1"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="monster/temari/renkuudan.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10022"
+		name="Dai Senkai - Monster"
+		words="dai senkai - monster"
+		lvl="0"
+		mana="0"
+		exhaustion="2000"
+		range="3"
+		casterTargetOrDirection="1"
+		needlearn="0"
+		event="script"
+		value="monster/dai_senkai.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10023"
+		name="Paralize - Monster"
+		words="paralize - monster"
+		lvl="0"
+		mana="0"
+		range="1"
+		casterTargetOrDirection="1"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="sai/paralize.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10024"
+		name="Oto-Nin Vibration"
+		words="oto-nin vibration"
+		lvl="0"
+		mana="0"
+		direction="1"
+		castsound="0"
+		blockwalls="1"
+		range="7"
+		npc="1"
+		needtarget="1"
+		exhaustion="2000"
+		event="script"
+		value="monster/otogakure_jutsus/oto_vibration.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10025"
+		name="Oto-Paralyze"
+		words="oto paralyze"
+		lvl="0"
+		mana="0"
+		direction="1"
+		castsound="0"
+		blockwalls="1"
+		range="7"
+		npc="1"
+		needtarget="1"
+		exhaustion="2000"
+		event="script"
+		value="monster/otogakure_jutsus/oto_paralyze.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10026"
+		name="Zankuuha"
+		words="zankuuha"
+		direction="1"
+		blockwalls="1"
+		range="7"
+		needtarget="1"
+		exhaustion="2000"
+		event="script"
+		value="monster/otogakure_jutsus/zankuuha.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10028"
+		name="Demon Poison"
+		words="Demon Poison"
+		event="script"
+		value="monster/gozu_and_meizu/demon_poison.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant
+		spellid="10029"
+		name="Zabuza Bunshin"
+		words="Zabuza Bunshin"
+		event="script"
+		value="monster/bunshins/zabuza.lua">
+		<vocation id="1000" />
+	</instant>
+	<!--<instant
+	spellid="10030" name="Kinobori no Jutsu"
+		words="kinobori" lvl="10" mana="20"
+		exhaustion="2000"
+		needlearn="0" event="script" value="training/kinobori.lua">
+	</instant>-->
+	<instant
+		spellid="10031"
+		name="Haku Bunshin"
+		words="Haku Bunshin"
+		event="script"
+		value="monster/bunshins/haku.lua">
+		<vocation id="1000" />
+	</instant>
+
+	<instant
+		spellid="10033"
+		name="Insect Poison One"
+		words="insect poison one"
+		description="&#10;Aplica um veneno que causa dano cont�nuo ao alvo."
+		event="script"
+		value="monster/poisons/insect_poison_one.lua">
+		<vocation id="1000" />
+	</instant>
+
+	<!-- Hyuuga -->
+	<instant
+		spellid="508"
+		name="Byakugan"
+		words="byakugan"
+		lvl="10"
+		mana="0"
+		exhaustion="1000"
+		description="&#10;Toggles Byakugan on or off. While active, it marks players, monsters, and NPCs on the minimap, grants Taijutsu and spell-damage bonuses, and increases the chance of extra damage from Fist attacks. Ghost players are not marked."
+		needlearn="0"
+		event="script"
+		value="hyuuga/1.byakugan.lua">
+		<vocation id="41;42;43;44;45;46;47;48" />
+	</instant>
+
+	<!-- Jutsus de Suporte -->
+	<!--<instant
+	spellid="10013"
+		name="Hide" words="hide" lvl="1" mana="0"
+		exhaustion="1000" needlearn="0"
+		event="script" value="all/hide.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+		<vocation id="5" />
+		<vocation id="6" />
+		<vocation id="7" />
+		<vocation id="8" />
+		<vocation id="9" />
+		<vocation id="10" />
+		<vocation id="11" />
+		<vocation id="12" />
+		<vocation id="13" />
+		<vocation id="14" />
+	</instant>
+	<instant spellid="10014" name="Chiyo" words="chiyo" lvl="5" mana="20"
+		aggressive="0" selftarget="1"
+		exhaustion="1000" needlearn="0" event="script" value="all/chiyo.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant spellid="10015" name="Mutto Chiyo" words="mutto chiyo" lvl="40"
+		mana="0" aggressive="0" selftarget="1"
+		exhaustion="1000" needlearn="0" event="script" value="all/mutto_chiyo.lua">
+		<vocation id="1000" />
+	</instant>
+	<instant spellid="10016" name="Ranpu" words="ranpu" lvl="5" mana="20"
+		aggressive="0" selftarget="1"
+		exhaustion="1000" needlearn="0" event="script" value="support/light.lua">
+		<vocation id="1" />
+		<vocation id="2" />
+		<vocation id="3" />
+		<vocation id="4" />
+		<vocation id="5" />
+		<vocation id="6" />
+		<vocation id="7" />
+		<vocation id="8" />
+		<vocation id="9" />
+		<vocation id="10" />
+		<vocation id="11" />
+		<vocation id="12" />
+		<vocation id="13" />
+		<vocation id="14" />
+
+		<vocation id="15" />
+		<vocation id="16" />
+		<vocation id="17" />
+		<vocation id="18" />
+		<vocation id="19" />
+		<vocation id="20" />
+		<vocation id="21" />
+		<vocation id="22" />
+		<vocation id="23" />
+
+		<vocation id="24" />
+		<vocation id="25" />
+		<vocation id="26" />
+		<vocation id="27" />
+		<vocation id="28" />
+		<vocation id="29" />
+		<vocation id="30" />
+		<vocation id="31" />
+		<vocation id="32" />
+	</instant>
+	<instant spellid="10017" name="Chakra Strike" words="chakra strike"
+		lvl="5" mana="20" range="3"
+		casterTargetOrDirection="1" blockwalls="1" exhaustion="0" needlearn="0" event="script"
+		value="chakra strike.lua">
+		<vocation id="1000" />
+	</instant>
+
+	<conjure spellid="10019" name="Create Explosive Kunai"
+		words="explosive kunai seisei" lvl="60" mana="400"
+		conjureId="2546" conjureCount="5" exhaustion="1000" needlearn="0" event="function"
+		value="conjureItem">
+		<vocation id="1000" />
+	</conjure>
+	<conjure spellid="10020" name="Create Kunai" words="kunai seisei" lvl="40"
+		mana="200" conjureId="2410"
+		conjureCount="5" exhaustion="1000" needlearn="0" event="function" value="conjureItem">
+		<vocation id="1000" />
+	</conjure>
+	<conjure spellid="10021" name="Create Shuriken" words="shuriken seisei"
+		lvl="25" mana="100" conjureId="2399"
+		conjureCount="5" exhaustion="1000" needlearn="0" event="function" value="conjureItem">
+		<vocation id="1000" />
+	</conjure>
+	<conjure spellid="10022" name="Create Sebon" words="sebon seisei" lvl="10"
+		mana="50" conjureId="2544"
+		conjureCount="5" exhaustion="1000" needlearn="0" event="function" value="conjureItem">
+		<vocation id="1000" />
+	</conjure>
+	<conjure spellid="10023" name="Shinteshin No Jutsu"
+		words="shinteshin no jutsu" lvl="30" mana="200" soul="0"
+		conjureId="2290" conjureCount="1" exhaustion="1000" needlearn="0" event="function"
+		value="conjureRune">
+		<vocation id="1000" />
+	</conjure>-->
+</spells>

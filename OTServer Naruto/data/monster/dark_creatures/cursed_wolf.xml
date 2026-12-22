@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Cursed Wolf" nameDescription="a cursed wolf" race="blood" experience="5000"
+  speed="410" manacost="2300">
+  <health now="1700" max="1700" />
+  <look type="79" corpse="2854" />
+  <targetchange interval="5000" chance="8" />
+  <strategy attack="100" defense="0" />
+  <flags>
+    <flag summonable="0" />
+    <flag attackable="1" />
+    <flag hostile="1" />
+    <flag illusionable="1" />
+    <flag convinceable="1" />
+    <flag pushable="0" />
+    <flag canpushitems="1" />
+    <flag canpushcreatures="1" />
+    <flag targetdistance="0" />
+    <flag staticattack="90" />
+    <flag runonhealth="100" />
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" skill="60" attack="62" />
+  </attacks>
+  <defenses armor="10" defense="11" />
+  <voices interval="5000" chance="10">
+    <voice sentence="Rrrrrrr.." />
+  </voices>
+  <loot>
+    <item id="2666" countmax="4" chance1="56000" chancemax="0" />
+  </loot>
+  <script>
+    <event name="mkillm"/>
+  </script>
+</monster>

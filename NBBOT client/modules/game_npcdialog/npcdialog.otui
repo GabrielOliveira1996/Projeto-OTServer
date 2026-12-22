@@ -1,0 +1,96 @@
+NpcDialogOptionButton < Button
+  height: 30
+  text-align: left
+  text-offset: 8 0
+  background-color: #22262d
+  border-width: 1
+  border-color: #3c424b
+  color: #e7e9ed
+
+  $hover:
+    background-color: #303741
+
+HeadlessWindow
+  id: npcDialogWindow
+  size: 560 290
+  anchors.centerIn: parent
+  padding: 14
+  image-color: #15191f
+  @onEscape: modules.game_npcdialog.close(true)
+
+  Panel
+    id: npcPortrait
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 150 150
+    background-color: #0b0e12
+    border-width: 1
+    border-color: #454c55
+
+    UIImageView
+      id: npcPortraitImage
+      anchors.fill: parent
+
+  Label
+    id: npcNameLabel
+    anchors.left: npcPortrait.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    height: 22
+    margin-left: 12
+    font: verdana-11px-rounded
+    color: #ffffff
+    text-align: left
+
+  Panel
+    id: dialoguePanel
+    anchors.left: npcPortrait.right
+    anchors.right: parent.right
+    anchors.top: npcNameLabel.bottom
+    margin-left: 12
+    margin-top: 5
+    height: 104
+    background-color: #0b0e12
+    border-width: 1
+    border-color: #303741
+
+    Label
+      id: dialogText
+      anchors.fill: parent
+      margin: 8
+      text-wrap: true
+      text-align: left
+      color: #e1e4e8
+
+  Label
+    id: optionsLabel
+    anchors.left: dialoguePanel.left
+    anchors.right: parent.right
+    anchors.top: dialoguePanel.bottom
+    margin-top: 8
+    height: 18
+    color: #c5cbd3
+    text: Escolha uma opcao:
+
+  ScrollablePanel
+    id: optionsPanel
+    anchors.left: dialoguePanel.left
+    anchors.right: parent.right
+    anchors.top: optionsLabel.bottom
+    anchors.bottom: closeButton.top
+    margin-top: 4
+    margin-bottom: 6
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  Button
+    id: closeButton
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 80 24
+    text: Fechar
+    background-color: #22262d
+    border-width: 1
+    border-color: #3c424b
+    @onClick: modules.game_npcdialog.close(true)

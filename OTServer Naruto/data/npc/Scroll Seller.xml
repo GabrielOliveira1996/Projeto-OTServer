@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-15"?>
+<npc name="Scroll Seller" script="data/npc/scripts/seller.lua" access="5" walkinterval="2000">
+	<health now="100" max="100" />
+	<look type="394" head="27" body="162" legs="154" feet="54" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Olá. Eu vendo pergaminhos." />
+		<parameter key="shop_buyable"
+			value="Empty Scroll,2132,100;Scroll Of Healing,2168,2000;Scroll Of Chakra,2214,2000;Scroll Of Speed,2169,3000;" />
+	</parameters>
+</npc>  

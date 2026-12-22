@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="akamaru[39]" nameDescription="a akamaru[39]" race="blood" experience="0" speed="0"
+  manacost="0">
+  <health now="1950" max="1950" />
+  <look type="32" />
+  <targetchange interval="2000" chance="0" />
+  <strategy attack="100" defense="0" />
+  <flags>
+    <flag summonable="1" />
+    <flag attackable="1" />
+    <flag hostile="1" />
+    <flag illusionable="1" />
+    <flag convinceable="1" />
+    <flag pushable="1" />
+    <flag canpushitems="0" />
+    <flag canpushcreatures="0" />
+    <flag targetdistance="1" />
+    <flag staticattack="90" />
+    <flag runonhealth="0" />
+  </flags>
+  <attacks>
+    <attack name="melee" interval="2000" skill="86" attack="84" />
+  </attacks>
+  <defenses armor="39" defense="39">
+    <defense name="healing" interval="1000" chance="100" min="10" max="10" />
+  </defenses>
+  <voices interval="5000" chance="10">
+    <voice sentence="GRRR!" />
+  </voices>
+</monster>

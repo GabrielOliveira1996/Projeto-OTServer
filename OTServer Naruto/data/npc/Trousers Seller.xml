@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-15"?>
+<npc name="Trousers Seller" script="data/npc/scripts/seller.lua" access="5" lookdir="1">
+	<health now="100" max="100" />
+	<look type="394" head="54" body="62" legs="114" feet="54" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Olá. Eu compro calças." />
+		<parameter key="shop_sellable"
+			value="Skeleton Trousers,2468,2000;Nature Trousers,2488,2000;Ragged Trousers,2495,100;Harem Trousers,2648,300;Black Trousers,2649,150" />
+	</parameters>
+</npc>  

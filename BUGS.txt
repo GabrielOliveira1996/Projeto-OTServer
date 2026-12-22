@@ -1,0 +1,16 @@
+ao mudar de linguagem os pontos de perdem.
+testar se ao mudar a linguagem as spells somem do assignspells.
+site não redireciona para criação pós login.
+
+colocar a funcionalidade de ao apertar enter ativar o chat.
+
+hotkey não consegue preenche quando está vazio. 
+alterar na source a cura por porcentagem por vocação da vida e chakra.
+curar a vida toda em menos de 20 segundos.
+
+ganhar mais pontos no inicio e menos no final.
+se ganhar 3 por nível, do 1 ao 50 ganha um total de 147.
+
+hp e chakra da sakura ajustados. -- OK
+
+stun ao usar o dai rendan

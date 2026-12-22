@@ -1,0 +1,1124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vocations>
+	<vocation id="0" name="None" description="none" needpremium="0" gaincap="5" gainhp="5"
+		gainmana="5" gainhpticks="6" gainhpamount="1" gainmanaticks="6" gainmanaamount="1"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="10" fromvoc="0"
+		attackable="no">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- NARUTO LV 0 -->
+	<vocation id="1" name="Naruto" description="a naruto" needpremium="0" gaincap="10" gainhp="20"
+		gainmana="10" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="1">
+		<formula meleeDamage="1.5" distDamage="1.2" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="2" name="Naruto Shippuden" description="a naruto shippuden" needpremium="0"
+		gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="116" gainmanaticks="1"
+		gainmanaamount="64" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="2" manager="0">
+		<formula meleeDamage="2.0" distDamage="1.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="3" name="Naruto War" description="a naruto shippuden" needpremium="0"
+		gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="236" gainmanaticks="1"
+		gainmanaamount="147" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="3" manager="0">
+		<formula meleeDamage="2.7" distDamage="2.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="4" name="Naruto Hokage" description="a naruto hokage" needpremium="0"
+		gaincap="10" gainhp="20"
+		gainmana="10" gainhpticks="1" gainhpamount="339" gainmanaticks="1"
+		gainmanaamount="207" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="4" manager="0">
+		<formula meleeDamage="3.2" distDamage="2.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- CLASSIC KYUUBI LV 30 -->
+	<vocation id="5" name="Kyuubi Chakra" description="a kyuubi form" needpremium="0"
+		gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="38" gainmanaticks="1"
+		gainmanaamount="21" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="1">
+		<formula meleeDamage="1.7" distDamage="1.2" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 60 -->
+	<vocation id="6" name="One-Tailed Kyuubi" description="a kyuubi form" needpremium="0"
+		gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="76" gainmanaticks="1"
+		gainmanaamount="42" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="1">
+		<formula meleeDamage="1.9" distDamage="1.2" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Kyuubi Shippuden LV 100 -->
+	<vocation id="7" name="Three-Tailed Shippuden Kyuubi" description="a kyuubi form"
+		needpremium="0" gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="146"
+		gainmanaticks="1" gainmanaamount="86" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="2" manager="0">
+		<formula meleeDamage="2.2" distDamage="1.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 140 -->
+	<vocation id="8" name="Four-Tailed Shippuden Kyuubi" description="a kyuubi form"
+		needpremium="0" gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="186"
+		gainmanaticks="1" gainmanaamount="106" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="2" manager="0">
+		<formula meleeDamage="3.0" distDamage="1.5" wandDamage="1.0" magDamage="1.1"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 200 -->
+	<vocation id="9" name="Kyuubi Chakra Mode" description="a kyuubi form" needpremium="0"
+		gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="266"
+		gainmanaticks="1" gainmanaamount="167" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0"
+		fromvoc="3" manager="0">
+		<formula meleeDamage="3.0" distDamage="2.0" wandDamage="1.0" magDamage="1.2"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- SANINS MODE LV 120 -->
+	<vocation id="10" name="Sanin Mode" description="a sanin mode"
+		needpremium="0" gaincap="10" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="146"
+		gainmanaticks="1" gainmanaamount="114" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="2" manager="0">
+		<formula meleeDamage="2.5" distDamage="1.5" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 200 -->
+	<vocation id="11" name="Shippuden Kyuubi Sanin Mode" description="a shippuden kyuubi sanin mode"
+		needpremium="0" gaincap="10" gainhp="20"
+		gainmana="10" gainhpticks="1" gainhpamount="306"
+		gainmanaticks="1" gainmanaamount="207" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="3" manager="0">
+		<formula meleeDamage="3.0" distDamage="2.0" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="12" name="Kage Kyuubi Sanin Mode" description="a kage kyuubi sanin mode"
+		needpremium="0" gaincap="10" gainhp="20"
+		gainmana="10" gainhpticks="1" gainhpamount="359"
+		gainmanaticks="1" gainmanaamount="227" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="4" manager="0">
+		<formula meleeDamage="3.5" distDamage="2.0" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- NARUTO BARION MODE 300 -->
+	<vocation id="13" name="Baryon Mode" description="a baryon mode"
+		needpremium="0" gaincap="10" gainhp="20"
+		gainmana="10" gainhpticks="1" gainhpamount="379"
+		gainmanaticks="1" gainmanaamount="247" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="4" manager="0">
+		<formula meleeDamage="3.7" distDamage="2.0" wandDamage="1.0" magDamage="2.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- SASUKE LV 0 -->
+	<vocation id="14" name="Sasuke" description="a sasuke" needpremium="0" gaincap="10" gainhp="10"
+		gainmana="20" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="14">
+		<formula meleeDamage="1.5" distDamage="1.0" wandDamage="1.0" magDamage="1.1"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="15" name="Sasuke Shippuden" description="a sasuke shippuden" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="68" gainmanaticks="1"
+		gainmanaamount="105" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="15" manager="0">
+		<formula meleeDamage="2.0" distDamage="1.5" wandDamage="1.0" magDamage="2.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 130 -->
+	<vocation id="16" name="Sasuke Taka Member" description="a sasuke taka member"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="104"
+		gainmanaticks="1" gainmanaamount="161" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="16" manager="0">
+		<formula meleeDamage="2.3" distDamage="1.5" wandDamage="1.0" magDamage="2.4"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="17" name="Sasuke War" description="a sasuke shippuden"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="154"
+		gainmanaticks="1" gainmanaamount="236" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="17" manager="0">
+		<formula meleeDamage="2.4" distDamage="1.5" wandDamage="1.0" magDamage="2.8"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="18" name="Sasuke Sasayaki" description="a sasuke sasayaki"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="214"
+		gainmanaticks="1" gainmanaamount="331" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="18" manager="0">
+		<formula meleeDamage="3.0" distDamage="1.5" wandDamage="1.0" magDamage="3.2"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- SASUKE CURSED SEAL LV 30 -->
+	<vocation id="19" name="Sasuke Cursed Seal One" description="a sasuke cursed" gaincap="10"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="22" gainmanaticks="1"
+		gainmanaamount="35" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="14" manager="0">
+		<formula meleeDamage="1.5" distDamage="1.0" wandDamage="1.0" magDamage="1.3"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 50 -->
+	<vocation id="20" name="Sasuke Cursed Seal Two" description="a sasuke cursed" gaincap="10"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="44" gainmanaticks="1"
+		gainmanaamount="70" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="14" manager="0">
+		<formula meleeDamage="1.7" distDamage="1.0" wandDamage="1.0" magDamage="1.6"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 70 -->
+	<vocation id="21" name="Sasuke Cursed Seal Three" description="a sasuke cursed" gaincap="10"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="66" gainmanaticks="1"
+		gainmanaamount="100" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="14" manager="0">
+		<formula meleeDamage="1.9" distDamage="1.0" wandDamage="1.0" magDamage="1.9"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 100 -->
+	<vocation id="22" name="Sasuke Shippuden Cursed" description="a sasuke shippuden cursed"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="86"
+		gainmanaticks="1" gainmanaamount="133" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="14" manager="0">
+		<formula meleeDamage="2.2" distDamage="1.5" wandDamage="1.0" magDamage="2.2"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Sakura LV 0 -->
+	<vocation id="23" name="Sakura" description="a sakura" needpremium="0" gaincap="10" gainhp="10"
+		gainmana="20" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="23">
+		<formula meleeDamage="1.5" distDamage="1.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="24" name="Sakura Kunoichi" description="a sakura kunoichi" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="29" gainmanaticks="1"
+		gainmanaamount="36" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="24" manager="0">
+		<formula meleeDamage="2.0" distDamage="2.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="25" name="Sakura Shippuden" description="a sakura shippuden" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="84" gainmanaticks="1"
+		gainmanaamount="121" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="25" manager="0">
+		<formula meleeDamage="2.5" distDamage="2.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.5" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="26" name="Sakura War" description="a sakura shippuden" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="154" gainmanaticks="1"
+		gainmanaamount="236" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="26" manager="0">
+		<formula meleeDamage="3.0" distDamage="2.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="2.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="27" name="Sakura Shinsu" description="a sakura shinsu" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="214" gainmanaticks="1"
+		gainmanaamount="331" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="27" manager="0">
+		<formula meleeDamage="3.5" distDamage="3.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="2.5" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+
+	<!-- Sakura Transforms -->
+	<!-- LV 100 -->
+	<vocation id="28" name="Sakura Shippuden Iryou Hei" description="a sakura shippuden iryou hei"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="95"
+		gainmanaticks="1" gainmanaamount="140" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="25" manager="0">
+		<formula meleeDamage="3.0" distDamage="2.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.5" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="29" name="Sakura War Iryou Hei" description="a sakura shippuden iryou hei"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="175"
+		gainmanaticks="1" gainmanaamount="275" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="26" manager="0">
+		<formula meleeDamage="3.5" distDamage="2.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="2.5" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 300 -->
+	<vocation id="30" name="Sakura Shinsu Iryou Hei" description="a sakura shinsu iryou hei"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="260"
+		gainmanaticks="1" gainmanaamount="405" manamultiplier="1.1" attackspeed="2000" soulmax="0"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="27" manager="0">
+		<formula meleeDamage="4.0" distDamage="3.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="3.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+
+	<!-- Kiba LV 0 -->
+	<vocation id="31" name="Kiba" description="a kiba" kiba="1" needpremium="0" gaincap="10" gainhp="15"
+		gainmana="15" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="31">
+		<formula meleeDamage="1.6" distDamage="1.4" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="32" name="Kiba Tracker" description="a kiba" kiba="1" needpremium="0" gaincap="10"
+		gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="32" gainmanaticks="1"
+		gainmanaamount="22" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="32">
+		<formula meleeDamage="2.0" distDamage="1.6" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="33" name="Kiba Shippuden" description="a kiba shippuden" kiba="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="95" gainmanaticks="1"
+		gainmanaamount="77" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="33" manager="0">
+		<formula meleeDamage="2.5" distDamage="2.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="34" name="Kiba War" description="a kiba shippuden" kiba="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="180" gainmanaticks="1"
+		gainmanaamount="147" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="34" manager="0">
+		<formula meleeDamage="3.1" distDamage="2.4" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="35" name="Kiba Veteran" description="a kiba veteran" kiba="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="250" gainmanaticks="1"
+		gainmanaamount="207" manamultiplier="1.1" attackspeed="2000" soulmax="0" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="35" manager="0">
+		<formula meleeDamage="3.7" distDamage="2.8" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Shino LV 0 -->
+	<vocation id="36" name="Shino" description="a shino" needpremium="0" gaincap="10" gainhp="15"
+		gainmana="15" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.1" attackspeed="1000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="36" manager="0">
+		<formula meleeDamage="1.2" distDamage="1.4" wandDamage="1.0" magDamage="1.2"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.5" sword="1.5" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="37" name="Shino Tracker" description="a shino" needpremium="0" gaincap="10"
+		gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="32" gainmanaticks="1"
+		gainmanaamount="36" manamultiplier="1.2" attackspeed="1000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="37" manager="0">
+		<formula meleeDamage="1.4" distDamage="1.7" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.5" sword="1.5" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="38" name="Shino Shippuden" description="a shino shippuden" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="95" gainmanaticks="1"
+		gainmanaamount="120" manamultiplier="1.2" attackspeed="1000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="38" manager="0">
+		<formula meleeDamage="1.6" distDamage="2.2" wandDamage="1.0" magDamage="1.9"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.5" sword="1.5" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="39" name="Shino War" description="a shino shippuden" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="180" gainmanaticks="1"
+		gainmanaamount="225" manamultiplier="1.3" attackspeed="1000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="39" manager="0">
+		<formula meleeDamage="1.8" distDamage="2.7" wandDamage="1.0" magDamage="2.4"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.5" sword="1.5" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="40" name="Shino Master Of Insects" description="a shino shippuden" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="250" gainmanaticks="1"
+		gainmanaamount="315" manamultiplier="1.3" attackspeed="1000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0"
+		fromvoc="40" manager="0">
+		<formula meleeDamage="2.0" distDamage="3.2" wandDamage="1.0" magDamage="2.9"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.5" sword="1.5" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.0" experience="1.0" />
+	</vocation>
+
+	<!-- Hinata LV 0 Bloqueada Inicialmente -->
+	<vocation id="41" name="Hinata" description="a hinata" hinata="1" needpremium="0" gaincap="10" gainhp="15"
+		gainmana="15" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.1" attackspeed="1400" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="41" manager="0">
+		<formula meleeDamage="1.4" distDamage="1.0" wandDamage="1.0" magDamage="1.1"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="42" name="Hinata Kunoichi" description="a hinata kunoichi" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="32" gainmanaticks="1"
+		gainmanaamount="32" manamultiplier="1.1" attackspeed="1350" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="42" manager="0">
+		<formula meleeDamage="1.7" distDamage="1.1" wandDamage="1.0" magDamage="1.3"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="43" name="Hinata Shippuden" description="a hinata shippuden" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="115" gainmanaticks="1"
+		gainmanaamount="115" manamultiplier="1.1" attackspeed="1300" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="43" manager="0">
+		<formula meleeDamage="2.1" distDamage="1.2" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="44" name="Hinata War" description="a hinata war" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="215" gainmanaticks="1"
+		gainmanaamount="215" manamultiplier="1.1" attackspeed="1200" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="44" manager="0">
+		<formula meleeDamage="2.7" distDamage="1.4" wandDamage="1.0" magDamage="1.9"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="45" name="Hinata Hyuuga Master" description="a hinata hyuuga master" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="300" gainmanaticks="1"
+		gainmanaamount="300" manamultiplier="1.1" attackspeed="1150" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="45" manager="0">
+		<formula meleeDamage="3.2" distDamage="1.5" wandDamage="1.0" magDamage="2.3"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.3" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Hinata Transforms -->
+	<!-- LV 100 -->
+	<vocation id="46" name="Hinata Byakugan" description="a hinata byakugan" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
+		gainmanaamount="135" manamultiplier="1.1" attackspeed="1250" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="43" manager="0">
+		<formula meleeDamage="2.3" distDamage="1.3" wandDamage="1.0" magDamage="1.7"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 200 -->
+	<vocation id="47" name="Hinata Twin Lion Fists" description="a hinata twin lion fists" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="245" gainmanaticks="1"
+		gainmanaamount="245" manamultiplier="1.1" attackspeed="1150" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="44" manager="0">
+		<formula meleeDamage="3.0" distDamage="1.5" wandDamage="1.0" magDamage="2.2"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 300 -->
+	<vocation id="48" name="Hinata Hamura Chakra" description="a hinata hamura chakra" hinata="1" needpremium="0"
+		gaincap="10" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="360" gainmanaticks="1"
+		gainmanaamount="360" manamultiplier="1.1" attackspeed="1100" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="45" manager="0">
+		<formula meleeDamage="3.6" distDamage="1.6" wandDamage="1.0" magDamage="2.7"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.3" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.5" axe="1.5" distance="1.5" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Rock Lee LV 0 -->
+	<vocation id="49" name="Rock Lee" description="a rock lee" needpremium="0" gaincap="30"
+		gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="7" gainmanaticks="1"
+		gainmanaamount="0" manamultiplier="1.1" attackspeed="1800" soulmax="100" gainsoulticks="1"
+		gainsoulamount="1" fromvoc="49">
+		<formula meleeDamage="1.5" distDamage="1.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="50" name="Rock Lee Shippuden" description="a rock lee shippuden" needpremium="0"
+		gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="140" gainmanaticks="1"
+		gainmanaamount="0" manamultiplier="1.1" attackspeed="1700" soulmax="100" gainsoulticks="1"
+		gainsoulamount="2" fromvoc="50" manager="0">
+		<formula meleeDamage="2.4" distDamage="1.2" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="51" name="Rock Lee War" description="a rock lee war" needpremium="0"
+		gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="275" gainmanaticks="1"
+		gainmanaamount="0" manamultiplier="1.1" attackspeed="1600" soulmax="100" gainsoulticks="1"
+		gainsoulamount="3" fromvoc="51" manager="0">
+		<formula meleeDamage="3.2" distDamage="1.4" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="52" name="Rock Lee Master" description="a rock lee master" needpremium="0"
+		gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="375" gainmanaticks="1"
+		gainmanaamount="0" manamultiplier="1.1" attackspeed="1500" soulmax="100" gainsoulticks="1"
+		gainsoulamount="4" fromvoc="52" manager="0">
+		<formula meleeDamage="3.8" distDamage="1.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Rock Lee Transforms (Eight Inner Gates) -->
+	<!-- LV 35 -->
+	<vocation id="53" name="Rock Lee Third Gate" description="a rock lee third gate"
+		needpremium="0" gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="45"
+		gainmanaticks="1" gainmanaamount="0" manamultiplier="1.1" attackspeed="1600" soulmax="100"
+		gainsoulticks="1" gainsoulamount="2" fromvoc="49" manager="0">
+		<formula meleeDamage="1.9" distDamage="1.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 200 -->
+	<vocation id="54" name="Rock Lee Sixth Gate" description="a rock lee sixth gate"
+		needpremium="0" gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="310"
+		gainmanaticks="1" gainmanaamount="0" manamultiplier="1.1" attackspeed="1400" soulmax="100"
+		gainsoulticks="1" gainsoulamount="3" fromvoc="50" manager="0">
+		<formula meleeDamage="3.0" distDamage="1.2" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 300 -->
+	<vocation id="55" name="Rock Lee Seventh Gate" description="a rock lee seventh gate"
+		needpremium="0" gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="500"
+		gainmanaticks="1" gainmanaamount="0" manamultiplier="1.1" attackspeed="1200" soulmax="100"
+		gainsoulticks="1" gainsoulamount="5" fromvoc="52" manager="0">
+		<formula meleeDamage="4.4" distDamage="1.5" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Neji LV 0 -->
+	<vocation id="56" name="Neji" description="a neji" needpremium="0" gaincap="15" gainhp="15"
+		gainmana="15" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="56" manager="0">
+		<formula meleeDamage="1.6" distDamage="1.0" wandDamage="1.0" magDamage="1.3"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="57" name="Neji Shippuden" description="a neji shippuden" needpremium="0"
+		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="115" gainmanaticks="1"
+		gainmanaamount="115" manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="57" manager="0">
+		<formula meleeDamage="2.2" distDamage="1.1" wandDamage="1.0" magDamage="1.7"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="58" name="Neji War" description="a neji war" needpremium="0"
+		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="215" gainmanaticks="1"
+		gainmanaamount="215" manamultiplier="1.3" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="58" manager="0">
+		<formula meleeDamage="2.8" distDamage="1.2" wandDamage="1.0" magDamage="2.1"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="59" name="Neji Hyuuga Prodigy" description="a neji hyuuga prodigy" needpremium="0"
+		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="300" gainmanaticks="1"
+		gainmanaamount="300" manamultiplier="1.3" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="59" manager="0">
+		<formula meleeDamage="3.1" distDamage="1.3" wandDamage="1.0" magDamage="2.4"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Neji Transforms -->
+	<!-- LV 30 -->
+	<vocation id="60" name="Neji Byakugan" description="a neji byakugan" needpremium="0"
+		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="35" gainmanaticks="1"
+		gainmanaamount="35" manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="56" manager="0">
+		<formula meleeDamage="1.8" distDamage="1.0" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 100 -->
+	<vocation id="61" name="Neji Eight Trigrams" description="a neji eight trigrams" needpremium="0"
+		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
+		gainmanaamount="135" manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="57" manager="0">
+		<formula meleeDamage="2.4" distDamage="1.1" wandDamage="1.0" magDamage="1.9"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 200 -->
+	<vocation id="62" name="Neji Heavenly Rotation" description="a neji heavenly rotation"
+		needpremium="0" gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="245"
+		gainmanaticks="1" gainmanaamount="245" manamultiplier="1.3" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="58" manager="0">
+		<formula meleeDamage="3.0" distDamage="1.2" wandDamage="1.0" magDamage="2.3"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 300 -->
+	<vocation id="63" name="Neji Byakugan Supreme" description="a neji byakugan supreme"
+		needpremium="0" gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="360"
+		gainmanaticks="1" gainmanaamount="360" manamultiplier="1.3" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="59" manager="0">
+		<formula meleeDamage="3.4" distDamage="1.3" wandDamage="1.0" magDamage="2.6"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Tenten LV 0 -->
+	<vocation id="65" name="Tenten" description="a tenten" needpremium="0" gaincap="15" gainhp="15"
+		gainmana="15" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
+		manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="1" gainsoulamount="1"
+		fromvoc="65" manager="0">
+		<formula meleeDamage="1.3" distDamage="1.5" wandDamage="1.0" magDamage="1.2"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="66" name="Tenten Weapons Apprentice" description="a tenten weapons apprentice"
+		needpremium="0" gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="32"
+		gainmanaticks="1" gainmanaamount="32" manamultiplier="1.2" attackspeed="2000" soulmax="100"
+		gainsoulticks="1" gainsoulamount="1" fromvoc="66" manager="0">
+		<formula meleeDamage="1.6" distDamage="1.9" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="67" name="Tenten Shippuden" description="a tenten shippuden" needpremium="0"
+		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="115" gainmanaticks="1"
+		gainmanaamount="115" manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="1"
+		gainsoulamount="2" fromvoc="67" manager="0">
+		<formula meleeDamage="2.0" distDamage="2.5" wandDamage="1.0" magDamage="1.9"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="68" name="Tenten War" description="a tenten war" needpremium="0" gaincap="15"
+		gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="215" gainmanaticks="1"
+		gainmanaamount="215" manamultiplier="1.3" attackspeed="2000" soulmax="100" gainsoulticks="1"
+		gainsoulamount="2" fromvoc="68" manager="0">
+		<formula meleeDamage="2.5" distDamage="3.0" wandDamage="1.0" magDamage="2.4"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="69" name="Tenten Sage Tools Master" description="a tenten sage tools master"
+		needpremium="0" gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="300"
+		gainmanaticks="1" gainmanaamount="300" manamultiplier="1.3" attackspeed="2000" soulmax="100"
+		gainsoulticks="1" gainsoulamount="3" fromvoc="69" manager="0">
+		<formula meleeDamage="2.9" distDamage="3.5" wandDamage="1.0" magDamage="2.8"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Shikamaru LV 0 -->
+	<vocation id="70" name="Shikamaru" description="a shikamaru" needpremium="0" gaincap="13"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="5" gainmanaticks="1"
+		gainmanaamount="12" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="70" manager="0">
+		<formula meleeDamage="1.0" distDamage="1.4" wandDamage="1.0" magDamage="1.3"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.4" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="71" name="Shikamaru Strategist" description="a shikamaru strategist"
+		needpremium="0" gaincap="13" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="20"
+		gainmanaticks="1" gainmanaamount="45" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="71" manager="0">
+		<formula meleeDamage="1.1" distDamage="1.8" wandDamage="1.0" magDamage="1.7"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.1" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.4" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="72" name="Shikamaru Shippuden" description="a shikamaru shippuden" needpremium="0"
+		gaincap="13" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="70" gainmanaticks="1"
+		gainmanaamount="155" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="72" manager="0">
+		<formula meleeDamage="1.2" distDamage="2.3" wandDamage="1.0" magDamage="2.1"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.4" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="73" name="Shikamaru War" description="a shikamaru war" needpremium="0" gaincap="13"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
+		gainmanaamount="295" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="73" manager="0">
+		<formula meleeDamage="1.4" distDamage="2.8" wandDamage="1.0" magDamage="2.6"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.2" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.4" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="74" name="Shikamaru Hokage Advisor" description="a shikamaru hokage advisor"
+		needpremium="0" gaincap="13" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="190"
+		gainmanaticks="1" gainmanaamount="410" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="74" manager="0">
+		<formula meleeDamage="1.5" distDamage="3.2" wandDamage="1.0" magDamage="3.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.4" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Chouji LV 0 -->
+	<vocation id="75" name="Chouji" description="a chouji" needpremium="0" gaincap="20" gainhp="20"
+		gainmana="10" gainhpticks="1" gainhpamount="8" gainmanaticks="1" gainmanaamount="5"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="75" manager="0">
+		<formula meleeDamage="1.6" distDamage="1.0" wandDamage="1.0" magDamage="1.1"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="76" name="Chouji Shippuden" description="a chouji shippuden" needpremium="0"
+		gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
+		gainmanaamount="75" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="76" manager="0">
+		<formula meleeDamage="2.3" distDamage="1.1" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="77" name="Chouji War" description="a chouji war" needpremium="0" gaincap="20"
+		gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="250" gainmanaticks="1"
+		gainmanaamount="135" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="77" manager="0">
+		<formula meleeDamage="3.0" distDamage="1.2" wandDamage="1.0" magDamage="2.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="78" name="Chouji Akimichi Head" description="a chouji akimichi head"
+		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="340"
+		gainmanaticks="1" gainmanaamount="185" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="78" manager="0">
+		<formula meleeDamage="3.5" distDamage="1.3" wandDamage="1.0" magDamage="2.3"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Chouji Transforms (Butterfly Mode por Patamar) -->
+	<!-- LV 35 (Base 74) -->
+	<vocation id="79" name="Chouji Butterfly Mode" description="a chouji butterfly mode"
+		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="55"
+		gainmanaticks="1" gainmanaamount="30" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="75" manager="0">
+		<formula meleeDamage="2.1" distDamage="1.1" wandDamage="1.0" magDamage="1.4"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 100 (Base 75) -->
+	<vocation id="80" name="Chouji Shippuden Butterfly Mode" description="a chouji shippuden butterfly mode"
+		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="160"
+		gainmanaticks="1" gainmanaamount="90" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="76" manager="0">
+		<formula meleeDamage="2.7" distDamage="1.2" wandDamage="1.0" magDamage="1.9"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 200 (Base 76) -->
+	<vocation id="81" name="Chouji War Butterfly Mode" description="a chouji war butterfly mode"
+		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="290"
+		gainmanaticks="1" gainmanaamount="155" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="77" manager="0">
+		<formula meleeDamage="3.4" distDamage="1.2" wandDamage="1.0" magDamage="2.4"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 300 (Base 77) -->
+	<vocation id="82" name="Chouji Akimichi Butterfly Mode" description="a chouji akimichi butterfly mode"
+		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="410"
+		gainmanaticks="1" gainmanaamount="220" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="78" manager="0">
+		<formula meleeDamage="4.0" distDamage="1.3" wandDamage="1.0" magDamage="2.8"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
+		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Ino LV 0 -->
+	<vocation id="83" name="Ino" description="a ino" needpremium="0" gaincap="10" gainhp="10"
+		gainmana="20" gainhpticks="1" gainhpamount="5" gainmanaticks="1" gainmanaamount="12"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="83" manager="0">
+		<formula meleeDamage="1.0" distDamage="1.4" wandDamage="1.0" magDamage="1.3"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.3" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="84" name="Ino Shippuden" description="a ino shippuden" needpremium="0" gaincap="10"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="70" gainmanaticks="1"
+		gainmanaamount="155" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="84" manager="0">
+		<formula meleeDamage="1.2" distDamage="2.2" wandDamage="1.0" magDamage="2.1"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.1" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.3" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="85" name="Ino War" description="a ino war" needpremium="0" gaincap="10"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
+		gainmanaamount="295" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="85" manager="0">
+		<formula meleeDamage="1.3" distDamage="2.8" wandDamage="1.0" magDamage="2.7"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.2" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.3" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="86" name="Ino Yamanaka Head" description="a ino yamanaka head" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="190" gainmanaticks="1"
+		gainmanaamount="410" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="86" manager="0">
+		<formula meleeDamage="1.4" distDamage="3.2" wandDamage="1.0" magDamage="3.1"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.2" armor="1.0" />
+		<skill fist="1.5" club="1.4" sword="1.3" axe="1.5" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Gaara LV 0 -->
+	<vocation id="87" name="Gaara" description="a gaara" needpremium="0" gaincap="10" gainhp="5"
+		gainmana="25" gainhpticks="1" gainhpamount="4" gainmanaticks="1" gainmanaamount="20"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="87" manager="0">
+		<formula meleeDamage="0.8" distDamage="1.5" wandDamage="1.0" magDamage="1.8"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="88" name="Gaara Shippuden" description="a gaara shippuden" needpremium="0"
+		gaincap="10" gainhp="5" gainmana="25" gainhpticks="1" gainhpamount="45" gainmanaticks="1"
+		gainmanaamount="240" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="88" manager="0">
+		<formula meleeDamage="0.9" distDamage="2.5" wandDamage="1.0" magDamage="3.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="89" name="Gaara Kazekage" description="a gaara kazekage" needpremium="0"
+		gaincap="10" gainhp="5" gainmana="25" gainhpticks="1" gainhpamount="85" gainmanaticks="1"
+		gainmanaamount="450" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="89" manager="0">
+		<formula meleeDamage="0.9" distDamage="3.2" wandDamage="1.0" magDamage="3.9"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.3" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="90" name="Gaara Sand Sovereign" description="a gaara sand sovereign"
+		needpremium="0" gaincap="10" gainhp="5" gainmana="25" gainhpticks="1" gainhpamount="120"
+		gainmanaticks="1" gainmanaamount="620" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="90" manager="0">
+		<formula meleeDamage="1.0" distDamage="3.8" wandDamage="1.0" magDamage="4.6"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.3" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Gaara Shukaku Transforms (Pre-Shippuden -> fromvoc="87") -->
+	<!-- LV 30 -->
+	<vocation id="91" name="Gaara Shukaku Arm" description="a gaara shukaku arm" needpremium="0"
+		gaincap="10" gainhp="5" gainmana="25" gainhpticks="1" gainhpamount="12" gainmanaticks="1"
+		gainmanaamount="75" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="87" manager="0">
+		<formula meleeDamage="0.9" distDamage="1.8" wandDamage="1.0" magDamage="2.2"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 50 -->
+	<vocation id="92" name="Gaara Shukaku Partial" description="a gaara shukaku partial"
+		needpremium="0" gaincap="10" gainhp="5" gainmana="25" gainhpticks="1" gainhpamount="22"
+		gainmanaticks="1" gainmanaamount="130" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="87" manager="0">
+		<formula meleeDamage="0.9" distDamage="2.2" wandDamage="1.0" magDamage="2.7"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 70 -->
+	<vocation id="93" name="Shukaku Full Form" description="a shukaku full form" needpremium="0"
+		gaincap="10" gainhp="5" gainmana="25" gainhpticks="1" gainhpamount="32" gainmanaticks="1"
+		gainmanaamount="185" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="87" manager="0">
+		<formula meleeDamage="1.0" distDamage="2.6" wandDamage="1.0" magDamage="3.2"
+			magHealingDamage="1.0" defense="1.3" magDefense="1.3" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Kankuro LV 0 -->
+	<vocation id="94" name="Kankuro" description="a kankuro" needpremium="0" gaincap="10" gainhp="10"
+		gainmana="20" gainhpticks="1" gainhpamount="5" gainmanaticks="1" gainmanaamount="12"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="94" manager="0">
+		<formula meleeDamage="0.9" distDamage="1.4" wandDamage="1.0" magDamage="1.2"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="95" name="Kankuro Puppeteer" description="a kankuro puppeteer" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="20" gainmanaticks="1"
+		gainmanaamount="45" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="95" manager="0">
+		<formula meleeDamage="1.0" distDamage="1.8" wandDamage="1.0" magDamage="1.6"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="96" name="Kankuro Shippuden" description="a kankuro shippuden" needpremium="0"
+		gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="70" gainmanaticks="1"
+		gainmanaamount="155" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="96" manager="0">
+		<formula meleeDamage="1.1" distDamage="2.4" wandDamage="1.0" magDamage="2.1"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="97" name="Kankuro War" description="a kankuro war" needpremium="0" gaincap="10"
+		gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
+		gainmanaamount="295" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="97" manager="0">
+		<formula meleeDamage="1.2" distDamage="2.9" wandDamage="1.0" magDamage="2.6"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.2" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="98" name="Kankuro Master Of Puppets" description="a kankuro master of puppets"
+		needpremium="0" gaincap="10" gainhp="10" gainmana="20" gainhpticks="1" gainhpamount="190"
+		gainmanaticks="1" gainmanaamount="410" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="98" manager="0">
+		<formula meleeDamage="1.3" distDamage="3.4" wandDamage="1.0" magDamage="3.0"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.6" distance="1.1" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!-- Temari LV 0 -->
+	<vocation id="99" name="Temari" description="a temari" needpremium="0" gaincap="13" gainhp="12"
+		gainmana="18" gainhpticks="1" gainhpamount="6" gainmanaticks="1" gainmanaamount="11"
+		manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0" gainsoulamount="0"
+		fromvoc="99" manager="0">
+		<formula meleeDamage="1.4" distDamage="1.2" wandDamage="1.0" magDamage="1.5"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.1" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.1" distance="1.4" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 30 -->
+	<vocation id="100" name="Temari Wind Adept" description="a temari wind adept" needpremium="0"
+		gaincap="13" gainhp="12" gainmana="18" gainhpticks="1" gainhpamount="24" gainmanaticks="1"
+		gainmanaamount="42" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="100" manager="0">
+		<formula meleeDamage="1.7" distDamage="1.3" wandDamage="1.0" magDamage="2.0"
+			magHealingDamage="1.0" defense="1.0" magDefense="1.1" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.1" distance="1.4" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 90 -->
+	<vocation id="101" name="Temari Shippuden" description="a temari shippuden" needpremium="0"
+		gaincap="13" gainhp="12" gainmana="18" gainhpticks="1" gainhpamount="80" gainmanaticks="1"
+		gainmanaamount="145" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="101" manager="0">
+		<formula meleeDamage="2.1" distDamage="1.4" wandDamage="1.0" magDamage="2.7"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.2" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.1" distance="1.4" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 180 -->
+	<vocation id="102" name="Temari War" description="a temari war" needpremium="0" gaincap="13"
+		gainhp="12" gainmana="18" gainhpticks="1" gainhpamount="155" gainmanaticks="1"
+		gainmanaamount="275" manamultiplier="1.1" attackspeed="2000" soulmax="100" gainsoulticks="0"
+		gainsoulamount="0" fromvoc="102" manager="0">
+		<formula meleeDamage="2.4" distDamage="1.5" wandDamage="1.0" magDamage="3.3"
+			magHealingDamage="1.0" defense="1.1" magDefense="1.2" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.1" distance="1.4" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<!-- LV 250 -->
+	<vocation id="103" name="Temari Wind Sovereign" description="a temari wind sovereign"
+		needpremium="0" gaincap="13" gainhp="12" gainmana="18" gainhpticks="1" gainhpamount="220"
+		gainmanaticks="1" gainmanaamount="380" manamultiplier="1.1" attackspeed="2000" soulmax="100"
+		gainsoulticks="0" gainsoulamount="0" fromvoc="103" manager="0">
+		<formula meleeDamage="2.7" distDamage="1.6" wandDamage="1.0" magDamage="3.8"
+			magHealingDamage="1.0" defense="1.2" magDefense="1.3" armor="1.0" />
+		<skill fist="1.6" club="1.4" sword="1.6" axe="1.1" distance="1.4" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+
+	<!--<vocation
+	id="58" name="Sai" description="a sai" needpremium="0" gaincap="10" gainhp="20"
+		gainmana="30" gainhpticks="2" gainhpamount="10" gainmanaticks="2" gainmanaamount="15"
+		manamultiplier="1.3" attackspeed="1000" soulmax="100" gainsoulticks="0" fromvoc="0">
+		<formula meleeDamage="1.0" distDamage="1.0" wandDamage="1.0" magDamage="1.0"
+			magHealingDamage="2.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.1" axe="2.0" distance="2.0" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<vocation id="60" name="Sai Shippuden" description="a sai shippuden" needpremium="0"
+		gaincap="10" gainhp="20" gainmana="30" gainhpticks="2" gainhpamount="10" gainmanaticks="2"
+		gainmanaamount="15" manamultiplier="1.3" attackspeed="1000" soulmax="100" gainsoulticks="0"
+		fromvoc="60" manager="0">
+		<formula meleeDamage="1.4" distDamage="1.0" wandDamage="1.0" magDamage="1.6"
+			magHealingDamage="2.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.1" axe="2.0" distance="2.0" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+	<vocation id="61" name="Sai Stronger" description="a sai shippuden" needpremium="0" gaincap="10"
+		gainhp="20" gainmana="30" gainhpticks="2" gainhpamount="10" gainmanaticks="2"
+		gainmanaamount="15" manamultiplier="1.3" attackspeed="1000" soulmax="100" gainsoulticks="0"
+		fromvoc="61" manager="0">
+		<formula meleeDamage="1.6" distDamage="1.0" wandDamage="1.0" magDamage="2.0"
+			magHealingDamage="2.0" defense="1.0" magDefense="1.0" armor="1.0" />
+		<skill fist="1.1" club="1.4" sword="1.1" axe="2.0" distance="2.0" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>-->
+
+	<vocation id="1000" name="Monster" description="a monster" needpremium="0" gaincap="10"
+		gainhp="15"
+		gainmana="10" gainhpticks="1" gainhpamount="5" gainmanaticks="2" gainmanaamount="5"
+		manamultiplier="1.3" attackspeed="1000" soulmax="0" gainsoulticks="0" fromvoc="1000">
+		<formula meleeDamage="0.5" distDamage="0.1" wandDamage="0.1" magDamage="0.1"
+			magHealingDamage="0.1" defense="0.1" magDefense="0.1" armor="0.1" />
+		<skill fist="1.1" club="1.3" sword="2.0" axe="2.0" distance="2.0" shielding="1.1"
+			fishing="1.1" experience="1.0" />
+	</vocation>
+</vocations>

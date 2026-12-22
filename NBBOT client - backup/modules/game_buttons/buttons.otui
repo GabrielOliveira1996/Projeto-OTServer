@@ -1,0 +1,67 @@
+GameNavigationButton < TopToggleButton
+  size: 60 54
+  margin-bottom: 4
+  image-source: /images/ui/button_rounded
+  image-clip: 0 0 22 23
+  image-border: 3
+  image-color: #1b2533
+  icon-size: 20 20
+  icon-offset: 0 -7
+  icon-color: #e2e8f0
+  font: verdana-9px-rounded
+  color: #d7e0ec
+  text-align: center
+  text-offset: 0 15
+  text-wrap: true
+
+  $hover !disabled:
+    image-clip: 0 23 22 23
+    image-color: #29394e
+    icon-color: #ffffff
+    color: #ffffff
+
+  $on:
+    image-clip: 0 46 22 23
+    image-color: #263b55
+    icon-color: #ffffff
+    color: #ffffff
+
+  $pressed:
+    image-clip: 0 46 22 23
+    image-color: #334b67
+
+Panel
+  id: buttonsWindow
+  anchors.top: parent.top
+  anchors.right: parent.right
+  anchors.bottom: parent.bottom
+  margin-top: 156
+  margin-right: 7
+  margin-bottom: 72
+  width: 76
+  padding: 4
+  background-color: #101722ee
+  border-width: 1
+  border-color: #35465c
+  focusable: false
+  phantom: false
+  &forceOpen: true
+
+  ScrollablePanel
+    id: buttons
+    anchors.fill: parent
+    margin-right: 4
+    padding: 0
+    vertical-scrollbar: navigationScrollBar
+    layout:
+      type: verticalBox
+      spacing: 3
+
+  VerticalScrollBar
+    id: navigationScrollBar
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    width: 4
+    step: 58
+    pixels-scroll: true

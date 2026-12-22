@@ -1,0 +1,8 @@
+Module
+  name: game_npcdialog
+  description: Click-driven NPC dialogue pilot
+  author: OTServer
+  sandboxed: true
+  scripts: [ npc_dialog ]
+  @onLoad: init()
+  @onUnload: terminate()
