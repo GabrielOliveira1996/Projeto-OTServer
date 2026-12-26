@@ -2,6 +2,7 @@ local DURATION_SECONDS = 3
 local PULSE_INTERVAL = 300
 local PULSE_COUNT = 6
 local EFFECT_KAITEN = 54
+local BYAKUGAN_STORAGE = STORAGE_HINATA_BYAKUGAN_ACTIVE
 
 local combat = createCombatObject()
 setCombatParam(combat, COMBAT_PARAM_TYPE, COMBAT_DEATHDAMAGE)
@@ -17,8 +18,13 @@ function onGetKaitenFormulaValues(cid, level, magLevel)
     local taijutsu = getPlayerSkillLevel(cid, SKILL_FIST)
     local ninjutsu = getPlayerMagLevel(cid)
     local baseDamage = level + taijutsu + ninjutsu
-    local minDamage = math.max(1, math.floor(baseDamage * 0.5))
-    local maxDamage = math.max(minDamage, math.floor(baseDamage * 0.75))
+    local multiplier = 1
+    if getPlayerStorageValue(cid, BYAKUGAN_STORAGE) > 0 then
+        multiplier = multiplier + getHinataByakuganDamageBonus(cid)
+    end
+
+    local minDamage = math.max(1, math.floor(baseDamage * 0.5 * multiplier))
+    local maxDamage = math.max(minDamage, math.floor(baseDamage * 0.75 * multiplier))
     return -minDamage, -maxDamage
 end
 
@@ -85,7 +91,9 @@ local function executePulse(cid, token, pulse)
     local effectPosition = {x = center.x - -1, y = center.y - -1, z = center.z}
     doSendMagicEffect(effectPosition, EFFECT_KAITEN)
     doCombat(cid, combat, positionToVariant(center))
-    pushTargets(cid, center)
+    if pulse == PULSE_COUNT then
+        pushTargets(cid, center)
+    end
 
     if pulse < PULSE_COUNT then
         addEvent(executePulse, PULSE_INTERVAL, cid, token, pulse + 1)

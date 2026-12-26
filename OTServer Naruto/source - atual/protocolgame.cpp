@@ -27,6 +27,7 @@
 #include "textlogger.h"
 #include "waitlist.h"
 #include "player.h"
+#include "condition.h"
 #include "connection.h"
 #include "networkmessage.h"
 #include "outputmessage.h"
@@ -1007,6 +1008,62 @@ void ProtocolGame::parseExtendedOpcode(NetworkMessage &msg)
 	if (!player)
 		return;
 
+	if (opcode == 101 && buffer.compare(0, 2, "Q|") == 0)
+	{
+		std::stringstream request(buffer.substr(2));
+		char type;
+		char separator;
+		uint32_t id;
+		if (!(request >> type >> separator >> id) || separator != '|')
+			return;
+
+		request >> std::ws;
+		if (!request.eof())
+			return;
+
+		uint32_t subId = 0;
+		if (type == 'G')
+		{
+			if (id == 1)
+				subId = EXHAUST_SPELL_GLOBAL;
+			else if (id >= 2 && id <= 4)
+				subId = SPELL_GROUP_EXHAUST_SUBID_BASE + id;
+			else
+				return;
+		}
+		else if (type == 'S' && id > 0 && id <= 65535)
+		{
+			subId = SPELL_EXHAUST_SUBID_BASE + id;
+		}
+		else
+		{
+			return;
+		}
+
+		int32_t remaining = 0;
+		Condition *condition = player->getCondition(CONDITION_EXHAUST, CONDITIONID_DEFAULT, subId);
+		if (condition && condition->getTicks() > remaining)
+			remaining = condition->getTicks();
+
+		if (type == 'G' && id == 1)
+		{
+			condition = player->getCondition(CONDITION_EXHAUST, CONDITIONID_DEFAULT, EXHAUST_COMBAT);
+			if (condition && condition->getTicks() > remaining)
+				remaining = condition->getTicks();
+		}
+		else if (type == 'G' && id == 2)
+		{
+			condition = player->getCondition(CONDITION_EXHAUST, CONDITIONID_DEFAULT, EXHAUST_HEALING);
+			if (condition && condition->getTicks() > remaining)
+				remaining = condition->getTicks();
+		}
+
+		std::stringstream response;
+		response << "R|" << type << "|" << id << "|" << remaining;
+		sendExtendedOpcode(101, response.str());
+		return;
+	}
+
 	CreatureEventList events = player->getCreatureEvents(CREATURE_EVENT_EXTENDED_OPCODE);
 	for (CreatureEventList::iterator it = events.begin(); it != events.end(); ++it)
 	{
@@ -1908,6 +1965,9 @@ void ProtocolGame::sendPlayerSpells()
 
 	msg->AddU16((uint16_t)playerSpells.size());
 
+	std::stringstream cooldownGroups;
+	cooldownGroups << "M|";
+	bool firstCooldownGroup = true;
 	for (std::vector<InstantSpell *>::iterator it = playerSpells.begin(); it != playerSpells.end(); ++it)
 	{
 		InstantSpell *spell = *it;
@@ -1920,7 +1980,21 @@ void ProtocolGame::sendPlayerSpells()
 		msg->AddU32(spell->getManaCost(player)); // Custo de Mana/Chakra
 		msg->AddString(spell->getDescription()); // Descrição Longa
 		msg->AddU16(spell->getLevel());
+
+		if (spell->getSpellId() != 0)
+		{
+			if (!firstCooldownGroup)
+				cooldownGroups << ",";
+			cooldownGroups << spell->getSpellId() << ":" << (uint32_t)spell->getCooldownGroup()
+				<< ":" << (uint32_t)spell->getSoulCost()
+				<< ":" << (uint32_t)spell->getSoulTooltipCost()
+				<< ":" << (uint32_t)spell->getSoulTooltipCondition();
+			firstCooldownGroup = false;
+		}
 	}
+
+	sendExtendedOpcode(0, "");
+	sendExtendedOpcode(101, cooldownGroups.str());
 }
 
 void ProtocolGame::sendAkamaruData()
@@ -2329,6 +2403,8 @@ void ProtocolGame::sendDistanceShoot(const Position &from, const Position &to, u
 
 void ProtocolGame::sendMagicEffect(const Position &pos, uint8_t type)
 {
+	if (type == 0xFF)
+		return;
 
 	NetworkMessage_ptr msg = getOutputBuffer();
 	if (msg)

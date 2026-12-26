@@ -41,15 +41,15 @@ local EVOLUTION_CONFIG = {
     {level = 180, fromVoc = {43, 46}, toVoc = 44}, -- Hinata Shippuden -> Hinata War
     {level = 250, fromVoc = {44, 47}, toVoc = 45}, -- Hinata War -> Hinata Hyuuga Master
 
-    -- Rock Lee (Base: 49, 50, 51, 52 | Transforms: 53..55)
-    {level = 90,  fromVoc = {49, 53}, toVoc = 50}, -- Rock Lee -> Rock Lee Shippuden
+    -- Rock Lee (Base: 49, 50, 51, 52)
+    {level = 90,  fromVoc = 49,       toVoc = 50}, -- Rock Lee -> Rock Lee Shippuden
     {level = 180, fromVoc = 50,       toVoc = 51}, -- Rock Lee Shippuden -> Rock Lee War
-    {level = 250, fromVoc = {51, 54}, toVoc = 52}, -- Rock Lee War -> Rock Lee Master
+    {level = 250, fromVoc = 51,       toVoc = 52}, -- Rock Lee War -> Rock Lee Master
 
-    -- Neji (Base: 56, 57, 58, 59 | Transforms: 60..63)
-    {level = 90,  fromVoc = {56, 60}, toVoc = 57}, -- Neji -> Neji Shippuden
-    {level = 180, fromVoc = {57, 61}, toVoc = 58}, -- Neji Shippuden -> Neji War
-    {level = 250, fromVoc = {58, 62}, toVoc = 59}, -- Neji War -> Neji Hyuuga Prodigy
+    -- Neji (Base vocations: 56, 57, 58, 59)
+    {level = 90,  fromVoc = 56, toVoc = 57}, -- Neji -> Neji Shippuden
+    {level = 180, fromVoc = 57, toVoc = 58}, -- Neji Shippuden -> Neji War
+    {level = 250, fromVoc = 58, toVoc = 59}, -- Neji War -> Neji Hyuuga Prodigy
 
     -- Tenten (Base: 65, 66, 67, 68, 69)
     {level = 30,  fromVoc = 65, toVoc = 66}, -- Tenten -> Tenten Weapons Apprentice
@@ -63,10 +63,10 @@ local EVOLUTION_CONFIG = {
     {level = 180, fromVoc = 72, toVoc = 73}, -- Shikamaru Shippuden -> Shikamaru War
     {level = 250, fromVoc = 73, toVoc = 74}, -- Shikamaru War -> Shikamaru Hokage Advisor
 
-    -- Chouji (Base: 75, 76, 77, 78 | Transforms: 79..82)
-    {level = 90,  fromVoc = {75, 79}, toVoc = 76}, -- Chouji -> Chouji Shippuden
-    {level = 180, fromVoc = {76, 80}, toVoc = 77}, -- Chouji Shippuden -> Chouji War
-    {level = 250, fromVoc = {77, 81}, toVoc = 78}, -- Chouji War -> Chouji Akimichi Head
+    -- Chouji (Base: 75, 76, 77, 78)
+    {level = 90,  fromVoc = 75, toVoc = 76}, -- Chouji -> Chouji Shippuden
+    {level = 180, fromVoc = 76, toVoc = 77}, -- Chouji Shippuden -> Chouji War
+    {level = 250, fromVoc = 77, toVoc = 78}, -- Chouji War -> Chouji Akimichi Head
 
     -- Ino (Base: 83, 84, 85, 86)
     {level = 90,  fromVoc = 83, toVoc = 84}, -- Ino -> Ino Shippuden
@@ -141,25 +141,25 @@ local VOCATION_OUTFITS = {
     [51] = 374, -- rock lee war
     [52] = 374, -- rock lee master
 
-    -- neji (substitua pelos lookTypes do seu cliente quando quiser)
-    [56] = 57, -- neji
+    -- neji
+    [56] = 206, -- neji
     [57] = 68, -- neji shippuden
     [58] = 171, -- neji war
     [59] = 171, -- neji hyuuga prodigy
 
     -- tenten
     [65] = 190, -- tenten
-    [66] = 390, -- tenten weapons apprentice
+    [66] = 196, -- tenten weapons apprentice
     [67] = 191, -- tenten shippuden
-    [68] = 191, -- tenten war
-    [69] = 191, -- tenten sage tools master
+    [68] = 197, -- tenten war
+    [69] = 199, -- tenten sage tools master
 
     -- shikamaru
     [70] = 6, -- shikamaru
-    [71] = 388, -- shikamaru strategist
+    [71] = 7, -- shikamaru strategist
     [72] = 5, -- shikamaru shippuden
     [73] = 5, -- shikamaru war
-    [74] = 5, -- shikamaru hokage advisor
+    [74] = 97, -- shikamaru hokage advisor
 
     -- chouji
     [75] = 180, -- chouji

@@ -751,7 +751,10 @@ bool ConditionRegeneration::serialize(PropWriteStream &propWriteStream)
 bool ConditionRegeneration::executeCondition(Creature *creature, int32_t interval)
 {
 	internalHealthTicks += interval;
-	internalManaTicks += interval;
+	Player *player = creature->getPlayer();
+	const bool naturalManaRegenerationSlowed = player && id == CONDITIONID_DEFAULT
+		&& player->getCondition(CONDITION_ATTRIBUTES, CONDITIONID_COMBAT, CONDITION_NEJI_TENKETSU_FUUIN_SUBID);
+	internalManaTicks += naturalManaRegenerationSlowed ? interval / 2 : interval;
 	internalSoulTicks += interval; // Acumula o tempo para o Soul
 
 	if (creature->getZone() != ZONE_PROTECTION)
@@ -768,7 +771,6 @@ bool ConditionRegeneration::executeCondition(Creature *creature, int32_t interva
 			creature->changeMana(manaGain);
 		}
 
-		Player *player = creature->getPlayer();
 		if (player && player->getVocation())
 		{
 			// Buscamos dinamicamente os segundos definidos no vocations.xml (ex: gainsoulticks="2")

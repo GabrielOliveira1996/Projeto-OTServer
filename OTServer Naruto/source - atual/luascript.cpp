@@ -1618,6 +1618,9 @@ void LuaScriptInterface::registerFunctions()
 	// doTeleportThing(cid, newpos[, pushmove])
 	lua_register(m_luaState, "doTeleportThing", LuaScriptInterface::luaDoTeleportThing);
 
+	// doCreateEmptyTile(pos)
+	lua_register(m_luaState, "doCreateEmptyTile", LuaScriptInterface::luaDoCreateEmptyTile);
+
 	// doTransformItem(uid, newId[, count/subType])
 	lua_register(m_luaState, "doTransformItem", LuaScriptInterface::luaDoTransformItem);
 
@@ -3316,6 +3319,29 @@ int32_t LuaScriptInterface::luaDoTeleportThing(lua_State *L)
 		errorEx(getError(LUA_ERROR_THING_NOT_FOUND));
 		lua_pushboolean(L, false);
 	}
+	return 1;
+}
+
+int32_t LuaScriptInterface::luaDoCreateEmptyTile(lua_State *L)
+{
+	PositionEx pos;
+	popPosition(L, pos);
+
+	if (pos.z >= MAP_MAX_LAYERS)
+	{
+		lua_pushboolean(L, false);
+		return 1;
+	}
+
+	if (Tile *tile = g_game.getTile(pos))
+	{
+		lua_pushboolean(L, tile->ground == NULL && tile->getThingCount() == 0);
+		return 1;
+	}
+
+	Tile *tile = new StaticTile(pos.x, pos.y, pos.z);
+	g_game.setTile(tile);
+	lua_pushboolean(L, g_game.getTile(pos) == tile);
 	return 1;
 }
 

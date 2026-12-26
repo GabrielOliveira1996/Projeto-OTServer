@@ -261,7 +261,7 @@ function refresh()
     onSkillChange(player, i, player:getSkillLevel(i), player:getSkillLevelPercent(i))
     onBaseSkillChange(player, i, player:getSkillBaseLevel(i))
 
-    if i > Skill.Fishing then
+    if i > 6 then
       toggleSkill('skillId'..i, hasAdditionalSkills)
     end
   end
@@ -467,6 +467,10 @@ end
 
 function onBaseMagicLevelChange(localPlayer, baseMagicLevel)
   setSkillBase('magiclevel', localPlayer:getMagicLevel(), baseMagicLevel)
+  local skill = skillsWindow:recursiveGetChildById('magiclevel')
+  if skill then
+    skill:setTooltip(tr('NINJUTSU\n+1 ponto aumenta este atributo em 1.\nNao existe dano fixo por ponto: cada jutsu usa uma formula propria com Ninjutsu, nivel e multiplicadores da vocacao.\nNivel atual: %d', localPlayer:getMagicLevel()))
+  end
 end
 
 function onSkillChange(localPlayer, id, level, percent)
@@ -478,4 +482,25 @@ end
 
 function onBaseSkillChange(localPlayer, id, baseLevel)
   setSkillBase('skillId'..id, localPlayer:getSkillLevel(id), baseLevel)
+  local descriptions = {
+    [0] = 'TAIJUTSU\n+1 ponto aumenta este atributo em 1, ate 100.\nAtaque desarmado: dano maximo = ceil(2 x (ataque x (Taijutsu + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).\nAtaque base desarmado: 7.',
+    [1] = 'AGILITY\n+1 ponto aumenta este atributo em 1, ate 100.\nReduz o intervalo de ataque em exatamente 15ms por ponto.\nDano usa este skill na formula de arma.',
+    [2] = 'KENJUTSU\n+1 ponto aumenta este atributo em 1, ate 100.\nDano usa: ceil(2 x (ataque da espada x (skill + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).',
+    [3] = 'TESSENJUTSU\n+1 ponto aumenta este atributo em 1, ate 100.\nDano usa: ceil(2 x (ataque do machado x (skill + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).',
+    [4] = 'SHURIKENJUTSU\n+1 ponto aumenta este atributo em 1, ate 100.\nArmas e jutsus que usam Distance somam ou multiplicam este valor conforme sua formula propria.',
+    [5] = 'DEFENSE\n+1 ponto aumenta este atributo em 1, ate 100.\nDefesa = ceil((Defense x 1 + defesa do equipamento x 2 + extraDefense) x fator de defesa).',
+    [6] = 'CHAKRA CONTROL\n+1 ponto aumenta Chakra Control em 1, ate 100.\nFaixa atual = 1 + ((Chakra Control - 1) / 10), arredondado para baixo.\nReducao total = Chakra Control x Faixa atual.\nExemplos: 10 reduz 10 mana, 20 reduz 40, 30 reduz 90 e 40 reduz 160.\nDentro de 11-20, cada ponto aumenta a reducao em 2; em 21-30, em 3; em 31-40, em 4.\nO custo final nunca fica abaixo de 50%% do custo original.\nExemplo com custo de 100: 10 = 90, 20 = 60, 30 = 50, 50 = 50.',
+    [7] = 'CRITICAL HIT CHANCE\nChance global: 7%%.\nMostra base e bonus enviados pelo servidor.',
+    [8] = 'CRITICAL HIT DAMAGE\nMultiplicador global: 1.\nMostra base e bonus enviados pelo servidor.',
+    [9] = 'LIFE LEECH CHANCE\nValor enviado pelo servidor.\nSem porcentagem global fixa no codigo revisado.',
+    [10] = 'LIFE LEECH AMOUNT\nValor enviado pelo servidor.\nSem ganho fixo por ponto no codigo revisado.',
+    [11] = 'MANA LEECH CHANCE\nValor enviado pelo servidor.\nSem porcentagem global fixa no codigo revisado.',
+    [12] = 'MANA LEECH AMOUNT\nValor enviado pelo servidor.\nSem ganho fixo por ponto no codigo revisado.'
+  }
+
+  local skill = skillsWindow:recursiveGetChildById('skillId'..id)
+  if skill then
+    local description = descriptions[id] or 'Atributo de skill fornecido pelo servidor.'
+    skill:setTooltip(tr(description) .. '\nNivel atual: ' .. tostring(localPlayer:getSkillLevel(id)))
+  end
 end

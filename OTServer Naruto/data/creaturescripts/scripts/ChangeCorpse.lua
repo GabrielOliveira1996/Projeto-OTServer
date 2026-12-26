@@ -93,22 +93,15 @@ function onDeath(cid, corpse, deathList)
         [73] = 2836, --- gate three
         [74] = 2837, --- gate four
 
-        [75] = 2816, --- shukaku one
-        [76] = 2816, --- shukaku two
+        [75] = 2826, --- chouji
+        [76] = 2826, --- chouji shippuden
+        [77] = 2827, --- chouji war
+        [78] = 2827, --- chouji akimichi head
 
-        [77] = 2838, --- tenten
-        [78] = 2839, --- tenten
-        [79] = 2840, --- tenten
-        [80] = 2840, --- tenten
-
-        [81] = 2847, --- sai cumulated
-
-        [82] = 2808, --- sage mode
-
-        [83] = 2837, --- gate seven
- 
-        [84] = 2816, --- shukaku form three
-        [85] = 2945, --- vazio
+        [83] = 2828, --- ino
+        [84] = 2828, --- ino shippuden
+        [85] = 2829, --- ino war
+        [86] = 2829, --- ino yamanaka head
 
         [86] = 2945, --- vazio
         [87] = 2945, --- vazio

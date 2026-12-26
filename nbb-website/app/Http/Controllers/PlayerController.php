@@ -15,8 +15,13 @@ class PlayerController extends Controller
             23 => 'Sakura',
             31 => 'Kiba',
             36 => 'Shino',
-            //41 => 'Hinata',
-            48 => 'Rock Lee'
+            41 => 'Hinata',
+            49 => 'Rock Lee',
+            56 => 'Neji',
+            65 => 'Tenten',
+            70 => 'Shikamaru',
+            75 => 'Chouji',
+            83 => 'Ino'
         ];
         return view('players.create', compact('vocations'));
     }
@@ -25,7 +30,7 @@ class PlayerController extends Controller
     {
         $request->validate([
             'name' => 'required|unique:players,name|min:3|max:20|regex:/^[a-zA-Z\s]*$/',
-            'vocation' => 'required|integer'
+            'vocation' => 'required|integer|in:1,14,23,31,36,41,49,56,65,70,75,83'
         ]);
 
         $vocationSettings = [
@@ -34,8 +39,13 @@ class PlayerController extends Controller
             23 => ['sex' => 0, 'looktype' => 387], // Sakura
             31 => ['sex' => 1, 'looktype' => 18],  // Kiba
             36 => ['sex' => 1, 'looktype' => 174], // Shino
-            //41 => ['sex' => 0, 'looktype' => 184], // Hinata
-            48 => ['sex' => 1, 'looktype' => 373],  // Rock Lee
+            41 => ['sex' => 0, 'looktype' => 184], // Hinata
+            49 => ['sex' => 1, 'looktype' => 373],  // Rock Lee
+            56 => ['sex' => 1, 'looktype' => 206],  // Neji
+            65 => ['sex' => 0, 'looktype' => 190], // Tenten
+            70 => ['sex' => 1, 'looktype' => 6],   // Shikamaru
+            75 => ['sex' => 1, 'looktype' => 180], // Chouji
+            83 => ['sex' => 0, 'looktype' => 176], // Ino
         ];
 
         $setup = $vocationSettings[$request->vocation] ?? ['sex' => 1, 'looktype' => 1];

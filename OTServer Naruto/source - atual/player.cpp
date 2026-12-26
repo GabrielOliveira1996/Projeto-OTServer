@@ -2622,6 +2622,20 @@ void Player::addExhaust(uint32_t ticks, Exhaust_t type)
 		addCondition(condition);
 }
 
+void Player::addSpellExhaust(uint32_t ticks, uint16_t spellId)
+{
+	const uint32_t subId = SPELL_EXHAUST_SUBID_BASE + spellId;
+	if (Condition *condition = Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_EXHAUST, ticks, 0, false, subId))
+		addCondition(condition);
+}
+
+void Player::addSpellGroupExhaust(uint32_t ticks, uint8_t groupId)
+{
+	const uint32_t subId = SPELL_GROUP_EXHAUST_SUBID_BASE + groupId;
+	if (Condition *condition = Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_EXHAUST, ticks, 0, false, subId))
+		addCondition(condition);
+}
+
 void Player::addInFightTicks(bool pzLock /* = false*/)
 {
 	if (hasFlag(PlayerFlag_NotGainInFight))

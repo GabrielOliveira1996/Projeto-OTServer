@@ -430,6 +430,8 @@
 	<movevent type="DeEquip" itemid="2173" slot="ring" event="function" value="onDeEquipItem" />
 	<movevent type="Equip" itemid="2164" slot="ring" event="function" value="onEquipItem" />
 	<movevent type="DeEquip" itemid="2164" slot="ring" event="function" value="onDeEquipItem" />
+	<movevent type="Equip" itemid="23020" slot="ring" event="function" value="onEquipItem" />
+	<movevent type="DeEquip" itemid="23020" slot="ring" event="function" value="onDeEquipItem" />
 	<movevent type="Equip" itemid="2165" slot="ring" event="function" value="onEquipItem" />
 	<movevent type="Equip" itemid="2202" slot="ring" event="function" value="onEquipItem" />
 	<movevent type="DeEquip" itemid="2202" slot="ring" event="function" value="onDeEquipItem" />

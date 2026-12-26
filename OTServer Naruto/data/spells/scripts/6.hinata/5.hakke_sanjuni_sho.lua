@@ -2,8 +2,9 @@ local LION_STORAGE = STORAGE_HINATA_JUSHO_SOSHIKEN
 local EFFECT_TRIGRAM = 58 
 local cooldownStorage = STORAGE_HINATA_HAKKE_SANJUNI_SHO_COOLDOWN
 local cooldownTime = 4
-local HIT_WEIGHTS = {2, 4, 8, 16, 32}
-local TOTAL_HIT_WEIGHT = 62
+local HIT_WEIGHTS = {2, 4, 8, 16, 32, 2}
+local TOTAL_HIT_WEIGHT = 64
+local PALM_DAMAGE_MULTIPLIER = 1.25
 local MAX_JUMP_DISTANCE = 3
 
 local t_slow = createConditionObject(CONDITION_PARALYZE)
@@ -62,8 +63,8 @@ function onCastSpell(cid, var)
     multiplier = multiplier + byakuganDamageBonus
     if isLion then multiplier = multiplier + 1.25 end     -- +125% do soshiken
 
-    damage_min = damage_min * multiplier
-    damage_max = damage_max * multiplier
+    damage_min = damage_min * multiplier * PALM_DAMAGE_MULTIPLIER
+    damage_max = damage_max * multiplier * PALM_DAMAGE_MULTIPLIER
 
     for i, hitWeight in ipairs(HIT_WEIGHTS) do
         addEvent(function()
@@ -77,7 +78,8 @@ function onCastSpell(cid, var)
             local hitMin = math.max(1, math.floor(damage_min * hitWeight / TOTAL_HIT_WEIGHT))
             local hitMax = math.max(hitMin, math.floor(damage_max * hitWeight / TOTAL_HIT_WEIGHT))
             doTargetCombatHealth(cid, target, COMBAT_PHYSICALDAMAGE, -hitMin, -hitMax, 24)
-            doSendAnimatedText(getThingPos(cid), tostring(hitWeight) .. " PALMS", 215)
+            local palmCount = i == #HIT_WEIGHTS and TOTAL_HIT_WEIGHT or hitWeight
+            doSendAnimatedText(getThingPos(cid), tostring(palmCount) .. " PALMS", 215)
 
             if i == #HIT_WEIGHTS then
                 doAddCondition(target, t_slow)

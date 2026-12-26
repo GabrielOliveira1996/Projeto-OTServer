@@ -5,7 +5,7 @@ function onUse(cid, item, frompos, item2, topos)
 		doSendMagicEffect(frompos, n)
 	else
 		doPlayerAddHealth(cid,-10)
-		doSendMagicEffect(frompos, 0)
+		doSendMagicEffect(frompos, CONST_ME_POFF)
 	end
 
 	doRemoveItem(item.uid, 1)

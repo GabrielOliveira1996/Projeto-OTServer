@@ -60,6 +60,8 @@
 		words="rasengan"
 		lvl="40"
 		mana="250"
+		soultooltip="5"
+		soultooltipcondition="1"
 		exhaustion="2000"
 		description="&#10;Dashes forward up to 3 tiles and strikes with a rotating chakra sphere, dealing Fuuton damage that scales with Taijutsu and Ninjutsu.&#10;Stops on contact with a target or obstacle, with higher damage scaling in advanced forms.&#10;Requires 5 Nature Energy (Soul) when used in Sage/Sanin forms; cannot be cast while meditating."
 		direction="1"
@@ -92,6 +94,8 @@
 		words="oodama rasengan"
 		lvl="70"
 		mana="420"
+		soultooltip="15"
+		soultooltipcondition="1"
 		exhaustion="2000"
 		description="&#10;Creates a giant rotating chakra sphere in front of the user, dealing multi-hit Fuuton damage that scales with Taijutsu, Ninjutsu, and level.&#10;Hits at the impact point first and then expands into a 3x3 area shockwave, damaging targets that remain in the zone.&#10;Requires 15 Soul Points in Sage/Sanin forms; cannot be used while meditating."
 		direction="1"
@@ -108,6 +112,8 @@
 		words="rasenshuriken"
 		lvl="110"
 		mana="540"
+		soultooltip="20"
+		soultooltipcondition="1"
 		exhaustion="3000"
 		description="&#10;Throws a spinning chakra shuriken in a straight line up to 6 tiles, detonating on impact with a creature or obstacle or at maximum range.&#10;Deals multi-hit Fuuton damage that scales with Ninjutsu, Taijutsu, and level, hitting the center first and then expanding into a 3x3 area.&#10;Requires 20 Nature Chakra (Soul) in Sage/Sanin forms; cannot be cast while meditating."
 		needlearn="0"
@@ -157,6 +163,8 @@
 		words="sanin mode"
 		lvl="120"
 		mana="0"
+		soultooltip="1"
+		soultooltipcondition="2"
 		exhaustion="1000"
 		aggressive="0"
 		selftarget="1"
@@ -174,6 +182,8 @@
 		words="senpo oodama rasengan"
 		lvl="130"
 		mana="560"
+		soultooltip="15"
+		soultooltipcondition="1"
 		exhaustion="2000"
 		description="&#10;Unleashes an amplified Sage-enhanced giant rotating chakra sphere in front of the user, dealing multi-hit Fuuton damage that scales with Ninjutsu, Taijutsu, and level.&#10;Hits the impact point first and then expands into a 3x3 area shockwave, damaging targets that remain in the area.&#10;Requires 15 Nature Chakra (Soul) in Sage/Sanin forms; cannot be cast while meditating."
 		direction="1"
@@ -217,8 +227,8 @@
 		<vocation id="14;15;16;17;18;19;20;21;22" />
 	</instant>
 
-	<instant
-		spellid="101"
+	<instant spellid="101"
+		icon="101"
 		name="Sharingan"
 		words="sharingan"
 		lvl="20"
@@ -423,6 +433,7 @@
 		lvl="20"
 		mana="120"
 		exhaustion="1000"
+		cooldowngroup="healing"
 		description="&#10;Medical chakra technique that restores health to the target.&#10;Can be cast on yourself or nearby allies, scaling with Ninjutsu and level."
 		aggressive="0"
 		needtarget="1"
@@ -441,6 +452,7 @@
 		lvl="30"
 		mana="100"
 		exhaustion="1000"
+		cooldowngroup="healing"
 		description="&#10;Medical technique specialized in neutralizing toxins, curing Poison on the user or an ally.&#10;Can target yourself or a nearby ally."
 		aggressive="0"
 		needtarget="1"
@@ -476,6 +488,7 @@
 		lvl="60"
 		mana="500"
 		exhaustion="1000"
+		cooldowngroup="healing"
 		description="&#10;Expands healing chakra across a 7-tile radius to restore health for party members on the same floor.&#10;Heals the caster if not in a party or if no party members are within range, scaling with Ninjutsu and level."
 		aggressive="0"
 		selftarget="1"
@@ -622,6 +635,7 @@
 		lvl="150"
 		mana="0"
 		exhaustion="1000"
+		cooldowngroup="healing"
 		description="&#10;Releases stored chakra to trigger high cellular regeneration while active, granting strong health recovery.&#10;Chakra control improves the regeneration efficiency."
 		aggressive="0"
 		selftarget="1"
@@ -837,8 +851,8 @@
 		<vocation id="36;37;38;39;40" />
 	</instant>
 
-	<instant
-		spellid="402"
+	<instant spellid="402"
+		icon="402"
 		name="Mushi Bunshin"
 		words="mushi bunshin"
 		lvl="20"
@@ -1023,7 +1037,7 @@
 		selftarget="1"
 		aggressive="1"
 		needlearn="0"
-		description="&#10;Hinata spins a chakra barrier around herself, dealing Death damage to adjacent enemies and pushing them away. Damage scales with level, Taijutsu, and Ninjutsu. While active, it reduces incoming damage and reflects part of the prevented damage back to the attacker."
+		description="&#10;Hinata spins a chakra barrier around herself, dealing Death damage to adjacent enemies and pushing them away. Damage scales with level, Taijutsu, and Ninjutsu. Byakugan increases damage by 10% at level 10 up to 30% at level 300. While active, it reduces incoming damage and reflects part of the prevented damage back to the attacker."
 		event="script"
 		value="6.hinata/2.hakke_kaiten.lua">
 		<vocation id="41;42;43;44;45;46;47;48" />
@@ -1067,7 +1081,7 @@
 		needtarget="1"
 		range="1"
 		needlearn="0"
-		description="&#10;Requires an adjacent target. Damage scales with Hinata's level, Taijutsu, and Ninjutsu. She performs five fast strike sequences representing 2, 4, 8, 16, and 32 palms over about 1.2 seconds. If the target moves just out of reach, Hinata attempts a short jump to continue the combo. Neither combatant is immobilized. Byakugan increases damage by 10% at level 10 up to 30% at level 300. The final hit reduces the target's speed by 100 for 3 seconds."
+		description="&#10;Requires an adjacent target. Damage scales with Hinata's level, Taijutsu, and Ninjutsu. She performs six fast strike stages, building to a 64-palms finisher over about 1.4 seconds. If the target moves just out of reach, Hinata attempts a short jump to continue the combo. Neither combatant is immobilized. Byakugan increases damage by 10% at level 10 up to 30% at level 300. The final hit reduces the target's speed by 100 for 3 seconds."
 		event="script"
 		value="6.hinata/5.hakke_sanjuni_sho.lua">
 		<vocation id="41;42;43;44;45;46;47;48" />
@@ -1115,79 +1129,699 @@
 
 	<!-- Rock Lee -->
 	<instant
-		spellid="700"
+		spellid="601"
 		name="Gaiden"
 		words="gaiden"
 		lvl="10"
 		mana="0"
+		soultooltip="10"
 		exhaustion="1000"
 		aggressive="0"
 		selftarget="1"
-		description="&#10;Essa t�cnica aumenta o Taijutsu em +10 por 1 minuto."
+		description="&#10;Grants a temporary Taijutsu bonus for 1 minute. Casting it again refreshes the bonus without stacking."
 		needlearn="0"
 		event="script"
-		value="rock_lee/1.gaiden.lua">
-		<vocation id="49;50;51;52;53;54;55" />
+		value="7.rock_lee/1.gaiden.lua">
+		<vocation id="49;50;51;52" />
 	</instant>
 
 	<instant
-		spellid="701"
+		spellid="602"
 		icon="701"
 		name="Gouken"
 		words="gouken"
 		lvl="10"
 		mana="0"
-		exhaustion="1000"
-		description="&#10;O usu�rio desfere um soco frontal massivo, projetando o impacto do golpe em uma linha vertical de 3 SQMs � frente do personagem. Causa dano f�sico baseado no Level e Taijutsu."
+		soultooltip="10"
+		exhaustion="3000"
+		description="&#10;Strikes forward with a physical punch that hits a 3-SQM line ahead. Damage scales with level and Taijutsu."
 		needlearn="0"
 		event="script"
-		value="rock_lee/1.gouken.lua">
-		<vocation id="49;50;51;52;53;54;55" />
+		value="7.rock_lee/1.gouken.lua">
+		<vocation id="49;50;51;52" />
 	</instant>
 
 	<instant
-		spellid="702"
+		spellid="603"
 		icon="702"
 		name="Open Gate"
 		words="open gate"
 		lvl="20"
 		mana="0"
 		exhaustion="1000"
-		description="&#10;Ao abrir a primeira porta, o usu�rio libera uma onda de energia que aumenta significativamente sua velocidade e for�a. Durante a dura��o do efeito, o personagem recebe um b�nus de +20 em Taijutsu e um aumento de 50% na velocidade de movimento. Ideal para surpreender os inimigos com ataques r�pidos e devastadores."
+		description="&#10;Opens the Eight Inner Gates in sequence. Each gate grants movement speed, Taijutsu, and agility bonuses, while increasing health drain. The Gate of Opening requires level 40, Energy 80, Life 120, Pain 150, Limit 180, View 200, Wonder 250, and Death 300."
 		needlearn="0"
 		event="script"
-		value="rock_lee/2.open_gate.lua">
-		<vocation id="49;50;51;52;53;54;55" />
+		value="7.rock_lee/2.open_gate.lua">
+		<vocation id="49;50;51;52" />
 	</instant>
 
 	<instant
-		spellid="703"
+		spellid="604"
 		icon="703"
 		name="Close Gate"
 		words="close gate"
 		lvl="20"
 		mana="0"
 		exhaustion="1000"
-		description="&#10;Ao fechar a primeira porta, o usu�rio libera uma onda de energia que reduz significativamente sua velocidade e for�a. Durante a dura��o do efeito, o personagem perde o b�nus de +20 em Taijutsu e o aumento de 50% na velocidade de movimento."
+		description="&#10;Closes any open gate from the Opening Gate through the Gate of Wonder, removing its movement, Taijutsu, agility, and health-drain effects. The Gate of Death cannot be closed."
 		needlearn="0"
 		event="script"
-		value="rock_lee/2.close_gate.lua">
-		<vocation id="49;50;51;52;53;54;55" />
+		value="7.rock_lee/2.close_gate.lua">
+		<vocation id="49;50;51;52" />
 	</instant>
 
 	<instant
-		spellid="704"
+		spellid="605"
 		icon="704"
 		name="Konoha Shoufuu"
 		words="konoha shoufuu"
 		lvl="30"
 		mana="0"
+		soultooltip="15"
 		exhaustion="1000"
-		description="&#10;O usu�rio desfere um soco frontal massivo, projetando o impacto do golpe em uma linha vertical de 3 SQMs � frente do personagem. Causa dano f�sico baseado no Level e Taijutsu."
+		description="&#10;Strikes forward with a powerful physical punch that hits a 3-SQM line ahead. Damage scales with level and Taijutsu."
 		needlearn="0"
 		event="script"
-		value="rock_lee/3.konoha_shoufuu.lua">
-		<vocation id="49;50;51;52;53;54;55" />
+		value="7.rock_lee/3.konoha_shoufuu.lua">
+		<vocation id="49;50;51;52" />
+	</instant>
+
+	<instant
+		spellid="606"
+		icon="704"
+		name="Konoha Senpuu"
+		words="konoha senpuu"
+		lvl="40"
+		mana="0"
+		soultooltip="20"
+		exhaustion="1000"
+		description="&#10;Deals physical damage to enemies surrounding Rock Lee. Damage scales with level and Taijutsu."
+		needlearn="0"
+		event="script"
+		value="7.rock_lee/4.konoha_senpuu.lua">
+		<vocation id="49;50;51;52" />
+	</instant>
+
+	<instant
+		spellid="607"
+		icon="704"
+		name="Omote Renge"
+		words="omote renge"
+		lvl="80"
+		mana="0"
+		soultooltip="25"
+		exhaustion="3000"
+		direction="1"
+		description="&#10;Dashes forward up to five tiles and lifts the first creature caught in its path before slamming it to the ground."
+		needlearn="0"
+		event="script"
+		value="7.rock_lee/5.omote_renge.lua">
+		<vocation id="49;50;51;52" />
+	</instant>
+
+	<instant
+		spellid="608"
+		icon="704"
+		name="Konoha Dai Senpuu"
+		words="konoha dai senpuu"
+		lvl="100"
+		mana="0"
+		soultooltip="35"
+		exhaustion="1000"
+		description="&#10;Deals increased physical damage to enemies in a 5x5 area around Rock Lee. Costs 35 Soul points."
+		needlearn="0"
+		event="script"
+		value="7.rock_lee/7.konoha_dai_senpuu.lua">
+		<vocation id="49;50;51;52" />
+	</instant>
+
+	<instant
+		spellid="609"
+		icon="704"
+		name="Ura Renge"
+		words="ura renge"
+		lvl="150"
+		mana="0"
+		soultooltip="25"
+		exhaustion="3000"
+		direction="1"
+		description="&#10;Dashes forward up to five tiles and lifts the first creature caught in its path before slamming it to the ground."
+		needlearn="0"
+		event="script"
+		value="7.rock_lee/6.ura_renge.lua">
+		<vocation id="49;50;51;52" />
+	</instant>
+
+	<!-- Jutsus de Neji -->
+	<instant spellid="701"
+		name="Hakeshou Kaiten"
+		words="hakeshou kaiten"
+		lvl="20"
+		mana="300"
+		exhaustion="3000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Neji spins a chakra barrier for seven pulses, damaging and pushing nearby enemies. Byakugan increases damage by 10% at level 10 up to 30% at level 300. Reduces incoming damage by 60% while active."
+		event="script"
+		value="8.neji/1.hakeshou_kaiten.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="702"
+		name="Hakke Hasangeki"
+		words="hakke hasangeki"
+		lvl="30"
+		mana="200"
+		exhaustion="3000"
+		direction="1"
+		needlearn="0"
+		description="&#10;Dashes up to five tiles at a speed based on Neji's movement speed. When he reaches an enemy ahead, he deals crushing physical damage, drains mana, slows it by 100 for 3 seconds, and pushes it back one tile. Byakugan increases damage by 10% at level 10 up to 30% at level 300. Can be used while adjacent to a target."
+		event="script"
+		value="8.neji/2.hakke_hasangeki.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="703"
+		name="Hakke Shinten Kusho"
+		words="hakke shinten kusho"
+		lvl="40"
+		mana="180"
+		exhaustion="2000"
+		direction="1"
+		range="1"
+		blockwalls="1"
+		needlearn="0"
+		description="&#10;Fires a focused Gentle Fist chakra strike at the enemy in front of Neji and pushes it back when possible."
+		event="script"
+		value="8.neji/3.hakke_shinten_kusho.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="704"
+		name="Hakke Soshiken Ogi"
+		words="hakke soshiken ogi"
+		lvl="50"
+		mana="450"
+		exhaustion="3000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Unleashes a powerful 3x3 area attack with the Gentle Fist. Byakugan increases its damage."
+		event="script"
+		value="8.neji/4.hakke_soshiken_ogi.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="705"
+		name="Tenketsu Fuuin"
+		words="tenketsu fuuin"
+		lvl="60"
+		mana="450"
+		exhaustion="12000"
+		needtarget="1"
+		range="1"
+		blockwalls="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Seals a targeted player's chakra within 1 SQM, halving their natural mana regeneration for 10 seconds."
+		event="script"
+		value="8.neji/5.tenketsu_fuuin.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="706"
+		name="Hakke no Rokujuyon Sho"
+		words="hakke no rokujuyon sho"
+		lvl="70"
+		mana="800"
+		exhaustion="4000"
+		needtarget="1"
+		range="1"
+		needlearn="0"
+		description="&#10;Strikes the selected enemy with 64 Palms. Each strike damages creatures in a 3x3 area around the target; the final strike reduces the target's speed by 50 for 3 seconds."
+		event="script"
+		value="8.neji/6.hakke_no_rokujuyon_sho.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="707"
+		name="Hakke Hyaku Nijuhachi Sho"
+		words="hakke hyaku nijuhachi sho"
+		lvl="100"
+		mana="1200"
+		exhaustion="5000"
+		needtarget="1"
+		range="1"
+		needlearn="0"
+		description="&#10;Strikes the selected enemy with 128 Palms, dealing increased damage in a 3x3 area around the target. The final strike reduces the target's speed by 100 for 3 seconds."
+		event="script"
+		value="8.neji/7.hakke_hyaku_nijuhachi_sho.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="708"
+		name="Chakra Bakuhatsu"
+		words="chakra bakuhatsu"
+		lvl="120"
+		mana="1000"
+		exhaustion="5000"
+		selftarget="1"
+		aggressive="0"
+		needlearn="0"
+		description="&#10;Increases all damage dealt by Neji by 50% for 10 seconds. While the target is marked by Tenketsu Fuuin, each physical hit drains mana equal to 20% of the actual health damage dealt."
+		event="script"
+		value="8.neji/8.chakra_bakuhatsu.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="709"
+		name="Hakke Soshiken Renga"
+		words="hakke soshiken renga"
+		lvl="150"
+		mana="900"
+		exhaustion="2000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Unleashes a powerful Gentle Fist attack across a 5x5 area around Neji. It deals 50% more damage than Hakke Soshiken Ogi, further increased by the Byakugan damage bonus."
+		event="script"
+		value="8.neji/9.hakke_soshiken_renga.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+	<instant spellid="710"
+		name="Hakke Ni Hyaku Goju Roku Sho"
+		words="hakke ni hyaku goju roku sho"
+		lvl="200"
+		mana="1500"
+		exhaustion="7000"
+		needtarget="1"
+		range="1"
+		needlearn="0"
+		description="&#10;Strikes an adjacent enemy with 256 Palms, damaging creatures in a 3x3 area around the target. The final strike concentrates about half of the total damage. Deals 50% more total damage than Hakke Hyaku Nijuhachi Sho, further increased by Byakugan. The final strike reduces the target's speed by 100 for 3 seconds."
+		event="script"
+		value="8.neji/10.hakke_ni_hyaku_goju_roku_sho.lua">
+		<vocation id="56;57;58;59" />
+	</instant>
+
+	<!-- Tenten -->
+	<instant spellid="801"
+		name="Shuriken Storm"
+		words="shuriken storm"
+		lvl="10"
+		mana="80"
+		exhaustion="2000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Throws shurikens across a 3x3 area around Tenten. Each hit deals physical damage equal to her level plus Distance."
+		event="script"
+		value="9.tenten/1.shuriken_storm.lua">
+		<vocation id="65;66;67;68;69" />
+	</instant>
+	<conjure spellid="802"
+		name="Create Kunai"
+		words="tenten kunai seisei"
+		lvl="10"
+		mana="40"
+		conjureId="2410"
+		conjureCount="10"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates 10 kunai for Tenten's ranged weapons."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<conjure spellid="803"
+		name="Create Kunai Scroll"
+		words="tenten kunai makimono seisei"
+		lvl="20"
+		mana="80"
+		conjureId="2165"
+		conjureCount="1"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates a kunai scroll. While equipped in the ring slot, it halves the cooldown for throwing kunai."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<conjure spellid="804"
+		name="Create Shuriken"
+		words="tenten shuriken seisei"
+		lvl="20"
+		mana="60"
+		conjureId="2399"
+		conjureCount="10"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates 10 shurikens for Tenten's ranged weapons."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<conjure spellid="805"
+		name="Create Shuriken Scroll"
+		words="tenten shuriken makimono seisei"
+		lvl="30"
+		mana="100"
+		conjureId="2164"
+		conjureCount="1"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates a shuriken scroll. While equipped in the ring slot, it halves the cooldown for throwing shurikens."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<instant spellid="806"
+		name="Explosive Tag Volley"
+		words="explosive tag volley"
+		lvl="40"
+		mana="300"
+		exhaustion="2000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Sets explosive tags in a 3x3 area around Tenten. They detonate after 1 second and deal fire damage equal to her level plus Distance."
+		event="script"
+		value="9.tenten/2.explosive_tag_volley.lua">
+		<vocation id="65;66;67;68;69" />
+	</instant>
+
+	<conjure spellid="807"
+		name="Create Explosive Kunai"
+		words="tenten bakuha kunai seisei"
+		lvl="50"
+		mana="250"
+		conjureId="2546"
+		conjureCount="5"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates 5 explosive kunai for Tenten's ranged weapons."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<instant spellid="808"
+		name="Sougu Kusarigama"
+		words="sougu kusarigama"
+		lvl="50"
+		mana="450"
+		exhaustion="2000"
+		range="6"
+		direction="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Throws shurikens straight ahead up to 6 tiles. The first enemy hit takes physical damage based on Tenten's level plus Distance and is pulled to a free tile next to her."
+		event="script"
+		value="9.tenten/4.sougu_kusarigama.lua">
+		<vocation id="65;66;67;68;69" />
+	</instant>
+
+	<instant spellid="809"
+		name="Soshuga Bakuryu"
+		words="soshuga bakuryu"
+		lvl="80"
+		mana="600"
+		exhaustion="4000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Raises scrolls, then rains several random shuriken and explosive kunai projectiles in a cross pattern around Tenten. Each wave appears faster; shuriken deal physical damage and explosive kunai deal fire damage equal to Tenten's level plus Distance."
+		event="script"
+		value="9.tenten/3.twin_rising_dragons.lua">
+		<vocation id="65;66;67;68;69" />
+	</instant>
+
+	<conjure spellid="810"
+		name="Create Tetsu no Toge"
+		words="9.tenten tetsu no toge seisei"
+		lvl="100"
+		mana="700"
+		conjureId="2543"
+		conjureCount="10"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates 10 Tetsu no Toge bolts for Tenten's ranged weapons."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<conjure spellid="811"
+		name="Create Tetsu no Toge Scroll"
+		words="tenten tetsu no toge makimono seisei"
+		lvl="110"
+		mana="800"
+		conjureId="2166"
+		conjureCount="1"
+		exhaustion="1000"
+		needlearn="0"
+		description="&#10;Creates a Tetsu no Toge scroll. While equipped in the ring slot, it halves the cooldown for throwing Tetsu no Toge bolts."
+		event="function"
+		value="conjureItem">
+		<vocation id="65;66;67;68;69" />
+	</conjure>
+
+	<instant spellid="813"
+		name="Kibaku Jin"
+		words="kibaku jin"
+		lvl="150"
+		mana="1200"
+		exhaustion="6000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Marks the ground and begins a Katon countdown from 1 to 10. Casting again during the countdown detonates the mark immediately, expanding rapidly through 3x3, 5x5, 7x7 or 9x9 diamond-shaped rings according to the elapsed second. Damage scales with Tenten's level and Distance."
+		event="script"
+		value="9.tenten/5.kibaku_jin.lua">
+		<vocation id="65;66;67;68;69" />
+	</instant>
+
+	<instant spellid="812"
+		name="Soryu Bakugeki"
+		words="soryu bakugeki"
+		lvl="200"
+		mana="1200"
+		exhaustion="5000"
+		selftarget="1"
+		aggressive="1"
+		needlearn="0"
+		description="&#10;Evolved version of Soshuga Bakuryu. Raises scrolls and rains dozens of shuriken and explosive kunai in random 5x5 cross-shaped impacts around Tenten. Increases the damage by 80 percent and reduces the interval between waves."
+		event="script"
+		value="9.tenten/3.twin_rising_dragons_evolution.lua">
+		<vocation id="65;66;67;68;69" />
+	</instant>
+
+	<!-- Jutsus de Shikamaru -->
+	<instant spellid="901"
+		name="Kage Mane No Jutsu" 
+		words="kage mane no jutsu" 
+		lvl="10" 
+		mana="100"
+		range="8" 
+		needtarget="1" 
+		blockwalls="1" 
+		exhaustion="3000" 
+		needlearn="0" 
+		event="script"
+		value="10.shikamaru/1.kage_mane_no_jutsu.lua"
+		description="&#10;Cast toward a valid target. The shadow advances tile by tile at 600 milliseconds base, reduced by 5 milliseconds per Shikamaru Ninjutsu level. When captured, the target is slowed and marked for 8 seconds. Marked targets receive 50 percent additional damage from Kage Koroi and Kage Nui.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="902"
+		name="Kage Koroi"
+		words="kage koroi"
+		lvl="20"
+		mana="180"
+		range="3"
+		direction="1"
+		blockwalls="1"
+		exhaustion="2500"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/2.kage_koroi.lua"
+		description="&#10;Launches a 3-SQM cone with widths of 1, 3 and 5 SQMs across its range, dealing Death damage based on Shikamaru's level and Ninjutsu. Targets marked by Kage Mane suffer 50 percent additional damage.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="903"
+		name="Kage Nui"
+		words="kage nui"
+		lvl="50"
+		mana="400"
+		direction="0"
+		exhaustion="2500"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/5.kage_nui.lua"
+		description="&#10;Creates a 5x5 diamond of shadow effects around Shikamaru. Targets marked by Kage Mane suffer 50 percent additional damage.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="904"
+		name="Kagefumi No Jutsu"
+		words="kagefumi no jutsu"
+		lvl="80"
+		mana="600"
+		selftarget="1"
+		exhaustion="60000"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/8.kagefumi_no_jutsu.lua"
+		description="&#10;Places a shadow trap beneath Shikamaru that remains active for 60 seconds. Creatures that enter within 3 SQMs are pursued tile by tile. If captured, the target is slowed and marked for 8 seconds, receiving 50 percent additional damage from Kage Koroi and Kage Nui.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="905"
+		name="Kage Mane Rensa"
+		words="kage mane rensa"
+		lvl="100"
+		mana="650"
+		range="8"
+		needtarget="1"
+		blockwalls="1"
+		exhaustion="4000"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/9.kage_mane_rensa.lua"
+		description="&#10;Requires a target marked by Kage Mane or Kagefumi. Deals 50 percent additional damage to the marked target and expands tile by tile into a 5x5 diamond. Surrounding targets receive normal damage. The Nara mark is consumed after use.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="906"
+		name="Kage Shibari"
+		words="kage shibari"
+		lvl="120"
+		mana="720"
+		range="8"
+		needtarget="1"
+		blockwalls="1"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/11.kage_shibari.lua"
+		description="&#10;Requires a target marked by Kage Mane or Kagefumi. Deals target damage with the 50 percent Nara mark bonus and spreads the shadow in a cross-shaped area around the target. The Nara mark remains active.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="907"
+		name="Kage Tsugi"
+		words="kage tsugi"
+		lvl="150"
+		mana="850"
+		range="6"
+		selftarget="1"
+		exhaustion="4000"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/12.kage_tsugi.lua"
+		description="&#10;Starts from the nearest marked target within 6 SQMs and expands through Nara marks within 3 SQMs, spreading tile by tile toward each nearest target. It chains up to 7 targets, reduces hit targets by 30 percent speed for 3 seconds, and does not create or renew marks.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<instant spellid="908"
+		name="Kage Yose"
+		words="kage yose"
+		lvl="250"
+		mana="1000"
+		selftarget="1"
+		exhaustion="10000"
+		needlearn="0"
+		event="script"
+		value="10.shikamaru/10.kage_yose.lua"
+		description="&#10;Pulls up to 5 marked targets within 7 SQMs to Shikamaru and consumes their Nara marks. The second cast within 10 seconds releases an expanding shadow area: every absorbed mark adds one wave and increases damage by 30 percent, capped at 5 marks.">
+		<vocation id="70;71;72;73;74" />
+	</instant>
+
+	<!-- Jutsus de Chouji-->
+	<instant spellid="1002"
+		name="Nikudan Sensha" 
+		words="nikudan sensha"
+		lvl="20" 
+		mana="180" 
+		direction="1"
+		exhaustion="2000" 
+		needlearn="0" 
+		event="script"
+		value="11.chouji/2.nikudan_sensha.lua"
+		description="&#10;Chouji rolls forward and damages creatures in front of him with physical damage based on Taijutsu and level. Dash distance progresses with his level: 3 SQMs at levels 20-59, 4 SQMs at levels 60-119, and 5 SQMs from level 120 onward. The dash stops at walls or blocked tiles.">
+		<vocation id="75;76;77;78" />
+	</instant>
+
+	<instant spellid="1003"
+		name="Hourengan"
+		words="hourengan"
+		lvl="30"
+		mana="0"
+		selftarget="1"
+		exhaustion="0"
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="11.chouji/3.1.hourengan.lua"
+		description="&#10;This jutsu is automatically available to Chouji from level 30; the Hourengan pill is recommended from level 20. Consuming it grants +10 Fist (Taijutsu), +10 Club (Agility), and +10 Shielding (Defense) for 60 seconds. In exchange, the user suffers exactly 730 HP of direct self-damage, divided into 60 small ticks across the minute (12 or 13 HP per tick). Different pill types can be active together, so their bonuses and damage accumulate. Hourengan itself cannot be consumed again while its effect is active. The damage can be lethal if the user's remaining health is insufficient. Logging out ends the effect; damage already taken is not refunded. Use at your own risk.">
+		<vocation id="75;76;77;78" />
+	</instant>
+
+	<instant spellid="1004"
+		name="Kareegan"
+		words="kareegan"
+		lvl="30"
+		mana="0"
+		selftarget="1"
+		exhaustion="0"
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="11.chouji/3.2.kareegan.lua"
+		description="&#10;This jutsu is automatically available to Chouji from level 30; the Kareegan pill is recommended from level 60. Consuming it grants +20 Fist (Taijutsu), +20 Club (Agility), and +20 Shielding (Defense) for 60 seconds. In exchange, the user suffers exactly 1330 HP of direct self-damage, divided into 60 small ticks across the minute (22 or 23 HP per tick). Different pill types can be active together, so their bonuses and damage accumulate. Kareegan itself cannot be consumed again while its effect is active. The damage can be lethal if the user's remaining health is insufficient. Logging out ends the effect; damage already taken is not refunded. Use at your own risk.">
+		<vocation id="75;76;77;78" />
+	</instant>
+
+	<instant spellid="1005"
+		name="Tongarashigan"
+		words="tongarashigan"
+		lvl="30"
+		mana="0"
+		selftarget="1"
+		exhaustion="0"
+		aggressive="0"
+		needlearn="0"
+		event="script"
+		value="11.chouji/3.3.tongarashigan.lua"
+		description="&#10;This jutsu is automatically available to Chouji from level 30; the Tongarashigan pill is recommended from level 150. Consuming it grants +40 Fist (Taijutsu), +40 Club (Agility), and +40 Shielding (Defense) for 60 seconds. In exchange, the user suffers exactly 4260 HP of direct self-damage, divided into 60 ticks of 71 HP across the minute. Different pill types can be active together, so their bonuses and damage accumulate. Tongarashigan itself cannot be consumed again while its effect is active. The damage can be lethal if the user's remaining health is insufficient. Logging out ends the effect; damage already taken is not refunded. Use at your own risk.">
+		<vocation id="75;76;77;78" />
+	</instant>
+
+	<instant spellid="1006"
+		name="Bubun Baika"
+		words="bubun baika"
+		lvl="40"
+		mana="400"
+		range="4"
+		direction="1"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="11.chouji/4.bubun_baika.lua"
+		description="&#10;Chouji releases a straight 4-SQM physical strike. The effect advances one tile at a time and stops at the first creature hit, dealing physical damage based on Taijutsu and level and pulling the target close to Chouji.">
+		<vocation id="75;76;77;78" />
+	</instant>
+
+	<instant spellid="1007"
+		name="Hari Nikudan Sensha"
+		words="hari nikudan sensha"
+		lvl="50"
+		mana="500"
+		direction="1"
+		exhaustion="2000"
+		needlearn="0"
+		event="script"
+		value="11.chouji/5.hari_nikudan_sensha.lua"
+		description="&#10;Chouji rolls forward, damaging creatures in front and on both sides of his path. This enhanced technique deals increased physical damage based on Taijutsu and level. Dash distance progresses with his level: 3 SQMs at levels 50-59, 4 SQMs at levels 60-119, and 5 SQMs from level 120 onward. The dash stops at walls or blocked tiles.">
+		<vocation id="75;76;77;78" />
 	</instant>
 
 	<!-- Todos -->
@@ -1275,12 +1909,8 @@
 		exhaustion="0" needlearn="0" event="script" value="sai/Koshi Shoo No Tandan.lua">
 	</instant>-->
 
-	<!-- Jutsus de Chouji-->
-	<!--<instant
-	name="Nikudan Sensha" words="nikudan sensha"
-		lvl="30" mana="250" direction="1"
-		exhaustion="2000" needlearn="0" event="script" value="chouji/Nikudan Sensha.lua">
-	</instant>
+	
+	<!--
 	<instant name="Bubun Baika no Jutsu"
 		words="Bubun Baika no Jutsu" lvl="50" mana="400"
 		exhaustion="2000" range="3" casterTargetOrDirection="1" needlearn="0" event="script"
@@ -1339,6 +1969,8 @@
 		needlearn="0" event="script" value="tenten/sou choju shuu.lua">
 	</instant>-->
 
+	
+
 	<!-- Jutsus de Ino-->
 	<!--<instant
 	name="Ninpou Hanna Kaishin"
@@ -1388,11 +2020,6 @@
 	<instant name="Konoha Dai Senpuu"
 		words="konoha dai senpuu" lvl="80" mana="380" exhaustion="0"
 		direction="1" needlearn="0" event="script" value="rock lee/konoha dai senpuu.lua">
-	</instant>
-	<instant name="Omote Renge" words="omote renge" lvl="150"
-		mana="800" range="7"
-		casterTargetOrDirection="1" exhaustion="0" needlearn="0" event="script"
-		value="rock lee/omote renge.lua">
 	</instant>
 	<instant name="Ura Renge" words="ura renge" lvl="200"
 		mana="1000" exhaustion="0" selftarget="1"
@@ -1506,10 +2133,6 @@
 		selftarget="1" exhaustion="0" needlearn="0" event="script"
 		value="neji/Hakke hiasangi fujin.lua">
 	</instant>
-	<instant name="Hakke Hasangeki" words="hakke hasangeki"
-		lvl="150" mana="1320" blockwalls="0"
-		exhaustion="0" needlearn="0" event="script" value="neji/Hakke Hasangeki.lua">
-	</instant>
 	<instant name="Hakke Fujin Hari" words="hakke fujin hari"
 		lvl="200" mana="1800" selftarget="1"
 		exhaustion="0" needlearn="0" event="script" value="neji/Hakke fujin hari.lua">
@@ -1596,17 +2219,7 @@
 		words="suna bakuhatsu no jutsu" lvl="250" mana="2550"
 		direction="0" exhaustion="3000" needlearn="0" script="gaara/Suna Bakuhatsu no Jutsu.lua">
 	</instant>-->
-
-	<!-- Jutsus de Shikamaru -->
-	<!--<instant
-		name="Kage Mane No Jutsu" words="kage mane no jutsu" lvl="10" mana="100" direction="1"
-		blockwalls="1" exhaustion="2000" needlearn="0" event="script"
-		value="shikamaru/kage mane no jutsu.lua">
-		<vocation id="1" />
-		<vocation id="2" />
-		<vocation id="3" />
-		<vocation id="4" />
-	</instant>
+	<!--
 	<instant name="Kage Kibaku Fuuda" words="Kage kibaku fuuda"
 		lvl="30" mana="280" range="3"
 		casterTargetOrDirection="1" exhaustion="2000" needlearn="0"
@@ -1616,40 +2229,8 @@
 		<vocation id="3" />
 		<vocation id="4" />
 	</instant>
-	<instant name="Kage Nui" words="kage nui" lvl="50"
-		mana="600" direction="1" exhaustion="2000"
-		needlearn="0" script="shikamaru/kage nui.lua">
-		<vocation id="1" />
-		<vocation id="2" />
-		<vocation id="3" />
-		<vocation id="4" />
-	</instant>
-	<instant name="Kage Nui No Kimira"
-		words="kage nui no kimira" lvl="80" mana="720" direction="0"
-		exhaustion="2000" needlearn="0" script="shikamaru/kage nui no kimira.lua">
-		<vocation id="1" />
-		<vocation id="2" />
-		<vocation id="3" />
-		<vocation id="4" />
-	</instant>
-	<instant name="kage mane no sensha"
-		words="kage mane no sensha" lvl="100" mana="400"
-		direction="1" blockwalls="1" exhaustion="2000" needlearn="0" event="script"
-		value="shikamaru/kage mane no sensha.lua">
-		<vocation id="1" />
-		<vocation id="2" />
-		<vocation id="3" />
-		<vocation id="4" />
-	</instant>
-	<instant name="Kage Mane No Kibaru"
-		words="kage mane no kibaru" lvl="120" mana="820"
-		direction="1" exhaustion="2000" needlearn="0" script="shikamaru/kage mane no kibaru.lua">
-		<vocation id="1" />
-		<vocation id="2" />
-		<vocation id="3" />
-		<vocation id="4" />
-	</instant>
-	<instant name="Kage No Kishashou" words="kage no kishashou"
+	<instant spellid="909"
+		name="Kage No Kishashou" words="kage no kishashou"
 		lvl="150" mana="910" direction="1"
 		blockwalls="1" exhaustion="2000" needlearn="0" event="script"
 		value="shikamaru/kage no kishashou.lua">
@@ -1658,7 +2239,8 @@
 		<vocation id="3" />
 		<vocation id="4" />
 	</instant>
-	<instant name="Kage Kishabari No Jutsu"
+	<instant spellid="910"
+		name="Kage Kishabari No Jutsu"
 		words="kage kishabari no jutsu" lvl="200" mana="1500"
 		selftarget="1" exhaustion="2000" needlearn="0"
 		script="shikamaru/kage kishabari no jutsu.lua">
@@ -1667,7 +2249,8 @@
 		<vocation id="3" />
 		<vocation id="4" />
 	</instant>
-	<instant name="Kage Mane No Yaiba"
+	<instant spellid="910"
+		name="Kage Mane No Yaiba"
 		words="kage mane no yaiba" lvl="250" mana="700" direction="1"
 		blockwalls="1" exhaustion="2000" needlearn="0" event="script"
 		value="shikamaru/kage mane no yaiba.lua">
@@ -2056,17 +2639,17 @@
 
 	<!-- Hyuuga -->
 	<instant
-		spellid="508"
+		spellid="500"
 		name="Byakugan"
 		words="byakugan"
 		lvl="10"
 		mana="0"
 		exhaustion="1000"
-		description="&#10;Toggles Byakugan on or off. While active, it marks players, monsters, and NPCs on the minimap, grants Taijutsu and spell-damage bonuses, and increases the chance of extra damage from Fist attacks. Ghost players are not marked."
+		description="&#10;Toggles Byakugan on or off. While active, it consumes 2% of maximum chakra every 2 seconds, marks players, monsters, and NPCs on the minimap, grants Taijutsu and spell-damage bonuses, and increases the chance of extra damage from Fist attacks. Ghost players are not marked."
 		needlearn="0"
 		event="script"
 		value="hyuuga/1.byakugan.lua">
-		<vocation id="41;42;43;44;45;46;47;48" />
+		<vocation id="41;42;43;44;45;46;47;48;56;57;58;59" />
 	</instant>
 
 	<!-- Jutsus de Suporte -->

@@ -320,7 +320,7 @@ function updateSpellInformation(widget)
     level   = info.level
     mana    = info.mana .. ' / ' .. info.soul
     premium = (info.premium and 'yes' or 'no')
-    description = info.description or '-'
+    description = info.description
   end
 
   nameValueLabel:setText(name)

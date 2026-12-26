@@ -345,6 +345,20 @@ SpellGroups = {
 
 Spells = {}
 
+function Spells.getLocalizedDescription(spellId, fallbackDescription)
+  if not fallbackDescription or fallbackDescription == '' then
+    return '-'
+  end
+
+  local translationKey = 'spell.description.' .. tostring(spellId)
+  local translatedDescription = tr(translationKey)
+  if translatedDescription ~= translationKey then
+    return translatedDescription
+  end
+
+  return fallbackDescription
+end
+
 function Spells.getClientId(spellName)
   local profile = Spells.getSpellProfileByName(spellName)
 

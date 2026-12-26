@@ -19,63 +19,38 @@ function creatureSayCallback(cid, type, msg)
     end
 
     local vocation = getPlayerVocation(cid)
-    local rockLeeVocations = {49, 50, 51, 52, 53, 54, 55}
+    local rockLeeVocations = {49, 50, 51, 52}
     if msgcontains(msg, 'teach') and isInArray(rockLeeVocations, vocation) then
-        doPlayerSendTextMessage(cid, 27, "Para aprender algum jutsu fale 'learn nome do jutsu'.")
-        doPlayerSendTextMessage(cid, 27, "Konoha Senpuu(Level 30)")
-        doPlayerSendTextMessage(cid, 27, "Open Gate(Level 40)")
-        doPlayerSendTextMessage(cid, 27, "Konoha Renpuu(Level 50)")
-        doPlayerSendTextMessage(cid, 27, "Konoha Dai Senpuu(Level 80)")
-        doPlayerSendTextMessage(cid, 27, "Omote Renge(Level 150)")
-        doPlayerSendTextMessage(cid, 27, "Treinamento Shippuden(Level 150)")
-        doPlayerSendTextMessage(cid, 27, "Ura Renge(Level 200)")
-        doPlayerSendTextMessage(cid, 27, "Reverse Lotus(Level 250)")
-        doPlayerSendTextMessage(cid, 27, "Terceiro Treinamento(Level 300)")
+        doPlayerSendTextMessage(cid, 27, "To learn a jutsu, say 'learn name of the jutsu'.")
+        doPlayerSendTextMessage(cid, 27, "Gaiden (Level 10)")
+        doPlayerSendTextMessage(cid, 27, "Gouken (Level 10)")
+        doPlayerSendTextMessage(cid, 27, "Open Gate (Level 20)")
+        doPlayerSendTextMessage(cid, 27, "Close Gate (Level 20)")
+        doPlayerSendTextMessage(cid, 27, "Konoha Shoufuu (Level 30)")
     end
 
-if msgcontains(msg, 'learn konoha senpuu') and getPlayerLevel(cid) >= 30 then
-doPlayerLearnInstantSpell(cid, "konoha senpuu")
-doSendMagicEffect(getPlayerPosition(cid), 12)
-end
-
-if msgcontains(msg, 'learn open gate') and getPlayerLevel(cid) >= 40 then
-doPlayerLearnInstantSpell(cid, "open gate")
-doSendMagicEffect(getPlayerPosition(cid), 12)
-end
-
-if msgcontains(msg, 'learn konoha renpuu') and getPlayerLevel(cid) >= 50 then
-doPlayerLearnInstantSpell(cid, "konoha renpuu")
-doSendMagicEffect(getPlayerPosition(cid), 12)
-end
-
-if msgcontains(msg, 'learn konoha dai senpuu') and getPlayerLevel(cid) >= 80 then
-doPlayerLearnInstantSpell(cid, "konoha dai senpuu")
-doSendMagicEffect(getPlayerPosition(cid), 12)
-end
-
-if msgcontains(msg, 'learn omote renge') and getPlayerLevel(cid) >= 150 then
-doPlayerLearnInstantSpell(cid, "omote renge")
-doSendMagicEffect(getPlayerPosition(cid), 12)
-end
-
-if msgcontains(msg, 'treinamento shippuden') and vocation == 49 and getPlayerLevel(cid) >= 150 then
-    doPlayerSetVocation(cid, 50)
-    setPlayerStorageValue(cid, 20003, 1)
+if msgcontains(msg, 'learn gaiden') and getPlayerLevel(cid) >= 10 then
+    doPlayerLearnInstantSpell(cid, "gaiden")
     doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'learn ura renge') and getPlayerLevel(cid) >= 200 then
-doPlayerLearnInstantSpell(cid, "ura renge")
-doSendMagicEffect(getPlayerPosition(cid), 12)
+if msgcontains(msg, 'learn gouken') and getPlayerLevel(cid) >= 10 then
+    doPlayerLearnInstantSpell(cid, "gouken")
+    doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'learn reverse lotus') and getPlayerLevel(cid) >= 250 then
-doPlayerLearnInstantSpell(cid, "reverse lotus")
-doSendMagicEffect(getPlayerPosition(cid), 12)
+if msgcontains(msg, 'learn open gate') and getPlayerLevel(cid) >= 20 then
+    doPlayerLearnInstantSpell(cid, "open gate")
+    doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'terceiro treinamento') and vocation == 51 and getPlayerLevel(cid) >= 300 then
-    doPlayerSetVocation(cid, 52)
+if msgcontains(msg, 'learn close gate') and getPlayerLevel(cid) >= 20 then
+    doPlayerLearnInstantSpell(cid, "close gate")
+    doSendMagicEffect(getPlayerPosition(cid), 12)
+end
+
+if msgcontains(msg, 'learn konoha shoufuu') and getPlayerLevel(cid) >= 30 then
+    doPlayerLearnInstantSpell(cid, "konoha shoufuu")
     doSendMagicEffect(getPlayerPosition(cid), 12)
 end
     return true

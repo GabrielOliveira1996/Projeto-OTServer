@@ -35,12 +35,19 @@ enum StorageConstants
 	STORAGE_HINATA_JUSHO_SOSHIKEN = 45005,
 	STORAGE_HINATA_SHUGO_RESIST_UNTIL = 45011,
 	STORAGE_HINATA_KAITEN_RESIST_UNTIL = 45012,
+	STORAGE_NEJI_KAITEN_RESIST_UNTIL = 45016,
+};
+
+enum ConditionSubIdConstants
+{
+	CONDITION_NEJI_TENKETSU_FUUIN_SUBID = 45018,
+	CONDITION_NEJI_CHAKRA_BAKUHATSU_SUBID = 45019,
 };
 
 namespace VocationConstants
 {
-	static const uint32_t LEE_VOCATIONS[] = {49, 50, 51, 52, 53, 54, 55};
-	static const size_t LEE_VOCATIONS_SIZE = 7;
+	static const uint32_t LEE_VOCATIONS[] = {49, 50, 51, 52};
+	static const size_t LEE_VOCATIONS_SIZE = 4;
 }
 
 namespace RockLeeConstants

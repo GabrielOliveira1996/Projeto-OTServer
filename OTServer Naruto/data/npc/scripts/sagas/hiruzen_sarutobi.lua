@@ -92,7 +92,7 @@ function creatureSayCallback(cid, type, msg)
                 doCreatureSay(kono, "VOVO! EU VIM TE DERRO... AAAHHH! QUE TECNICA E ESSA?!", TALKTYPE_SAY)
                 doSendMagicEffect(getThingPos(kono), 10)
             end
-            doSendMagicEffect(getThingPos(npcId), 0)
+            doSendMagicEffect(getThingPos(npcId), CONST_ME_STUN)
             doCreatureSay(npcId, "PUFT!! Sangue pelo nariz... Pare com isso agora! Vou registrar essa foto so para voce sair da minha sala!", TALKTYPE_SAY)
             setPlayerStorageValue(cid, SAGA_STORAGE, 7) 
             doPlayerAddExp(cid, 6000) 

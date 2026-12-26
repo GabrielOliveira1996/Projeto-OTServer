@@ -13,10 +13,132 @@ cooldown = {}
 cooldowns = {}
 groupCooldown = {}
 
+local SPELL_COOLDOWN_OPCODE = 101
+
+local function showSpellCooldown(spellId, duration)
+  if modules.game_actionbar and modules.game_actionbar.onSpellCooldown then
+    modules.game_actionbar.onSpellCooldown(spellId, duration, true)
+  end
+  onSpellCooldown(spellId, duration)
+end
+
+local function showGroupCooldown(groupId, duration)
+  if modules.game_actionbar and modules.game_actionbar.onSpellGroupCooldown then
+    modules.game_actionbar.onSpellGroupCooldown(groupId, duration)
+  end
+  onSpellGroupCooldown(groupId, duration)
+end
+
+local function clearCooldownWindowStatus(kind, id)
+  id = tonumber(id)
+  if not id then return end
+
+  if kind == 'G' then
+    groupCooldown[id] = false
+    local groupName = SpellGroups[id]
+    local progressRect = groupName and contentsPanel
+        and contentsPanel:getChildById('progressRect' .. groupName)
+    if progressRect then
+      turnOffCooldown(progressRect)
+      progressRect:setPercent(100)
+    end
+  elseif kind == 'S' then
+    cooldown[id] = false
+    for progressRect in pairs(cooldowns) do
+      if tonumber(progressRect:getId()) == id then
+        removeCooldown(progressRect)
+      end
+    end
+  end
+end
+
+local function onServerSpellCooldown(protocol, opcode, buffer)
+  local legacyName, legacyDuration = buffer:match("^([^|]+)|(%d+)$")
+  if legacyName then
+    local spellList = modules.game_actionbar and modules.game_actionbar.getPlayerSpellList
+        and modules.game_actionbar.getPlayerSpellList()
+    if spellList then
+      for spellId, spell in pairs(spellList) do
+        if spell.name and spell.name:lower() == legacyName:lower() then
+          showSpellCooldown(spellId, tonumber(legacyDuration))
+          return
+        end
+      end
+    end
+    return
+  end
+
+  local statusKind, statusId, remaining =
+      buffer:match("^R|([GS])|(%d+)|(%d+)$")
+  if statusKind then
+    statusId = tonumber(statusId)
+    remaining = tonumber(remaining)
+    if not statusId or not remaining then return end
+
+    if modules.game_actionbar and modules.game_actionbar.onCooldownStatus then
+      modules.game_actionbar.onCooldownStatus(statusKind, statusId, remaining)
+    end
+
+    if remaining > 0 then
+      if statusKind == 'G' then
+        onSpellGroupCooldown(statusId, remaining)
+      else
+        onSpellCooldown(statusId, remaining)
+      end
+    else
+      clearCooldownWindowStatus(statusKind, statusId)
+    end
+    return
+  end
+
+  local kind, payload = buffer:match("^([MSG])|(.+)$")
+  if not kind or not payload then return end
+
+  if kind == "M" then
+    if modules.game_actionbar and modules.game_actionbar.setSpellCooldownGroup then
+      for entry in payload:gmatch("[^,]+") do
+        local spellId, groupId, soulCost, tooltipSoulCost, soulTooltipCondition =
+            entry:match("^(%d+):(%d+):(%d+):(%d+):(%d+)$")
+        if not spellId then
+          spellId, groupId, soulCost, tooltipSoulCost =
+              entry:match("^(%d+):(%d+):(%d+):(%d+)$")
+        end
+        if not spellId then
+          spellId, groupId, soulCost = entry:match("^(%d+):(%d+):(%d+)$")
+        end
+        if not spellId then
+          spellId, groupId = entry:match("^(%d+):(%d+)$")
+        end
+        if spellId and groupId then
+          modules.game_actionbar.setSpellCooldownGroup(
+            tonumber(spellId), tonumber(groupId),
+            tonumber(tooltipSoulCost) or tonumber(soulCost),
+            tonumber(soulTooltipCondition) or 0)
+        end
+      end
+    end
+    return
+  end
+
+  local id, duration = payload:match("^(%d+)|(%d+)$")
+  id = tonumber(id)
+  duration = tonumber(duration)
+  if not id or not duration or duration <= 0 then return end
+
+  if kind == "S" then
+    showSpellCooldown(id, duration)
+  elseif kind == "G" then
+    showGroupCooldown(id, duration)
+  end
+end
+
 function init()
   connect(g_game, { onGameStart = online,
                     onSpellGroupCooldown = onSpellGroupCooldown,
                     onSpellCooldown = onSpellCooldown })
+  ProtocolGame.registerExtendedOpcode(SPELL_COOLDOWN_OPCODE, onServerSpellCooldown)
+  modules.game_cooldown.onSpellCooldown = onSpellCooldown
+  modules.game_cooldown.onSpellGroupCooldown = onSpellGroupCooldown
 
   cooldownButton = modules.client_topmenu.addRightGameToggleButton('cooldownButton', 
     tr('Cooldowns'), '/images/topbuttons/cooldowns', toggle, false, 5)
@@ -71,6 +193,7 @@ function terminate()
   disconnect(g_game, { onGameStart = online,
                        onSpellGroupCooldown = onSpellGroupCooldown,
                        onSpellCooldown = onSpellCooldown })
+  ProtocolGame.unregisterExtendedOpcode(SPELL_COOLDOWN_OPCODE)
                        
   for key, val in pairs(cooldowns) do
     removeCooldown(key)

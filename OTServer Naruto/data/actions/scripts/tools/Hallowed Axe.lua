@@ -225,5 +225,5 @@ valor = getPlayerStorageValue(cid, storage)
 doTargetCombatHealth(0, cid, COMBAT_EARTHDAMAGE, -400, -510, CONST_ME_BIGPLANTS)
 valor = valor + 1
 setPlayerStorageValue(cid, storage,valor)
-doSendMagicEffect(topos, 0)
+doSendMagicEffect(topos, CONST_ME_POFF)
 end

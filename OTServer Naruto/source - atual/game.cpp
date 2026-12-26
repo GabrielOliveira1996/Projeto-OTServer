@@ -20,6 +20,7 @@
 
 #include <cstdlib>
 #include <ctime>
+#include <limits>
 
 #include "configmanager.h"
 #ifdef __LOGIN_SERVER__
@@ -4341,6 +4342,19 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature *attacker, Creat
 		int32_t damage = -healthChange;
 		if (damage != 0)
 		{
+			Player *attackerPlayer = attacker ? attacker->getPlayer() : NULL;
+			Vocation *attackerVocation = attackerPlayer ? attackerPlayer->getVocation() : NULL;
+			const bool nejiChakraBakuhatsuActive = !reflected && attackerVocation
+				&& attackerVocation->getId() >= 56 && attackerVocation->getId() <= 59
+				&& attacker->getCondition(CONDITION_ATTRIBUTES, CONDITIONID_COMBAT,
+					CONDITION_NEJI_CHAKRA_BAKUHATSU_SUBID);
+			if (nejiChakraBakuhatsuActive)
+			{
+				const int64_t boostedDamage = ((int64_t)damage * 150 + 50) / 100;
+				damage = boostedDamage > std::numeric_limits<int32_t>::max()
+					? std::numeric_limits<int32_t>::max() : (int32_t)boostedDamage;
+			}
+
 			Player *targetPlayer = target->getPlayer();
 			Vocation *targetVocation = targetPlayer ? targetPlayer->getVocation() : NULL;
 			if (targetVocation && targetVocation->isHinata())
@@ -4376,6 +4390,16 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature *attacker, Creat
 					int32_t reflectedDamage = (int32_t)(((int64_t)mitigatedDamage * 50 + 50) / 100);
 					if (reflectedDamage > 0)
 						combatChangeHealth(combatType, target, attacker, -reflectedDamage, hitEffect, hitColor, false, true);
+				}
+			}
+
+			if (targetPlayer && targetVocation && targetVocation->getId() >= 56 && targetVocation->getId() <= 59)
+			{
+				std::string nejiKaitenUntil;
+				if (targetPlayer->getStorage(STORAGE_NEJI_KAITEN_RESIST_UNTIL, nejiKaitenUntil)
+					&& std::atoi(nejiKaitenUntil.c_str()) > std::time(NULL))
+				{
+					damage = std::max((int32_t)1, (int32_t)(((int64_t)damage * 40 + 50) / 100));
 				}
 			}
 
@@ -4419,8 +4443,20 @@ bool Game::combatChangeHealth(CombatType_t combatType, Creature *attacker, Creat
 				if (deny)
 					return false;
 
+				const int32_t previousHealth = target->getHealth();
 				target->drainHealth(attacker, combatType, damage);
+				const int32_t actualHealthDamage = previousHealth - target->getHealth();
 				addCreatureHealth(list, target);
+
+				if (nejiChakraBakuhatsuActive && combatType == COMBAT_PHYSICALDAMAGE
+					&& actualHealthDamage > 0
+					&& target->getCondition(CONDITION_ATTRIBUTES, CONDITIONID_COMBAT,
+						CONDITION_NEJI_TENKETSU_FUUIN_SUBID))
+				{
+					const int32_t manaDrain = (int32_t)(((int64_t)actualHealthDamage * 20) / 100);
+					if (manaDrain > 0)
+						combatChangeMana(attacker, target, -manaDrain);
+				}
 
 				TextColor_t textColor = TEXTCOLOR_NONE;
 				MagicEffect_t magicEffect = MAGIC_EFFECT_NONE;

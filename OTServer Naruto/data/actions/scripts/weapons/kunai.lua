@@ -8,6 +8,12 @@ local config = {
 }
 
 function onUse(cid, item, fromPosition, itemEx, toPosition)
+    local ring = getPlayerSlotItem(cid, CONST_SLOT_RING)
+    local cooldown = config.cooldown
+    if ring.itemid == 2165 or ring.itemid == 2202 then
+        cooldown = 0.5
+    end
+
     local ammoSlot = getPlayerSlotItem(cid, 10)
     local isInsideAmmo = false
 
@@ -60,7 +66,7 @@ function onUse(cid, item, fromPosition, itemEx, toPosition)
     doTargetCombatHealth(cid, target, COMBAT_PHYSICALDAMAGE, -damage, -damage, config.efeito_impacto)
     doSendDistanceShoot(getThingPos(cid), getThingPos(target), config.efeito_tiro)
 
-    exhaustion.set(cid, config.storage_exhaust, config.cooldown)
+    exhaustion.set(cid, config.storage_exhaust, cooldown)
 
     -- Lógica Simplificada:
     -- Se o número aleatório for menor ou igual à chance de quebrar, remove o item.

@@ -532,7 +532,7 @@
 	<action itemid="4171" event="script"
 		value="mechanics/harvesting_items.lua" />
 
-	<!-- Armas de Distância -->
+	<!-- Armas de Distï¿½ncia -->
 	<action
 		itemid="2544" event="script" allowfaruse="1" allowMovement="1"
 		value="weapons/sebon.lua" />
@@ -548,6 +548,9 @@
 	<action
 		itemid="2389" event="script" allowfaruse="1" allowMovement="1"
 		value="weapons/fuuma_shuriken.lua" />
+	<action
+		itemid="2543" event="script" allowfaruse="1" allowMovement="1"
+		value="weapons/tetsu_no_toge.lua" />
 	<!--<action
 	fromid="2406" toid="2419"
 		script="other/destroy.lua" />

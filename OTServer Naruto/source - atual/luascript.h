@@ -323,6 +323,7 @@ protected:
 	static int32_t luaGetSearchString(lua_State *L);
 	static int32_t luaGetClosestFreeTile(lua_State *L);
 	static int32_t luaDoTeleportThing(lua_State *L);
+	static int32_t luaDoCreateEmptyTile(lua_State *L);
 	static int32_t luaDoTransformItem(lua_State *L);
 	static int32_t luaDoSendMagicEffect(lua_State *L);
 	static int32_t luaDoSendAnimatedText(lua_State *L);

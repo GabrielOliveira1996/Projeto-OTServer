@@ -150,7 +150,7 @@ MiniWindow
 
     SkillButton
       id: magiclevel
-      !tooltip: tr('Ninjutsu. Aumenta o dano de jutsus elementais.')
+      !tooltip: tr('NINJUTSU\n+1 ponto aumenta 1 no nivel magico usado por jutsus.\nNao existe dano fixo por ponto: a formula de cada jutsu decide quanto esse ponto vale junto com nivel e multiplicadores da vocacao.\nA atribuicao real deste ponto eleva SKILL__MAGLEVEL em 1.')
       SkillNameLabel
         !text: tr('Ninjutsu')
       AddPointButton
@@ -158,7 +158,7 @@ MiniWindow
 
     SkillButton
       id: skillId0
-      !tooltip: tr('Aumenta o dano de ataques desarmados.')
+      !tooltip: tr('TAIJUTSU\n+1 ponto aumenta SKILL_FIST em 1, ate 100.\nAtaque desarmado: dano maximo = ceil(2 x (ataque x (Taijutsu + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).\nAtaque base desarmado: 7.')
       SkillNameLabel
         !text: tr('Taijutsu')
       AddPointButton
@@ -166,7 +166,7 @@ MiniWindow
 
     SkillButton
       id: skillId1
-      !tooltip: tr('Aumenta o dano com armas Club e reduz o intervalo entre ataques.')
+      !tooltip: tr('AGILITY\n+1 ponto aumenta SKILL_CLUB em 1, ate 100.\nReduz o intervalo de ataque em exatamente 15ms por ponto de Agility.\nDano maximo usa: ceil(2 x (ataque da arma x (skill + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).')
       SkillNameLabel
         !text: tr('Agility')
       AddPointButton
@@ -174,7 +174,7 @@ MiniWindow
 
     SkillButton
       id: skillId2
-      !tooltip: tr('Aumenta o dano com espadas.')
+      !tooltip: tr('KENJUTSU\n+1 ponto aumenta SKILL_SWORD em 1, ate 100.\nDano maximo usa: ceil(2 x (ataque da espada x (skill + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).')
       SkillNameLabel
         !text: tr('Kenjutsu')
       AddPointButton
@@ -182,7 +182,7 @@ MiniWindow
 
     SkillButton
       id: skillId3
-      !tooltip: tr('Aumenta o dano com armas Axe.')
+      !tooltip: tr('TESSENJUTSU\n+1 ponto aumenta SKILL_AXE em 1, ate 100.\nDano maximo usa: ceil(2 x (ataque do machado x (skill + 5.8) / 25 + (nivel - 1) / 10) / fator de ataque).')
       SkillNameLabel
         !text: tr('Tessenjutsu')
       AddPointButton
@@ -190,7 +190,7 @@ MiniWindow
 
     SkillButton
       id: skillId4
-      !tooltip: tr('Shurikenjutsu. Aumenta o dano de armas a distancia.')
+      !tooltip: tr('SHURIKENJUTSU\n+1 ponto aumenta SKILL_DISTANCE em 1, ate 100.\nArmas e jutsus que usam Distance somam ou multiplicam este atributo conforme sua propria formula.\nExemplo: Kunai usa skill x 1.2 no dano minimo e skill x 1.8 no dano maximo, além da formula de nivel.')
       SkillNameLabel
         !text: tr('Shurikenjutsu')
       AddPointButton
@@ -198,7 +198,7 @@ MiniWindow
 
     SkillButton
       id: skillId5
-      !tooltip: tr('Sua capacidade de defesa com escudos ou armas.')
+      !tooltip: tr('DEFENSE\n+1 ponto aumenta SKILL_SHIELD em 1, ate 100.\nDefesa = ceil((Defense x 1 + (defesa do escudo ou arma x 2) + extraDefense) x fator de defesa).\nA vocacao pode multiplicar esse resultado pelo fator de defesa da vocacao.')
       SkillNameLabel
         !text: tr('Defense')
       AddPointButton
@@ -206,7 +206,7 @@ MiniWindow
 
     SkillButton
       id: skillId6
-      !tooltip: tr('Reduz o custo de mana das tecnicas.')
+      !tooltip: tr('CHAKRA CONTROL\n+1 ponto aumenta Chakra Control em 1, ate 100.\nA reducao de mana usa:\nFaixa atual = 1 + ((Chakra Control - 1) / 10), arredondado para baixo.\nReducao total = Chakra Control x Faixa atual.\nExemplos: 10 reduz 10 mana, 20 reduz 40, 30 reduz 90 e 40 reduz 160.\nDentro da faixa 11-20, cada ponto aumenta a reducao em 2; em 21-30, em 3; em 31-40, em 4, e assim por diante.\nO custo nunca fica abaixo de 50%% do custo original da tecnica.\nExemplo com custo de 100 mana: 10 = 90, 20 = 60, 30 = 50 (limite), 50 = 50.\nTambem libera formas e tecnicas que exigem valores minimos, como 15 para Kyuubi e 10/15/20 para outros sistemas.')
       SkillNameLabel
         !text: tr('Chakra Control')
       AddPointButton
@@ -214,42 +214,42 @@ MiniWindow
 
     SmallSkillButton
       id: skillId7
-      !tooltip: tr('Chance de causar um acerto critico.')
+      !tooltip: tr('CRITICAL HIT CHANCE\nChance global configurada no servidor: 7%%.\nO atributo mostra a chance base e o bonus recebido de equipamentos ou outros efeitos.')
       SkillNameLabel
         !text: tr('Critical Hit Chance')
       SkillValueLabel
 
     SmallSkillButton
       id: skillId8
-      !tooltip: tr('Dano extra causado pelo acerto critico.')
+      !tooltip: tr('CRITICAL HIT DAMAGE\nMultiplicador global configurado no servidor: 1.\nO atributo mostra o dano base e o bonus de critico recebido de equipamentos ou outros efeitos.')
       SkillNameLabel
         !text: tr('Critical Hit Damage')
       SkillValueLabel
 
     SmallSkillButton
       id: skillId9
-      !tooltip: tr('Chance de converter parte do dano causado em vida.')
+      !tooltip: tr('LIFE LEECH CHANCE\nChance enviada pelo servidor.\nNao existe porcentagem global fixa configurada para esta skill no codigo revisado.')
       SkillNameLabel
         !text: tr('Life Leech Chance')
       SkillValueLabel
 
     SmallSkillButton
       id: skillId10
-      !tooltip: tr('Quantidade de vida absorvida no Life Leech.')
+      !tooltip: tr('LIFE LEECH AMOUNT\nQuantidade base e bonus enviados pelo servidor.\nNao existe um ganho fixo por ponto implementado no codigo revisado.')
       SkillNameLabel
         !text: tr('Life Leech Amount')
       SkillValueLabel
 
     SmallSkillButton
       id: skillId11
-      !tooltip: tr('Chance de converter parte do dano causado em mana.')
+      !tooltip: tr('MANA LEECH CHANCE\nChance enviada pelo servidor.\nNao existe porcentagem global fixa configurada para esta skill no codigo revisado.')
       SkillNameLabel
         !text: tr('Mana Leech Chance')
       SkillValueLabel
 
     SmallSkillButton
       id: skillId12
-      !tooltip: tr('Quantidade de mana absorvida no Mana Leech.')
+      !tooltip: tr('MANA LEECH AMOUNT\nQuantidade base e bonus enviados pelo servidor.\nNao existe um ganho fixo por ponto implementado no codigo revisado.')
       SkillNameLabel
         !text: tr('Mana Leech Amount')
       SkillValueLabel

@@ -15,6 +15,57 @@ lastStop = 0
 lastManualWalk = 0
 autoFinishNextServerWalk = 0
 turnKeys = {}
+local lastNearestAttackTime = 0
+
+function attackNearestMonster()
+  if not wsadWalking or not g_game.isOnline() then
+    return
+  end
+
+  local now = g_clock.millis()
+  if now - lastNearestAttackTime < 250 then
+    return
+  end
+  lastNearestAttackTime = now
+
+  local player = g_game.getLocalPlayer()
+  if not player then
+    return
+  end
+
+  local playerPos = player:getPosition()
+  local nearestMonster = nil
+  local nearestDistance = math.huge
+
+  local spectators = g_map.getSpectators(playerPos, false)
+  if not spectators then
+    return
+  end
+
+  for _, creature in ipairs(spectators) do
+    if creature:isMonster() and not creature:isLocalPlayer() then
+      local creaturePos = creature:getPosition()
+      if creaturePos and creaturePos.z == playerPos.z then
+        local dx = math.abs(creaturePos.x - playerPos.x)
+        local dy = math.abs(creaturePos.y - playerPos.y)
+        local distance = math.max(dx, dy)
+
+        if distance < nearestDistance
+          or (distance == nearestDistance and nearestMonster and creature:getId() < nearestMonster:getId()) then
+          nearestDistance = distance
+          nearestMonster = creature
+        end
+      end
+    end
+  end
+
+  if nearestMonster then
+    local attackingCreature = g_game.getAttackingCreature()
+    if attackingCreature ~= nearestMonster then
+      g_game.attack(nearestMonster)
+    end
+  end
+end
 
 function init()
   connect(g_game, { onTeleport = onTeleport })
@@ -66,6 +117,9 @@ function bindKeys()
   bindTurnKey('Ctrl+Numpad6', East)
   bindTurnKey('Ctrl+Numpad2', South)
   bindTurnKey('Ctrl+Numpad4', West)
+
+  local gameRootPanel = modules.game_interface.getRootPanel()
+  g_keyboard.bindKeyDown('Space', attackNearestMonster, gameRootPanel)
 end
 
 function unbindKeys()
@@ -90,6 +144,9 @@ function unbindKeys()
   unbindTurnKey('Ctrl+Numpad6', East)
   unbindTurnKey('Ctrl+Numpad2', South)
   unbindTurnKey('Ctrl+Numpad4', West)
+
+  local gameRootPanel = modules.game_interface.getRootPanel()
+  g_keyboard.unbindKeyDown('Space', gameRootPanel)
 end
 
 function enableWSAD()

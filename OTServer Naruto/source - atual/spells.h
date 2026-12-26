@@ -114,6 +114,14 @@ protected:
 class Spell : public BaseSpell
 {
 public:
+	enum CooldownGroup_t
+	{
+		COOLDOWN_GROUP_ATTACK = 1,
+		COOLDOWN_GROUP_HEALING = 2,
+		COOLDOWN_GROUP_SUPPORT = 3,
+		COOLDOWN_GROUP_SPECIAL = 4
+	};
+
 	Spell();
 	virtual ~Spell() {}
 
@@ -127,6 +135,8 @@ public:
 
 	int32_t getManaCost(const Player *player) const;
 	int32_t getSoulCost() const { return soul; }
+	int32_t getSoulTooltipCost() const { return soulTooltipCost >= 0 ? soulTooltipCost : soul; }
+	uint8_t getSoulTooltipCondition() const { return soulTooltipCondition; }
 	uint32_t getLevel() const { return level; }
 	int32_t getMagicLevel() const { return magLevel; }
 	int32_t getMana() const { return mana; }
@@ -134,6 +144,8 @@ public:
 	uint32_t getExhaustion() const { return exhaustion; }
 	const bool isEnabled() const { return enabled; }
 	const bool isPremium() const { return premium; }
+	bool isAggressiveSpell() const { return isAggressive; }
+	uint8_t getCooldownGroup() const { return cooldownGroup; }
 
 	uint16_t getSpellId() const { return spellId; }
 	uint16_t getIconId() const { return iconId; }
@@ -165,6 +177,9 @@ protected:
 	int32_t mana;
 	int32_t manaPercent;
 	int32_t soul;
+	// Display-only override for Soul costs deducted by Lua spell scripts.
+	int32_t soulTooltipCost;
+	uint8_t soulTooltipCondition;
 	int32_t range;
 	uint32_t exhaustion;
 
@@ -174,6 +189,7 @@ protected:
 	bool blockingCreature;
 	bool selfTarget;
 	bool isAggressive;
+	uint8_t cooldownGroup;
 
 	VocationMap vocSpellMap;
 	typedef std::vector<std::string> VocStringVec;

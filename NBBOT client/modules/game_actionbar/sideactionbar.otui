@@ -72,7 +72,7 @@ SideActionButton < UIButton
 
   UIProgressRect
     id: cooldown
-    background: #101010aa
+    background-color: #000000aa
     percent: 100
     focusable: false
     phantom: true

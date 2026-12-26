@@ -159,12 +159,22 @@ end
 function setup()
   -- load options
   for k,v in pairs(defaultOptions) do
-    if type(v) == 'boolean' then
-      setOption(k, g_settings.getBoolean(k), true)
+    if k == "profile" then
+      options.profile = tonumber(g_settings.getNumber(k)) or 1
+      local profileWidget = customPanel:recursiveGetChildById(k)
+      if profileWidget then
+        profileWidget:setCurrentIndex(options.profile, true)
+      end
+      local profileNameWidget = customPanel:recursiveGetChildById("profileName")
+      if profileNameWidget then
+        profileNameWidget:setText(modules.client_profiles.getProfileName(options.profile))
+      end
+    elseif type(v) == 'boolean' then
+      setOption(k, g_settings.getBoolean(k), true, true, true)
     elseif type(v) == 'number' then
-      setOption(k, g_settings.getNumber(k), true)
+      setOption(k, g_settings.getNumber(k), true, true, true)
     elseif type(v) == 'string' then
-      setOption(k, g_settings.getString(k), true)
+      setOption(k, g_settings.getString(k), true, true, true)
     end
   end
   
@@ -231,7 +241,7 @@ function toggleOption(key)
   setOption(key, not getOption(key))
 end
 
-function setOption(key, value, force)
+function setOption(key, value, force, suppressSave, suppressActionBarUpdate)
   if extraOptions[key] ~= nil then
     g_extras.set(key, value)
     g_settings.set("extras_" .. key, value)
@@ -391,17 +401,70 @@ function setOption(key, value, force)
     end
   end
   
-  g_settings.set(key, value)
-  options[key] = value
+  if key == "profile" and tonumber(value) then
+    local oldProfile = tonumber(options.profile) or g_settings.getNumber("profile") or 1
+    local newProfile = tonumber(value) or 1
 
-  if key == "profile" then
-    modules.client_profiles.onProfileChange()
+    if oldProfile ~= newProfile and not suppressSave then
+      modules.client_profiles.saveProfileOptions(oldProfile, options)
+      if modules.game_actionbar and modules.game_actionbar.saveProfile then
+        modules.game_actionbar.saveProfile(oldProfile)
+      end
+    end
+
+    g_settings.set("profile", newProfile)
+    options.profile = newProfile
+    modules.client_profiles.onProfileChange(false, true)
+
+    if g_game.isOnline() and modules.game_actionbar and modules.game_actionbar.refresh then
+      modules.game_actionbar.refresh()
+    end
+
+    local savedOptions = modules.client_profiles.getProfileOptions(newProfile)
+    if type(savedOptions) == "table" then
+      for savedKey, savedValue in pairs(savedOptions) do
+        if savedKey ~= "profile" then
+          setOption(savedKey, savedValue, true, true)
+        end
+      end
+    end
+    g_settings.save()
+
+    if customPanel then
+      local profileNameWidget = customPanel:recursiveGetChildById("profileName")
+      if profileNameWidget then
+        profileNameWidget:setText(modules.client_profiles.getProfileName(newProfile))
+      end
+    end
+  else
+    g_settings.set(key, value)
+    options[key] = value
+    if not suppressSave then
+      g_settings.save()
+    end
+
+    if not suppressSave and modules.client_profiles and modules.client_profiles.saveProfileOptions then
+      local activeProfile = tonumber(g_settings.getNumber("profile")) or 1
+      modules.client_profiles.saveProfileOptions(activeProfile, options)
+    end
   end
   
   if key == 'classicView' or key == 'rightPanels' or key == 'leftPanels' or key == 'cacheMap' then
     modules.game_interface.refreshViewMode()    
-  elseif key:find("actionbar") then
-    modules.game_actionbar.show()
+  else
+    local actionbarIndex = key:match("^actionbar([1-9])$")
+    if actionbarIndex and modules.game_actionbar and not suppressActionBarUpdate and g_game.isOnline() then
+      local index = tonumber(actionbarIndex)
+      local currentEnabled = modules.game_actionbar.isActionBarEnabled
+        and modules.game_actionbar.isActionBarEnabled(index)
+      if modules.game_actionbar.setActionBarEnabled then
+        if currentEnabled ~= (value == true) then
+          modules.game_actionbar.setActionBarEnabled(index, value == true)
+        end
+      elseif modules.game_actionbar.show then
+        modules.game_actionbar.show()
+      end
+    end
   end
 
   if key == 'topBar' then
@@ -411,6 +474,34 @@ end
 
 function getOption(key)
   return options[key]
+end
+
+function applyProfile(index)
+  index = tonumber(index) or g_settings.getNumber("profile") or 1
+  g_settings.set("profile", index)
+  options.profile = index
+
+  local savedOptions = modules.client_profiles.getProfileOptions(index)
+  if type(savedOptions) == "table" then
+    for key, value in pairs(savedOptions) do
+      if key ~= "profile" then
+        setOption(key, value, true, true)
+      end
+    end
+  end
+
+  g_settings.save()
+end
+
+function saveCurrentProfile(index)
+  index = tonumber(index) or tonumber(g_settings.getNumber("profile")) or 1
+  if modules.client_profiles and modules.client_profiles.saveProfileOptions then
+    modules.client_profiles.saveProfileOptions(index, options)
+  end
+  if modules.game_actionbar and modules.game_actionbar.saveProfile then
+    modules.game_actionbar.saveProfile(index)
+  end
+  g_settings.save()
 end
 
 function addTab(name, panel, icon)
@@ -430,6 +521,14 @@ end
 
 function offline()
   setLightOptionsVisibility(true)
+  local activeProfile = tonumber(g_settings.getNumber("profile")) or 1
+  if modules.client_profiles and modules.client_profiles.saveProfileOptions then
+    modules.client_profiles.saveProfileOptions(activeProfile, options)
+  end
+  if modules.game_actionbar and modules.game_actionbar.saveProfile then
+    modules.game_actionbar.saveProfile(activeProfile)
+  end
+  g_settings.save()
 end
 
 -- classic view

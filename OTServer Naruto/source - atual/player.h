@@ -118,8 +118,12 @@ enum GamemasterCondition_t
 enum Exhaust_t
 {
 	EXHAUST_COMBAT = 1,
-	EXHAUST_HEALING = 2
+	EXHAUST_HEALING = 2,
+	EXHAUST_SPELL_GLOBAL = 3
 };
+
+static const uint32_t SPELL_EXHAUST_SUBID_BASE = 10000;
+static const uint32_t SPELL_GROUP_EXHAUST_SUBID_BASE = 20000;
 
 typedef std::set<uint32_t> VIPListSet;
 typedef std::vector<std::pair<uint32_t, Container *> > ContainerVector;
@@ -500,6 +504,8 @@ public:
 	virtual float getDefenseFactor() const;
 
 	void addExhaust(uint32_t ticks, Exhaust_t type);
+	void addSpellExhaust(uint32_t ticks, uint16_t spellId);
+	void addSpellGroupExhaust(uint32_t ticks, uint8_t groupId);
 	void addInFightTicks(bool pzLock = false);
 	void addDefaultRegeneration(uint32_t addTicks);
 

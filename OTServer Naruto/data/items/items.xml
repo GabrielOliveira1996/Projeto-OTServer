@@ -1534,7 +1534,7 @@
 	</item>
 	<item id="2018" article="a" name="pool">
 		<attribute key="decayTo" value="0" />
-		<attribute key="duration" value="600" />
+		<attribute key="duration" value="3600" />
 	</item>
 	<item id="2019" article="a" name="pool">
 		<attribute key="decayTo" value="2020" />
@@ -2011,26 +2011,29 @@
 		<attribute key="showduration" value="1" />
 		<attribute key="duration" value="3000" />
 	</item>
-	<item id="2164" article="a" name="might ring">
+	<item id="2164" article="a" name="shuriken scroll">
 		<attribute key="weight" value="100" />
 		<attribute key="slotType" value="ring" />
-		<attribute key="charges" value="20" />
-		<attribute key="showcharges" value="1" />
-		<attribute key="absorbPercentAll" value="20" />
+		<attribute key="transformEquipTo" value="23020" />
+		<attribute key="stopduration" value="1" />
+		<attribute key="showduration" value="1" />
 	</item>
-	<item id="2165" article="a" name="stealth ring">
+	<item id="2165" article="a" name="kunai scroll">
 		<attribute key="weight" value="100" />
 		<attribute key="slotType" value="ring" />
 		<attribute key="transformEquipTo" value="2202" />
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 	</item>
-	<item id="2166" article="a" name="power ring">
+	<item id="2166" article="a" name="Tetsu no Toge Scroll">
 		<attribute key="weight" value="80" />
 		<attribute key="slotType" value="ring" />
 		<attribute key="transformEquipTo" value="2203" />
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
+	</item>
+	<item id="2177" article="a" name="dragon neck" plural="dragon necks">
+		<attribute key="weight" value="1000" />
 	</item>
 	<item id="2167" article="an" name="energy ring">
 		<attribute key="weight" value="80" />
@@ -2090,9 +2093,6 @@
 	</item>
 	<item id="2176" article="an" name="orb">
 		<attribute key="weight" value="800" />
-	</item>
-	<item id="2177" article="a" name="life crystal">
-		<attribute key="weight" value="250" />
 	</item>
 	<item id="2178" article="a" name="mind stone">
 		<attribute key="weight" value="250" />
@@ -2243,22 +2243,28 @@
 		<attribute key="absorbPercentFire" value="8" />
 		<attribute key="showattributes" value="1" />
 	</item>
-	<item id="2202" article="a" name="stealth ring">
+	<item id="2202" article="a" name="kunai scroll">
 		<attribute key="weight" value="100" />
 		<attribute key="slotType" value="ring" />
 		<attribute key="decayTo" value="0" />
 		<attribute key="transformDeEquipTo" value="2165" />
-		<attribute key="duration" value="600" />
+		<attribute key="duration" value="3600" />
 		<attribute key="showduration" value="1" />
-		<attribute key="invisible" value="1" />
 	</item>
-	<item id="2203" article="a" name="power ring">
+	<item id="2203" article="a" name="Tetsu no Toge Scroll">
 		<attribute key="weight" value="80" />
 		<attribute key="slotType" value="ring" />
 		<attribute key="decayTo" value="0" />
 		<attribute key="transformDeEquipTo" value="2166" />
-		<attribute key="skillFist" value="5" />
-		<attribute key="duration" value="300" />
+		<attribute key="duration" value="3600" />
+		<attribute key="showduration" value="1" />
+	</item>
+	<item id="23020" article="a" name="shuriken scroll">
+		<attribute key="weight" value="100" />
+		<attribute key="slotType" value="ring" />
+		<attribute key="decayTo" value="0" />
+		<attribute key="transformDeEquipTo" value="2164" />
+		<attribute key="duration" value="3600" />
 		<attribute key="showduration" value="1" />
 	</item>
 	<item id="2204" article="an" name="energy ring">
@@ -3944,14 +3950,8 @@
 		<attribute key="defense" value="36" />
 		<attribute key="weaponType" value="shield" />
 	</item>
-	<item id="2543" article="a" name="bolt" plural="bolts">
-		<attribute key="weight" value="80" />
-		<attribute key="slotType" value="ammo" />
-		<attribute key="attack" value="30" />
-		<attribute key="maxHitChance" value="90" />
-		<attribute key="weaponType" value="ammunition" />
-		<attribute key="ammoType" value="bolt" />
-		<attribute key="shootType" value="bolt" />
+	<item id="2543" article="a" name="Tetsu no Toge" plural="Tetsu no Toges">
+		<attribute key="weight" value="1000" />
 	</item>
 	<item id="2545" article="a" name="poison arrow" plural="poison arrows">
 		<attribute key="weight" value="80" />

@@ -652,16 +652,17 @@ int32_t WeaponMelee::getWeaponDamage(const Player *player, const Creature *targe
 	int32_t ret = (int32_t)std::floor(maxValue);
 
 	/**
-	 * Sistema de Jutsus da Hinata.
-	 * Byakugan e Lion Fist.
+	 * Sistema de Byakugan da Hinata e do Neji, e Lion Fist da Hinata.
 	 **/
-	if (vocation && vocation->isHinata())
+	bool isHinata = vocation && vocation->isHinata();
+	bool isNeji = vocation && vocation->getId() >= 56 && vocation->getId() <= 59;
+	if (isHinata || isNeji)
 	{
 		if (!item || item->getWeaponType() == WEAPON_FIST)
 		{
 			std::string sBya, sLion;
 			bool hasByakugan = const_cast<Player *>(player)->getStorage(STORAGE_HINATA_BYAKUGAN_ACTIVE, sBya) && atoi(sBya.c_str()) > 0;
-			bool hasLion = const_cast<Player *>(player)->getStorage(STORAGE_HINATA_JUSHO_SOSHIKEN, sLion) && atoi(sLion.c_str()) > 0;
+			bool hasLion = isHinata && const_cast<Player *>(player)->getStorage(STORAGE_HINATA_JUSHO_SOSHIKEN, sLion) && atoi(sLion.c_str()) > 0;
 
 			int32_t level = player->getLevel();
 			int32_t chanceBase = 20 + (level / 5); // aumenta 1% a cada 5 nÃ­veis.
@@ -708,7 +709,7 @@ int32_t WeaponMelee::getWeaponDamage(const Player *player, const Creature *targe
 	}
 
 	// ===================================================================
-	// SISTEMA DE PORTÕES DO ROCK LEE (Vocs 45, 46, 47, 48)
+	// SISTEMA DE PORTÕES DO ROCK LEE (Vocs 49, 50, 51, 52, 53, 54, 55)
 	// ===================================================================
 	uint32_t vocId = player->getVocationId();
 	bool isRockLee = false;

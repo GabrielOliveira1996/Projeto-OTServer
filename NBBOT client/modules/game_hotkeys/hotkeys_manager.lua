@@ -472,14 +472,16 @@ function doKeyCombo(keyCombo, repeated)
   -- Limpa espaços extras
   text = text:trim()
 
+  local bar = modules.game_actionbar or modules.actionbar
+  if text and #text > 0 and bar and bar.isSpellOnCooldown and bar.isSpellOnCooldown(text) then
+    hotKey.hotkeyDelayTo = g_clock.millis() + 200
+    return
+  end
+
   if text and #text > 0 then 
     g_game.talk(text)
     print("DEBUG SUCESSO: Enviando -> " .. tostring(text))
 
-    local bar = modules.actionbar or modules.game_actionbar
-    if bar and bar.startHotkeyCooldown then
-        bar.startHotkeyCooldown(text)
-    end
   else
     -- Se cair aqui, a hotkey realmente não tem nada gravado nela no menu do jogo
     print("DEBUG ERRO: O sistema nao achou texto no F5. Reconfigure a hotkey no menu do jogo.")

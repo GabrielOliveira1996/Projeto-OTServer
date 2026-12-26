@@ -33,6 +33,12 @@
 // necessário para cooldown para navbar
 #include <sstream>
 
+namespace
+{
+	const uint32_t GLOBAL_COMBAT_EXHAUSTION = 1000;
+	const uint8_t SPELL_COOLDOWN_OPCODE = 101;
+}
+
 extern Game g_game;
 extern Spells *g_spells;
 extern Monsters g_monsters;
@@ -456,6 +462,8 @@ Spell::Spell()
 	mana = 0;
 	manaPercent = 0;
 	soul = 0;
+	soulTooltipCost = -1;
+	soulTooltipCondition = 0;
 	range = -1;
 	exhaustion = 1000;
 	needTarget = false;
@@ -469,6 +477,7 @@ Spell::Spell()
 	learnable = false;
 	spellId = 0;
 	iconId = 0;
+	cooldownGroup = COOLDOWN_GROUP_ATTACK;
 	description = "";
 }
 
@@ -515,6 +524,12 @@ bool Spell::configureSpell(xmlNodePtr p)
 
 	if (readXMLInteger(p, "soul", intValue))
 		soul = intValue;
+
+	if (readXMLInteger(p, "soultooltip", intValue))
+		soulTooltipCost = intValue;
+
+	if (readXMLInteger(p, "soultooltipcondition", intValue))
+		soulTooltipCondition = (uint8_t)intValue;
 
 	if (readXMLInteger(p, "exhaustion", intValue))
 		exhaustion = intValue;
@@ -570,6 +585,22 @@ bool Spell::configureSpell(xmlNodePtr p)
 	if (readXMLString(p, "aggressive", strValue))
 		isAggressive = booleanString(strValue);
 
+	cooldownGroup = isAggressive ? COOLDOWN_GROUP_ATTACK : COOLDOWN_GROUP_SUPPORT;
+	if (readXMLString(p, "cooldowngroup", strValue))
+	{
+		const std::string groupName = asLowerCaseString(strValue);
+		if (groupName == "attack" || groupName == "1")
+			cooldownGroup = COOLDOWN_GROUP_ATTACK;
+		else if (groupName == "healing" || groupName == "2")
+			cooldownGroup = COOLDOWN_GROUP_HEALING;
+		else if (groupName == "support" || groupName == "3")
+			cooldownGroup = COOLDOWN_GROUP_SUPPORT;
+		else if (groupName == "special" || groupName == "4")
+			cooldownGroup = COOLDOWN_GROUP_SPECIAL;
+		else
+			std::cout << "[Warning - Spell::configureSpell] Invalid cooldown group \"" << strValue << "\" for spell \"" << name << "\"." << std::endl;
+	}
+
 	std::string error = "";
 	xmlNodePtr vocationNode = p->children;
 	while (vocationNode)
@@ -605,8 +636,19 @@ bool Spell::playerSpellCheck(Player *player) const
 
 		if (player->hasCondition(CONDITION_EXHAUST, EXHAUST_COMBAT))
 			exhausted = true;
+		if (spellId != 0 && player->hasCondition(CONDITION_EXHAUST, SPELL_EXHAUST_SUBID_BASE + spellId))
+			exhausted = true;
 	}
-	else if (player->hasCondition(CONDITION_EXHAUST, EXHAUST_HEALING))
+
+	if (cooldownGroup == COOLDOWN_GROUP_ATTACK
+		&& player->hasCondition(CONDITION_EXHAUST, EXHAUST_SPELL_GLOBAL))
+		exhausted = true;
+	else if (cooldownGroup >= COOLDOWN_GROUP_HEALING
+		&& player->hasCondition(CONDITION_EXHAUST, SPELL_GROUP_EXHAUST_SUBID_BASE + cooldownGroup))
+		exhausted = true;
+
+	if (cooldownGroup == COOLDOWN_GROUP_HEALING
+		&& player->hasCondition(CONDITION_EXHAUST, EXHAUST_HEALING))
 		exhausted = true;
 
 	if (exhausted && !player->hasFlag(PlayerFlag_HasNoExhaustion))
@@ -947,22 +989,34 @@ void Spell::postCastSpell(Player *player, bool finishedCast /*= true*/, bool pay
 {
 	if (finishedCast)
 	{
-		if (!player->hasFlag(PlayerFlag_HasNoExhaustion) && exhaustion > 0)
-			player->addExhaust(exhaustion, isAggressive ? EXHAUST_COMBAT : EXHAUST_HEALING);
+		if (!player->hasFlag(PlayerFlag_HasNoExhaustion))
+		{
+			if (cooldownGroup == COOLDOWN_GROUP_ATTACK)
+			{
+				player->addExhaust(GLOBAL_COMBAT_EXHAUSTION, EXHAUST_SPELL_GLOBAL);
+				std::stringstream globalCooldown;
+				globalCooldown << "G|1|" << GLOBAL_COMBAT_EXHAUSTION;
+				player->sendExtendedOpcode(SPELL_COOLDOWN_OPCODE, globalCooldown.str());
+			}
+			else if (exhaustion > 0)
+			{
+				player->addSpellGroupExhaust(exhaustion, cooldownGroup);
+				std::stringstream groupCooldown;
+				groupCooldown << "G|" << (uint32_t)cooldownGroup << "|" << exhaustion;
+				player->sendExtendedOpcode(SPELL_COOLDOWN_OPCODE, groupCooldown.str());
+			}
+
+			if (isAggressive && exhaustion > 0 && spellId != 0)
+			{
+				player->addSpellExhaust(exhaustion, spellId);
+				std::stringstream spellCooldown;
+				spellCooldown << "S|" << spellId << "|" << exhaustion;
+				player->sendExtendedOpcode(SPELL_COOLDOWN_OPCODE, spellCooldown.str());
+			}
+		}
 
 		if (isAggressive && !player->hasFlag(PlayerFlag_NotGainInFight))
 			player->addInFightTicks();
-
-		// Opcode 101 para Cooldowns (padrão Mehah)
-		uint8_t opcode = 101;
-		std::stringstream buffer;
-
-		// Enviamos: Nome da Magia | Tempo de Exaustão (ms)
-		// Se sua source tiver cooldown individual, use a variável dele aqui.
-		// Se usar apenas o exhaustion padrão:
-		buffer << name << "|" << exhaustion;
-
-		player->sendExtendedOpcode(opcode, buffer.str());
 	}
 
 	if (payCost)

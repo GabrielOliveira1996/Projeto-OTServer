@@ -1,5 +1,6 @@
 local BYA_STORAGE = STORAGE_HINATA_BYAKUGAN_ACTIVE
 local SCAN_INTERVAL = 2000
+local CHAKRA_DRAIN_PERCENT = 0.02
 local SCAN_RANGE = 100
 local TAIJUTSU_CONDITION_SUBID = CONDITION_HINATA_BYAKUGAN_TAIJUTSU_SUBID
 local BYAKUGAN_MARK_PREFIX = 'Byakugan: '
@@ -130,7 +131,7 @@ local function byakuganTick(cid, token)
     local scan = activeScans[cid]
     if not scan or scan.token ~= token then return end
 
-    local tickCost = 6 + math.floor((getPlayerLevel(cid) - 10) * 0.15)
+    local tickCost = math.max(1, math.floor(getCreatureMaxMana(cid) * CHAKRA_DRAIN_PERCENT))
     if getCreatureMana(cid) < tickCost then
         deactivateByakugan(cid, "Byakugan deactivated due to lack of chakra.")
         return

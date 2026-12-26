@@ -1,21 +1,30 @@
 local actionBars = {}
 local settings = {}
 local settingsFile = ""
+local settingsProfile = nil
 local cachedSettings = nil
 local window = nil
 local mouseGrabberWidget = nil
 local lastExecution = 0
 
 local function ensureSettingsFile()
-  if settingsFile and settingsFile ~= '' then
-    return settingsFile
-  end
-
   local profiles = modules.client_profiles
   if profiles and profiles.getSettingsFilePath then
-    settingsFile = modules.client_profiles.getSettingsFilePath("actionbar_v2.json")
+    settingsFile = profiles.getSettingsFilePath("actionbar_v2.json")
   end
   return settingsFile
+end
+
+local function normalizeIndexedMap(value)
+  local normalized = {}
+  if type(value) ~= "table" then return normalized end
+
+  for key, entry in pairs(value) do
+    if type(key) == "number" or type(key) == "string" then
+      normalized[tostring(key)] = entry
+    end
+  end
+  return normalized
 end
 
 local TYPE = {
@@ -34,8 +43,218 @@ local ACTION = {
   USE_CROSS = 5
 }
 
-local playerSpells = {} -- Aqui vamos guardar os dados completos (id, icon, cooldown)
+local cooldownGroupNames = {
+  [1] = 'Attack',
+  [2] = 'Healing',
+  [3] = 'Support',
+  [4] = 'Special'
+}
+
+local cooldownGroupDescriptions = {
+  [1] = 'Shared cooldown for attack spells',
+  [2] = 'Shared cooldown for healing spells',
+  [3] = 'Shared cooldown for support spells',
+  [4] = 'Shared cooldown for special spells'
+}
+
+local function getFocusedWidget()
+  local focusedWidget = rootWidget and rootWidget:getFocusedChild()
+  while focusedWidget and focusedWidget:getFocusedChild() do
+    focusedWidget = focusedWidget:getFocusedChild()
+  end
+  return focusedWidget
+end
+
+local function restoreFocus(focusedWidget)
+  if not focusedWidget and gameMapPanel and not gameMapPanel:isDestroyed() and gameMapPanel:isVisible() then
+    focusedWidget = gameMapPanel
+  end
+
+  local focusPath = {}
+  while focusedWidget and focusedWidget ~= rootWidget do
+    table.insert(focusPath, focusedWidget)
+    focusedWidget = focusedWidget:getParent()
+  end
+
+  -- UIWidget:focus() only focuses its direct parent, so restore from the root down.
+  for i = #focusPath, 1, -1 do
+    local widget = focusPath[i]
+    if not widget:isDestroyed() and widget:isVisible() and widget:isFocusable() then
+      widget:focus()
+    end
+  end
+end
+
+local playerSpells = G.actionbarPlayerSpells or {}
+G.actionbarPlayerSpells = nil
 local spellUpdateEvent = nil
+local spellCooldownEnds = {}
+local groupCooldownEnds = {}
+local pendingCooldownConfirmations = {}
+local refreshCooldownGroupPanels
+local clearCooldownWidget
+local cooldownGroupPanel = nil
+local SPELL_COOLDOWN_OPCODE = 101
+local GLOBAL_ATTACK_COOLDOWN_MS = 1000
+
+local function cooldownNow()
+  if g_clock and g_clock.realMillis then return g_clock.realMillis() end
+  if g_clock and g_clock.millis then return g_clock.millis() end
+  if os.msec then return os.msec() end
+  return os.time() * 1000
+end
+
+local function confirmationKey(kind, id)
+  return kind .. ':' .. tostring(tonumber(id) or id)
+end
+
+local function clearCooldownConfirmation(kind, id)
+  local key = confirmationKey(kind, id)
+  local confirmation = pendingCooldownConfirmations[key]
+  if confirmation and confirmation.retryEvent then
+    removeEvent(confirmation.retryEvent)
+  end
+  pendingCooldownConfirmations[key] = nil
+end
+
+local function requestCooldownConfirmation(kind, id)
+  local key = confirmationKey(kind, id)
+  local confirmation = pendingCooldownConfirmations[key]
+  if not confirmation then
+    confirmation = {}
+    pendingCooldownConfirmations[key] = confirmation
+  elseif confirmation.retryEvent then
+    return
+  end
+
+  local protocol = g_game.getProtocolGame and g_game.getProtocolGame()
+  if protocol and protocol.sendExtendedOpcode then
+    protocol:sendExtendedOpcode(SPELL_COOLDOWN_OPCODE,
+      'Q|' .. kind .. '|' .. tostring(tonumber(id) or id))
+  end
+
+  confirmation.retryEvent = scheduleEvent(function()
+    if pendingCooldownConfirmations[key] ~= confirmation then return end
+    confirmation.retryEvent = nil
+    requestCooldownConfirmation(kind, id)
+  end, 1000)
+end
+
+local function spellByWords(text)
+  local normalized = tostring(text or ''):lower():trim()
+  if normalized == '' then return nil end
+
+  for _, spell in pairs(playerSpells) do
+    local words = tostring(spell.words or ''):lower():trim()
+    if words ~= '' and (normalized == words or normalized:sub(1, #words + 1) == words .. ' ') then
+      return spell
+    end
+  end
+end
+
+local function isSpellOnCooldown(text)
+  local spell = spellByWords(text)
+  if not spell then return false end
+
+  local now = cooldownNow()
+  local spellKey = tostring(tonumber(spell.id) or spell.id)
+  if pendingCooldownConfirmations[confirmationKey('S', spellKey)] then
+    return true
+  end
+  if (spellCooldownEnds[spellKey] or 0) > now then
+    return true
+  end
+
+  for _, groupId in ipairs(spell.group or {}) do
+    local groupKey = tostring(tonumber(groupId) or groupId)
+    if pendingCooldownConfirmations[confirmationKey('G', groupKey)]
+        or (groupCooldownEnds[groupKey] or 0) > now then
+      return true
+    end
+  end
+  return false
+end
+
+local function getPlayerSpellById(spellId)
+  local numericId = tonumber(spellId)
+  return playerSpells[spellId]
+      or (numericId and playerSpells[numericId])
+      or playerSpells[tostring(spellId)]
+end
+
+local function buildSpellTooltip(spell)
+  local mana = tonumber(spell.mana or spell.chakra) or 0
+  local soul = tonumber(spell.soul) or 0
+  local cooldown = tonumber(spell.cooldown or spell.exhaustion) or 0
+
+  local lines = {
+    tr('Spell: %s', spell.name or spell.spellName or spell.id or ''),
+    tr('Chakra (Mana): %d', mana),
+    tr('Energy (Soul): %d', soul)
+  }
+
+  local soulCondition = tonumber(spell.soulTooltipCondition)
+  if soulCondition == 1 then
+    table.insert(lines, tr('Soul cost applies only in Sage/Sanin forms'))
+  elseif soulCondition == 2 then
+    table.insert(lines, tr('Costs 1 Soul on activation and every 2 seconds in Sage/Sanin mode'))
+  end
+
+  table.insert(lines, tr('Cooldown: %.1fs', cooldown / 1000))
+  return table.concat(lines, '\n')
+end
+
+local function initializeCooldownGroupIcons(panel)
+  if not panel then return end
+
+  for groupId = 1, 4 do
+    local groupName = cooldownGroupNames[groupId]
+    local icon = panel:getChildById('groupIcon' .. groupName)
+    local cooldown = icon and icon:getChildById('cooldown')
+    if icon then
+      icon:setVisible(true)
+      icon:setSize(tosize('22 22'))
+      icon:setPhantom(false)
+      icon.cooldownOverlay = cooldown
+      icon:setTooltip(tr(groupName) .. '\n' .. tr(cooldownGroupDescriptions[groupId]))
+    else
+      g_logger.error('Actionbar cooldown icon is missing: groupIcon' .. groupName)
+    end
+    if not cooldown then
+      g_logger.error('Actionbar cooldown overlay is missing: cooldown' .. groupName)
+    end
+  end
+end
+
+local function getTopCooldownActionbar()
+  for i = 1, 3 do
+    local actionbar = actionBars[i]
+    if actionbar and not actionbar:isDestroyed()
+        and actionbar:isVisible() and isActionBarEnabled(i) then
+      return actionbar
+    end
+  end
+end
+
+local function ensureCooldownGroupPanel()
+  if cooldownGroupPanel and not cooldownGroupPanel:isDestroyed() then
+    return cooldownGroupPanel
+  end
+
+  local root = modules.game_interface.getRootPanel()
+  if not root then return nil end
+
+  cooldownGroupPanel = g_ui.createWidget('CooldownGroupBar', root)
+  if not cooldownGroupPanel then
+    g_logger.error('Unable to create the global spell cooldown panel')
+    return nil
+  end
+
+  cooldownGroupPanel:setId('globalSpellCooldownGroups')
+  initializeCooldownGroupIcons(cooldownGroupPanel)
+  cooldownGroupPanel:setVisible(false)
+  return cooldownGroupPanel
+end
 
 local function setSpellIcon(widget, iconId)
   local spellIcon = widget:getChildById('spellIcon')
@@ -90,6 +309,7 @@ function onSpellListUpdate(player, spellid, name, words, icon, cooldown, mana, d
     description = description,
     level = tonumber(level) or 0 -- Nível recebido do servidor
   }
+  spell.group = spell.group or {}
 
   normalizeSpellData(spell)
   playerSpells[registryId] = spell
@@ -113,6 +333,39 @@ function onSpellListUpdate(player, spellid, name, words, icon, cooldown, mana, d
     end
     spellUpdateEvent = nil
   end, 200)
+end
+
+function setSpellCooldownGroup(spellId, groupId, soulCost, soulTooltipCondition)
+  spellId = tonumber(spellId)
+  groupId = tonumber(groupId)
+  if not spellId or not groupId then return end
+
+  local spell = getPlayerSpellById(spellId)
+  if spell then
+    spell.group = {groupId}
+    if soulCost ~= nil then
+      spell.soul = soulCost
+    end
+    spell.soulTooltipCondition = soulTooltipCondition or 0
+  end
+
+  for _, actionbar in pairs(actionBars) do
+    if actionbar and actionbar.tabBar then
+      for _, child in ipairs(actionbar.tabBar:getChildren()) do
+        if child.type == TYPE.SPELL and child.spellData
+            and tonumber(child.spellData.id) == spellId then
+          child.spellData.group = {groupId}
+          if soulCost ~= nil then
+            child.spellData.soul = soulCost
+          end
+          child.spellData.soulTooltipCondition = soulTooltipCondition or 0
+          local tooltip = buildSpellTooltip(child.spellData)
+          child.item:setTooltip(tooltip)
+          child:setTooltip(tooltip)
+        end
+      end
+    end
+  end
 end
 
 function getPlayerSpellList()
@@ -155,6 +408,12 @@ function init()
   modules.game_actionbar.debugActionBars = debugActionBars
   modules.game_actionbar.actionBars = actionBars
   modules.game_actionbar.getPlayerSpellList = getPlayerSpellList
+  modules.game_actionbar.isSpellOnCooldown = isSpellOnCooldown
+  modules.game_actionbar.saveProfile = saveProfile
+  modules.game_actionbar.onSpellCooldown = onSpellCooldown
+  modules.game_actionbar.onSpellGroupCooldown = onSpellGroupCooldown
+  modules.game_actionbar.onCooldownStatus = onCooldownStatus
+  modules.game_actionbar.setSpellCooldownGroup = setSpellCooldownGroup
   modules.game_actionbar.settings = settings
   modules.game_actionbar.resetActionBarDefaults = resetActionBarDefaults
 
@@ -191,6 +450,8 @@ function init()
 end
 
 function terminate()
+  local preservedPlayerSpells = g_game.isOnline() and playerSpells or nil
+
   disconnect(g_game, {
     onGameStart = online,
     onGameEnd = offline,
@@ -208,6 +469,8 @@ function terminate()
   _G.debugActionBars = nil
 
   offline()
+
+  G.actionbarPlayerSpells = preservedPlayerSpells
 end
 
 local function getActionBarParent(i)
@@ -321,8 +584,10 @@ local function createActionBar(i)
     actionBars[i]:setHeight(260)
   end
 
-  if settings.positions and settings.positions[i] then
-    actionBars[i]:setPosition(settings.positions[i])
+  local savedPosition = settings.positions and
+    (settings.positions[tostring(i)] or settings.positions[i])
+  if savedPosition then
+    actionBars[i]:setPosition(savedPosition)
   else
     local posX, posY = 0, 0
     if layout == 'actionbar' then
@@ -336,6 +601,10 @@ local function createActionBar(i)
     if actionBars[i].moveTo then actionBars[i]:moveTo(posX, posY) end
     if actionBars[i].setPosition then pcall(function() actionBars[i]:setPosition({x = posX, y = posY}) end) end
     if actionBars[i].setMargin then actionBars[i]:setMargin(posX, posY, 0, 0) end
+  end
+
+  if refreshCooldownGroupPanels then
+    refreshCooldownGroupPanels()
   end
 
   return actionBars[i]
@@ -380,6 +649,9 @@ function createActionBars()
     end
   end
   g_settings.save()
+  if refreshCooldownGroupPanels then
+    refreshCooldownGroupPanels()
+  end
 end
 
 function resetActionBarDefaults()
@@ -388,7 +660,7 @@ function resetActionBarDefaults()
 
   for i = 1, 9 do
     local enabled = (i <= 3)
-    settings.bars[i] = enabled
+    settings.bars[tostring(i)] = enabled
     
     if g_settings and g_settings.setValue then
       g_settings.setValue("actionbar" .. i, enabled)
@@ -411,7 +683,9 @@ function isActionBarEnabled(index)
   local value = nil
 
   if settings then
-    if settings.bars and settings.bars[index] ~= nil then
+    if settings.bars and settings.bars[tostring(index)] ~= nil then
+      value = settings.bars[tostring(index)]
+    elseif settings.bars and settings.bars[index] ~= nil then
       value = settings.bars[index]
     elseif settings[settingsKey] ~= nil then
       value = settings[settingsKey]
@@ -445,7 +719,7 @@ function setActionBarEnabled(index, enabled)
   settings["actionbar" .. index] = enabled
   
   if not settings.bars then settings.bars = {} end
-  settings.bars[index] = enabled
+  settings.bars[tostring(index)] = enabled
 
   if g_settings and g_settings.setValue then
     g_settings.setValue("actionbar" .. index, enabled)
@@ -476,9 +750,16 @@ function setActionBarEnabled(index, enabled)
 end
 
 function offline()
-  playerSpells = {}
-  -- save settings to json
+  -- Save the active profile before clearing hotkey bindings and widgets.
   save()
+  G.actionbarPlayerSpells = nil
+  playerSpells = {}
+  spellCooldownEnds = {}
+  groupCooldownEnds = {}
+  for _, confirmation in pairs(pendingCooldownConfirmations) do
+    if confirmation.retryEvent then removeEvent(confirmation.retryEvent) end
+  end
+  pendingCooldownConfirmations = {}
 
   -- destroy windows
   destroyAssignWindows()
@@ -496,6 +777,7 @@ function offline()
           g_keyboard.unbindKeyDown(hotkey, actionButton.callback, gameRootPanel)
         end
       end
+
     end
   end
 
@@ -508,6 +790,15 @@ function offline()
     end
   end
   actionBars = {}
+
+  if cooldownGroupPanel and not cooldownGroupPanel:isDestroyed() then
+    for groupId = 1, 4 do
+      clearCooldownWidget(cooldownGroupPanel:getChildById(
+        'groupIcon' .. cooldownGroupNames[groupId]))
+    end
+    cooldownGroupPanel:destroy()
+  end
+  cooldownGroupPanel = nil
 end
 
 function online()
@@ -630,6 +921,10 @@ function show()
       end
     end
   end
+
+  if refreshCooldownGroupPanels then
+    refreshCooldownGroupPanels()
+  end
 end
 
 function debugActionBars()
@@ -678,9 +973,6 @@ function debugActionBars()
 end
 
 function refresh()
-  -- first save
-  save()
-
   -- recheck file
   settingsFile = modules.client_profiles.getSettingsFilePath("actionbar_v2.json")
 
@@ -850,11 +1142,6 @@ function setupActionBar(n)
     return
   end
 
-  local spells = {}
-  for _, data in pairs(playerSpells) do
-    table.insert(spells, data)
-  end
-
   local slotCount = 12
 
   if n == 1 and not settings.actionbar1DefaultHotkeysInitialized then
@@ -877,29 +1164,8 @@ function setupActionBar(n)
     local layout = n < 4 and 'ActionButton' or 'SideActionButton'
     local widget = g_ui.createWidget(layout, actionbar.tabBar)
     widget:setId(actionbar.n .. "." .. i)
-    
-    local spellData = spells[i]
-    if spellData then
-      if widget.item then
-        widget.item:setPhantom(true)
-        
-        local tooltip = spellData.name or spellData.id
-        if spellData.description then
-          tooltip = tooltip .. "\n" .. spellData.description
-        end
-        widget.item:setTooltip(tooltip)
-      end
-    end
 
     setupButton(widget)
-    if spellData and not (settings[widget:getId()] and settings[widget:getId()].type) then
-      setSpellIcon(widget, spellData.icon)
-      local tooltip = spellData.name or spellData.id
-      if spellData.description then
-        tooltip = tooltip .. "\n" .. spellData.description
-      end
-      widget.item:setTooltip(tooltip)
-    end
   end
 
   actionbar:setVisible(true)
@@ -911,6 +1177,8 @@ function setupButton(widget)
   
   -- Reset
   widget.item:setShowCount(false)
+  widget.item:removeTooltip()
+  widget:removeTooltip()
   local spellIcon = widget:getChildById('spellIcon')
   if spellIcon then
     spellIcon:setImageSource('')
@@ -947,7 +1215,7 @@ function setupButton(widget)
   widget.callback = nil
 
   -- Limpeza de CD
-  local cd = widget:recursiveGetChildById('cooldown')
+  local cd = widget.cooldownOverlay or widget:recursiveGetChildById('cooldown')
   if cd then cd:setVisible(false) end
   if widget.cooldownEvent then
     removeEvent(widget.cooldownEvent)
@@ -964,14 +1232,25 @@ function setupButton(widget)
       widget.item:setItemId(config.itemId or 0)
     elseif config.type == TYPE.SPELL and config.spellData then
       -- Busca dados atualizados, mas preserva o PARAM salvo
-      local currentSpell = playerSpells[config.spellData.id] or config.spellData
-      widget.spellData = {}
-      for k,v in pairs(currentSpell) do widget.spellData[k] = v end
-      widget.spellData.param = config.spellData.param 
+      local currentSpell = getPlayerSpellById(config.spellData.id) or config.spellData
+      if not currentSpell.icon or tonumber(currentSpell.icon) == nil then
+        widget.type = TYPE.BLANK
+        widget.item:setOn(false)
+      else
+        widget.spellData = {}
+        for k,v in pairs(currentSpell) do widget.spellData[k] = v end
+        widget.spellData.param = config.spellData.param
+        widget.spellData.words = config.spellData.words or widget.spellData.words
 
-      setSpellIcon(widget, currentSpell.icon)
-      widget.item:setTooltip(currentSpell.name or currentSpell.id or '')
-      widget.text:setText(currentSpell.name or '')
+        setSpellIcon(widget, currentSpell.icon)
+        local tooltip = buildSpellTooltip(widget.spellData)
+        widget.item:setTooltip(tooltip)
+        widget:setTooltip(tooltip)
+        widget.text:setText(currentSpell.name or '')
+      end
+    elseif config.type == TYPE.SPELL then
+      widget.type = TYPE.BLANK
+      widget.item:setOn(false)
     elseif config.type == TYPE.TEXT then
       widget.text:setText(config.sayText or "")
     end
@@ -986,6 +1265,8 @@ function setupButton(widget)
 
   widget.onMouseRelease = function(self, mousePos, mouseButton)
     if mouseButton == MouseRightButton then 
+      local previousFocus = getFocusedWidget()
+
       local menu = g_ui.createWidget('PopupMenu')
       menu:setGameMenu(true)
       menu:addOption(tr('Assign Spell'), function() assignSpell(widget) end)
@@ -995,6 +1276,9 @@ function setupButton(widget)
         menu:addSeparator()
         menu:addOption(tr('Clear Action'), function() resetSlot(widget) end)
       end
+      connect(menu, { onDestroy = function()
+        restoreFocus(previousFocus)
+      end })
       menu:display(mousePos)
     elseif mouseButton == MouseLeftButton then
       if self.callback then self.callback() end
@@ -1320,8 +1604,9 @@ function assignSpell(widget)
           fLevel:setColor(playerLevel < sLevel and '#FF0000' or '#00FF00')
         end
 
-        details:getChildById('spellDescription'):setText('Descrição: ' .. (spell.description or '...'))
-        details:getChildById('spellChakra'):setText('Chakra: ' .. (spell.mana or 0))
+        details:getChildById('spellDescription'):setText(
+          tr('Description:') .. '\n' .. Spells.getLocalizedDescription(spell.id, spell.description))
+        details:getChildById('spellChakra'):setText('Mana: ' .. (spell.mana or 0))
         details:getChildById('spellCooldown'):setText(string.format('Cooldown: %.1fs', (tonumber(spell.cooldown) or 0) / 1000))
       end
 
@@ -1363,20 +1648,13 @@ function assignSpell(widget)
       local hotkey = ""
       if settings[widgetId] then hotkey = settings[widgetId].hotkey or "" end
 
-      -- Monta as palavras: Magia + espaço + " + Texto
-      local finalWords = s.words
-      if extraText ~= "" then
-          -- O segredo para o servidor não dar "Offline" é esse espaço e aspas
-          finalWords = finalWords .. ' "' .. extraText
-      end
-
       settings[widgetId] = {
         type = TYPE.SPELL,
         hotkey = hotkey,
         spellData = {
           id = s.id,
           name = s.name,
-          words = finalWords, 
+          words = s.words,
           param = extraText,
           cooldown = tonumber(s.cooldown) or 0,
           icon = tonumber(s.icon),
@@ -1402,10 +1680,12 @@ function assignSpell(widget)
 end
 
 function assignHotkey(widget)
+  local previousFocus = getFocusedWidget()
   destroyAssignWindows()
 
   -- create window
   window = g_ui.loadUI('hotkey', g_ui.getRootWidget())
+  if not window then return end
   window:show()
   window:raise()
   window:focus()
@@ -1434,6 +1714,15 @@ function assignHotkey(widget)
     return true
   end
 
+  local closeWindow = function()
+    if not window or window:isDestroyed() then return end
+    local hotkeyWindow = window
+    window = nil
+    hotkeyWindow:ungrabKeyboard()
+    hotkeyWindow:destroy()
+    restoreFocus(previousFocus)
+  end
+
   local okFunc = function() 
     local hotkey = window.display:getText()
     local widgetId = widget:getId()
@@ -1446,7 +1735,7 @@ function assignHotkey(widget)
     currentSettings.hotkey = hotkey
     settings[widgetId] = currentSettings
 
-    window:destroy()
+    closeWindow()
     setupButton(widget)
     save()
   end
@@ -1463,12 +1752,12 @@ function assignHotkey(widget)
     currentSettings.hotkey = hotkey
     settings[widgetId] = currentSettings
   
-    window:destroy()
+    closeWindow()
     setupButton(widget)
     save()
   end
   local closeFunc = function() 
-    window:destroy()
+    closeWindow()
     setupButton(widget)
   end
 
@@ -1478,7 +1767,7 @@ function assignHotkey(widget)
 
   local actionbar = widget:getParent():getParent()
   if actionbar.locked then
-    cancelFunc()
+    closeFunc()
   end
 end
 
@@ -1489,38 +1778,19 @@ function setupAction(widget)
 
   -- Criamos a lógica de execução dentro do callback direto para evitar conflitos
   widget.callback = function()
-    if widget.cooldownEvent then return end 
+    if (widget.cooldownTill or 0) > cooldownNow() then return end
 
     if widget.type == TYPE.SPELL and widget.spellData then
       local s = widget.spellData
-      local target = g_game.getAttackingCreature()
-      
       -- Limpa as palavras de possíveis aspas extras para não bugar o talk
-      local cleanWords = s.words:gsub('"', ''):trim()
-      
-      -- HIERARQUIA: 
-      -- 1. Se tem parâmetro manual (digitado no painel), manda ele.
-      -- 2. Se não tem manual, mas tem target, manda o target.
-      -- 3. Se não tem nada, manda a palavra pura.
-      if widget.type == TYPE.SPELL and widget.spellData then
-        local s = widget.spellData
-        local cleanWords = s.words:gsub('"', ''):trim()
-      
-        -- Agora ele SÓ envia parâmetro se existir algo escrito no widget.param
+      local cleanWords = tostring(s.words or ''):gsub('"', ''):trim()
+      if cleanWords ~= '' then
         if s.param and s.param:len() > 0 then
           g_game.talk(cleanWords .. ' "' .. s.param .. '"')
         else
-          -- Se não tem nada escrito, manda a magia pura, sem nome de target.
           g_game.talk(cleanWords)
         end
-
-        local cdValue = tonumber(s.cooldown) or 2000
-        startCooldown(widget, cdValue)
       end
-
-      -- Cooldown
-      local cdValue = tonumber(s.cooldown) or 2000
-      startCooldown(widget, cdValue)
 
     elseif widget.type == TYPE.ITEM then
       local itemId = widget.item:getItemId()
@@ -1547,6 +1817,11 @@ function setupAction(widget)
         local item = Item.create(itemId)
         modules.game_interface.startUseWith(item)
       end
+
+      local itemCooldown = STATIC_ITEMS[itemId]
+      if itemCooldown then
+        startCooldown(widget, itemCooldown.cooldown)
+      end
     
     elseif widget.type == TYPE.TEXT then
        if modules.game_interface.isChatVisible() then
@@ -1568,13 +1843,35 @@ function setupAction(widget)
   end
 end
 
-function onSpellCooldown(iconId, duration)
+function onSpellCooldown(iconId, duration, updateGroupCooldown)
+  iconId = tonumber(iconId)
+  duration = tonumber(duration)
+  if not iconId or not duration or duration <= 0 then return end
+
+  local now = cooldownNow()
+  if updateGroupCooldown ~= false then
+    local spell = getPlayerSpellById(iconId)
+    for _, groupId in ipairs(spell and spell.group or {}) do
+      groupId = tonumber(groupId)
+      local groupName = groupId and cooldownGroupNames[groupId]
+      local groupKey = tostring(groupId)
+      local groupDuration = groupId == 1 and GLOBAL_ATTACK_COOLDOWN_MS or duration
+      if groupName and (groupCooldownEnds[groupKey] or 0) <= now then
+        onSpellGroupCooldown(groupId, groupDuration)
+      end
+    end
+  end
+
+  clearCooldownConfirmation('S', iconId)
+  local spellKey = tostring(iconId)
+  spellCooldownEnds[spellKey] = now + duration
   for i=1,9 do
     local actionbar = actionBars[i]
     if actionbar and actionbar.tabBar then
       for j, child in ipairs(actionbar.tabBar:getChildren()) do
-        if child.type == 2 and child.spellData and child.spellData.id == iconId then
-          startCooldown(child, duration)
+        if child.type == TYPE.SPELL and child.spellData
+            and tonumber(child.spellData.id) == iconId then
+          startCooldown(child, duration, 'S', iconId)
         end
       end
     end
@@ -1582,6 +1879,18 @@ function onSpellCooldown(iconId, duration)
 end
 
 function onSpellGroupCooldown(groupId, duration)
+  groupId = tonumber(groupId)
+  duration = tonumber(duration)
+  if not groupId or not duration or duration <= 0 then return end
+
+  clearCooldownConfirmation('G', groupId)
+  local groupKey = tostring(groupId)
+  groupCooldownEnds[groupKey] = cooldownNow() + duration
+
+  if refreshCooldownGroupPanels then
+    refreshCooldownGroupPanels()
+  end
+
   for i=1,9 do
     local actionbar = actionBars[i]
     if actionbar and actionbar.tabBar then
@@ -1589,7 +1898,7 @@ function onSpellGroupCooldown(groupId, duration)
         if child.type == 2 and child.spellData and child.spellData.group then
           for k, group in ipairs(child.spellData.group) do
             if groupId == group then
-              startCooldown(child, duration)
+              startCooldown(child, duration, 'G', groupId)
             end
           end
         end
@@ -1598,10 +1907,83 @@ function onSpellGroupCooldown(groupId, duration)
   end
 end
 
-function startCooldown(widget, duration)
+clearCooldownWidget = function(widget)
   if not widget then return end
+  if widget.cooldownEvent then
+    removeEvent(widget.cooldownEvent)
+    widget.cooldownEvent = nil
+  end
+
+  local cd = widget.cooldownOverlay or widget:recursiveGetChildById('cooldown')
+  if cd then
+    cd:setText('')
+    cd:setPercent(100)
+    cd:setVisible(false)
+  end
+  widget.cooldownStart = nil
+  widget.cooldownTill = nil
+end
+
+function onCooldownStatus(kind, id, remaining)
+  id = tonumber(id)
+  remaining = tonumber(remaining)
+  if not id or not remaining or remaining < 0 then return end
+
+  clearCooldownConfirmation(kind, id)
+
+  if remaining > 0 then
+    if kind == 'G' then
+      onSpellGroupCooldown(id, remaining)
+    elseif kind == 'S' then
+      onSpellCooldown(id, remaining, false)
+    end
+    return
+  end
+
+  if kind == 'G' then
+    local groupKey = tostring(id)
+    groupCooldownEnds[groupKey] = nil
+    if refreshCooldownGroupPanels then
+      refreshCooldownGroupPanels()
+    end
+
+    for i=1,9 do
+      local actionbar = actionBars[i]
+      if actionbar and actionbar.tabBar then
+        for _, child in ipairs(actionbar.tabBar:getChildren()) do
+          if child.type == TYPE.SPELL and child.spellData and child.spellData.group then
+            for _, groupId in ipairs(child.spellData.group) do
+              if tonumber(groupId) == id then
+                clearCooldownWidget(child)
+                break
+              end
+            end
+          end
+        end
+      end
+    end
+  elseif kind == 'S' then
+    local spellKey = tostring(id)
+    spellCooldownEnds[spellKey] = nil
+    for i=1,9 do
+      local actionbar = actionBars[i]
+      if actionbar and actionbar.tabBar then
+        for _, child in ipairs(actionbar.tabBar:getChildren()) do
+          if child.type == TYPE.SPELL and child.spellData
+              and tonumber(child.spellData.id) == id then
+            clearCooldownWidget(child)
+          end
+        end
+      end
+    end
+  end
+end
+
+function startCooldown(widget, duration, confirmationKind, confirmationId)
+  duration = tonumber(duration)
+  if not widget or not duration or duration <= 0 then return end
   
-  local cd = widget:recursiveGetChildById('cooldown')
+  local cd = widget.cooldownOverlay or widget:recursiveGetChildById('cooldown')
   if not cd then return end
 
   if widget.cooldownEvent then 
@@ -1610,35 +1992,71 @@ function startCooldown(widget, duration)
   end
 
   cd:setVisible(true)
-  cd:setPercent(100)
-  
-  -- Tenta pegar o tempo do sistema da forma que o seu client permitir
-  local start = (g_clock and g_clock.realMillis and g_clock.realMillis()) or 
-                (os.msec and os.msec()) or 
-                (os.time() * 1000)
+  cd:setPercent(0)
+
+  local now = cooldownNow()
+  local start = now
+  local finish = now + duration
+  widget.cooldownStart = start
+  widget.cooldownTill = finish
   
   local function update()
-    local now = (g_clock and g_clock.realMillis and g_clock.realMillis()) or 
-                (os.msec and os.msec()) or 
-                (os.time() * 1000)
-                
-    local elapsed = now - start
-    local pct = 100 - (elapsed / duration * 100)
+    local now = cooldownNow()
+    local remaining = widget.cooldownTill - now
 
-    if pct > 0 then
-      cd:setPercent(pct)
-      local remaining = math.max(0, (duration - elapsed) / 1000)
-      cd:setText(string.format("%.1f", remaining))
+    if remaining > 0 then
+      cd:setPercent(100 * (1 - remaining / duration))
+      cd:setText(string.format("%.1f", remaining / 1000))
       widget.cooldownEvent = scheduleEvent(update, 30)
     else
-      cd:setPercent(0)
-      cd:setText("")
-      cd:setVisible(false)
       widget.cooldownEvent = nil
+      cd:setPercent(99.9)
+      cd:setText('')
+      if confirmationKind then
+        requestCooldownConfirmation(confirmationKind, confirmationId)
+      else
+        clearCooldownWidget(widget)
+      end
     end
   end
 
   update()
+end
+
+refreshCooldownGroupPanels = function()
+  local topActionbar = getTopCooldownActionbar()
+  local panel = ensureCooldownGroupPanel()
+  local now = cooldownNow()
+
+  if not panel then return end
+  if not topActionbar then
+    panel:setVisible(false)
+    return
+  end
+
+  local position = topActionbar:getPosition()
+  local size = topActionbar:getSize()
+  panel:setPosition({
+    x = position.x + (size.width - 110) / 2,
+    y = position.y - 29
+  })
+  panel:setVisible(true)
+  panel:raise()
+
+  for groupId = 1, 4 do
+    local groupName = cooldownGroupNames[groupId]
+    local icon = panel:getChildById('groupIcon' .. groupName)
+    local overlay = icon and icon:getChildById('cooldown')
+    if icon and overlay then
+      icon.cooldownOverlay = overlay
+      local remaining = (groupCooldownEnds[tostring(groupId)] or 0) - now
+      if remaining > 0 then
+        startCooldown(icon, remaining, 'G', groupId)
+      else
+        clearCooldownWidget(icon)
+      end
+    end
+  end
 end
 
 function updateCooldown(action)
@@ -1674,7 +2092,40 @@ function updateCooldown(action)
   action.cooldownEvent = scheduleEvent(function() updateCooldown(action) end, retry)
 end
 
+function saveProfile(profileIndex)
+  profileIndex = tonumber(profileIndex)
+  if not profileIndex or profileIndex < 1 or profileIndex > 10 then
+    return save()
+  end
+  if settingsProfile ~= profileIndex then
+    return false
+  end
+
+  local profileDir = "/settings/profile_" .. profileIndex
+  if not g_resources.directoryExists("/settings/") then
+    g_resources.makeDir("/settings/")
+  end
+  if not g_resources.directoryExists(profileDir) then
+    g_resources.makeDir(profileDir)
+  end
+
+  local filePath = profileDir .. "/actionbar_v2.json"
+  local status, result = pcall(function() return json.encode(settings, 2) end)
+  if not status then
+    return g_logger.error("Error while saving action bar settings: " .. tostring(result))
+  end
+  if not g_resources.writeFileContents(filePath, result) then
+    return g_logger.error("Could not save action bar settings to " .. filePath .. ".")
+  end
+  return true
+end
+
 function save()
+  local activeProfile = tonumber(g_settings.getNumber("profile")) or 1
+  if settingsProfile ~= activeProfile then
+    return false
+  end
+
   local filePath = ensureSettingsFile()
   if not filePath or filePath == '' then
     return g_logger.error("Cannot save actionbar settings: profile settings path is unavailable.")
@@ -1683,7 +2134,7 @@ function save()
   local status, result = pcall(function() return json.encode(settings, 2) end)
   if not status then
       return g_logger.error(
-                 "Error while saving top bar settings. Data won't be saved. Details: " ..
+                 "Error while saving action bar settings. Data won't be saved. Details: " ..
                      result)
   end
 
@@ -1692,7 +2143,10 @@ function save()
                  "Something went wrong, file is above 100MB, won't be saved")
   end
 
-  g_resources.writeFileContents(filePath, result)
+  if not g_resources.writeFileContents(filePath, result) then
+    return g_logger.error("Could not save action bar settings to " .. filePath .. ".")
+  end
+  return true
 end
 
 function load()
@@ -1701,17 +2155,35 @@ function load()
     return g_logger.error("Cannot load actionbar settings: profile settings path is unavailable.")
   end
 
+  local loadedSuccessfully = false
   if g_resources.fileExists(filePath) then
       local status, result = pcall(function()
           return json.decode(g_resources.readFileContents(filePath))
       end)
-      if not status then
-          return g_logger.error(
-                     "Error while reading top bar settings file. To fix this problem you can delete storage.json. Details: " ..
-                         result)
+      if not status or type(result) ~= "table" then
+          g_logger.error("Error while reading action bar settings file: " .. tostring(result))
+          settings = {}
+      else
+          settings = result
+          loadedSuccessfully = true
       end
-      settings = result
   else
       settings = {}
+      loadedSuccessfully = true
   end
+
+  if type(settings) ~= "table" then
+    settings = {}
+  end
+  if type(settings.bars) ~= "table" then
+    settings.bars = {}
+  else
+    settings.bars = normalizeIndexedMap(settings.bars)
+  end
+  if type(settings.positions) ~= "table" then
+    settings.positions = {}
+  else
+    settings.positions = normalizeIndexedMap(settings.positions)
+  end
+  settingsProfile = loadedSuccessfully and (tonumber(g_settings.getNumber("profile")) or 1) or nil
 end

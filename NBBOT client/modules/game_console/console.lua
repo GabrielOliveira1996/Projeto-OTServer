@@ -95,6 +95,16 @@ local communicationSettings = {
   whitelistedPlayers = {}
 }
 
+local function focusConsoleTextEdit()
+  local gameRootPanel = modules.game_interface and modules.game_interface.getRootPanel()
+  if gameRootPanel then gameRootPanel:focus() end
+  if consolePanel then consolePanel:focus() end
+  if consoleTextEdit then
+    consoleTextEdit:focus()
+    consoleTextEdit:setCursorPos(-1)
+  end
+end
+
 function init()
   local gameRootPanel = modules.game_interface.getRootPanel()
   consolePanel = g_ui.loadUI('console', gameRootPanel)
@@ -129,7 +139,7 @@ function init()
               modules.game_npcdialog.isDialogOpen() then
             modules.game_textmessage.displayFailureMessage('Use os botoes da janela de dialogo.')
             self:clearText()
-            self:focus()
+            focusConsoleTextEdit()
             return true
           end
 
@@ -156,7 +166,7 @@ function init()
           self:clearText()
         end
         
-        self:focus()
+        focusConsoleTextEdit()
         return true 
         
       elseif keyCode == KeyEscape then
@@ -245,6 +255,12 @@ function selectAll(consoleBuffer)
 end
 
 function toggleChat()
+  if consolePanel and not consolePanel:isVisible()
+      and modules.game_interface and modules.game_interface.toggleChatPanel then
+    modules.game_interface.toggleChatPanel()
+    return
+  end
+
   if consoleTextEdit:isVisible() and consoleTextEdit:isFocused() then
     return -- Não faz nada, deixa o onKeyPress cuidar do envio
   end
@@ -271,8 +287,10 @@ function enableChat()
   end
 
   consoleTextEdit:setFocusable(true)
-  consoleTextEdit:focus()
-  consoleTextEdit:setCursorPos(-1)
+  if consolePanel and consolePanel:isVisible() then
+    consolePanel:raise()
+    focusConsoleTextEdit()
+  end
 end
 
 function disableChat()
@@ -286,6 +304,8 @@ function disableChat()
   if root then
     root:focus()
   end
+  local map = gameMapPanel or (root and root:getChildById('gameMapPanel'))
+  if map then map:focus() end
 
   -- 2. Depois ligamos o módulo de andar
   if modules.game_walking then 

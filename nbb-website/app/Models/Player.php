@@ -75,8 +75,13 @@ class Player extends Model
             23 => 'Sakura',
             31  => 'Kiba',
             36 => 'Shino',
-            //41 => 'Hinata',
-            48 => 'Rock Lee'
+            41 => 'Hinata',
+            49 => 'Rock Lee',
+            56 => 'Neji',
+            65 => 'Tenten',
+            70 => 'Shikamaru',
+            75 => 'Chouji',
+            83 => 'Ino'
         ];
 
         return $vocations[$this->vocation] ?? 'Ninja';

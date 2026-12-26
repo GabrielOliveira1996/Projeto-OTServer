@@ -4,19 +4,85 @@ OptionPanel
 
   ComboBox
     id: profile
+    width: 320
     margin-top: 3
     @onOptionChange: modules.client_options.setOption(self:getId(), self.currentIndex)
     @onSetup: |
-      self:addOption("1")
-      self:addOption("2")
-      self:addOption("3")
-      self:addOption("4")
-      self:addOption("5")
-      self:addOption("6")
-      self:addOption("7")
-      self:addOption("8")
-      self:addOption("9")
-      self:addOption("10")
+      local names = modules.client_profiles.getProfileNames()
+      for i = 1, 10 do
+        self:addOption(names[i])
+      end
+      local current = modules.client_options.getOption("profile") or 1
+      self:setCurrentIndex(current)
+
+  Label
+    text: Profile name
+    margin-top: 8
+
+  Panel
+    height: 24
+    margin-top: 3
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+    TextEdit
+      id: profileName
+      width: 250
+      @onSetup: |
+        local index = modules.client_options.getOption("profile") or 1
+        self:setText(modules.client_profiles.getProfileName(index))
+
+    Button
+      id: renameProfile
+      width: 90
+      text: Rename
+      @onClick: |
+        local index = modules.client_options.getOption("profile") or 1
+        local nameWidget = self:getParent():getChildById("profileName")
+        modules.client_profiles.setProfileName(index, nameWidget:getText())
+        local profileCombo = self:getParent():getParent():getChildById("profile")
+        if profileCombo and profileCombo.options and profileCombo.options[index] then
+          profileCombo.options[index].text = modules.client_profiles.getProfileName(index)
+          profileCombo:setText(modules.client_profiles.getProfileName(index))
+        end
+        local copyCombo = self:getParent():getParent():getChildById("copyProfileTarget")
+        if copyCombo and copyCombo.options and copyCombo.options[index] then
+          copyCombo.options[index].text = modules.client_profiles.getProfileName(index) .. " (" .. index .. ")"
+        end
+
+  Panel
+    height: 24
+    margin-top: 5
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+    Label
+      text: Copy to profile:
+      width: 95
+
+    ComboBox
+      id: copyProfileTarget
+      width: 160
+      @onSetup: |
+        for i = 1, 10 do
+          local name = modules.client_profiles.getProfileName(i)
+          self:addOption(name .. " (" .. i .. ")")
+        end
+
+    Button
+      id: copyProfile
+      width: 65
+      text: Copy
+      @onClick: |
+        local source = modules.client_options.getOption("profile") or 1
+        local targetWidget = self:getParent():getChildById("copyProfileTarget")
+        local target = tonumber(targetWidget.currentIndex) or 1
+        if modules.client_options.saveCurrentProfile then
+          modules.client_options.saveCurrentProfile(source)
+        end
+        modules.client_profiles.copyProfile(source, target)
 
   Label
 

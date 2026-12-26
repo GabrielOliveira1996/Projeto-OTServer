@@ -275,6 +275,28 @@ function getTileZoneInfo(pos)
 	return 0
 end
 
+function startKageMarkCountdown(target, expiresAt)
+	if not isCreature(target) or type(expiresAt) ~= "number" then
+		return false
+	end
+
+	local currentExpires = getPlayerStorageValue(target, STORAGE_SHIKAMARU_KAGE_MARK)
+	if currentExpires ~= expiresAt then
+		return false
+	end
+
+	local remaining = expiresAt - os.time()
+	if remaining <= 0 then
+		setPlayerStorageValue(target, STORAGE_SHIKAMARU_KAGE_MARK, -1)
+		setPlayerStorageValue(target, STORAGE_SHIKAMARU_KAGE_MARK_OWNER, -1)
+		return false
+	end
+
+	doSendAnimatedText(getThingPos(target), tostring(remaining) .. "s", 210)
+	addEvent(startKageMarkCountdown, 1000, target, expiresAt)
+	return true
+end
+
 function doShutdown()
 	return doSetGameState(GAMESTATE_SHUTDOWN)
 end
@@ -692,4 +714,105 @@ function doAkamaruAddPoint(cid, attr)
     -- MUITO IMPORTANTE: Verifique se essa função abaixo existe ou se o nome é outro
     doSendAkamaruData(cid) 
     return true
+end
+
+local CHOUJI_PILL_DURATION = 60
+local CHOUJI_PILL_TICKS = 60
+local CHOUJI_PILL_CONFIG = {
+    hourengan = {
+        name = "Hourengan",
+        bonus = 10,
+        totalDamage = 730,
+        storage = 23241,
+        conditionSubId = 23251
+    },
+    kareegan = {
+        name = "Kareegan",
+        bonus = 20,
+        totalDamage = 1330,
+        storage = 23242,
+        conditionSubId = 23252
+    },
+    tongarashigan = {
+        name = "Tongarashigan",
+        bonus = 40,
+        totalDamage = 4260,
+        storage = 23243,
+        conditionSubId = 23253
+    }
+}
+
+local function applyChoujiPillDamage(cid, storage, totalDamage, token, tick)
+    if not isPlayer(cid) or getPlayerStorageValue(cid, storage) ~= token then
+        return
+    end
+
+    if getCreatureHealth(cid) <= 0 then
+        setPlayerStorageValue(cid, storage, -1)
+        return
+    end
+
+    local damage = math.floor(totalDamage * tick / CHOUJI_PILL_TICKS)
+        - math.floor(totalDamage * (tick - 1) / CHOUJI_PILL_TICKS)
+    doCreatureAddHealth(cid, -damage)
+
+    if tick >= CHOUJI_PILL_TICKS then
+        setPlayerStorageValue(cid, storage, -1)
+        return
+    end
+
+    addEvent(applyChoujiPillDamage, 1000, cid, storage, totalDamage, token, tick + 1)
+end
+
+function useChoujiPill(cid, pillName)
+    if not isPlayer(cid) then
+        return false
+    end
+
+    local pill = CHOUJI_PILL_CONFIG[pillName]
+    if not pill then
+        doPlayerSendCancel(cid, "This pill technique is not configured.")
+        return false
+    end
+
+    if getCreatureCondition(cid, CONDITION_ATTRIBUTES, pill.conditionSubId) then
+        doPlayerSendCancel(cid, pill.name .. " is already active.")
+        return false
+    end
+
+    local condition = createConditionObject(CONDITION_ATTRIBUTES)
+    setConditionParam(condition, CONDITION_PARAM_TICKS, CHOUJI_PILL_DURATION * 1000)
+    setConditionParam(condition, CONDITION_PARAM_SUBID, pill.conditionSubId)
+    setConditionParam(condition, CONDITION_PARAM_SKILL_FIST, pill.bonus)
+    setConditionParam(condition, CONDITION_PARAM_SKILL_CLUB, pill.bonus)
+    setConditionParam(condition, CONDITION_PARAM_SKILL_SHIELD, pill.bonus)
+    setConditionParam(condition, CONDITION_PARAM_BUFF, true)
+
+    if not doAddCondition(cid, condition) then
+        doPlayerSendCancel(cid, "The pill's effect could not be applied.")
+        return false
+    end
+
+    local previousToken = getPlayerStorageValue(cid, pill.storage) or 0
+    local token = math.max(os.time(), previousToken) + 1
+    setPlayerStorageValue(cid, pill.storage, token)
+
+    doPlayerSendTextMessage(cid, MESSAGE_STATUS_WARNING,
+        pill.name .. " consumed: +" .. pill.bonus
+        .. " to Fist, Club, and Shielding for 60 seconds. You will suffer "
+        .. pill.totalDamage .. " total self-damage during the effect.")
+    addEvent(applyChoujiPillDamage, 500, cid, pill.storage, pill.totalDamage, token, 1)
+    return true
+end
+
+function clearChoujiPillEffects(cid)
+    if not isPlayer(cid) then
+        return
+    end
+
+    for _, pill in pairs(CHOUJI_PILL_CONFIG) do
+        doRemoveCondition(cid, CONDITION_ATTRIBUTES, pill.conditionSubId)
+        local previousToken = getPlayerStorageValue(cid, pill.storage) or 0
+        setPlayerStorageValue(cid, pill.storage, math.max(os.time(), previousToken) + 1)
+    end
 end

@@ -5,6 +5,12 @@ local config = {
 function onLogin(cid)
     local byakuganToken = getPlayerStorageValue(cid, STORAGE_HINATA_BYAKUGAN_TOKEN)
     setPlayerStorageValue(cid, STORAGE_HINATA_BYAKUGAN_TOKEN, math.max(0, byakuganToken) + 1)
+    local explosiveTagToken = getPlayerStorageValue(cid, STORAGE_TENTEN_EXPLOSIVE_TAG_VOLLEY_TOKEN)
+    setPlayerStorageValue(cid, STORAGE_TENTEN_EXPLOSIVE_TAG_VOLLEY_TOKEN, math.max(0, explosiveTagToken) + 1)
+    local twinRisingDragonsToken = getPlayerStorageValue(cid, STORAGE_TENTEN_TWIN_RISING_DRAGONS_TOKEN)
+    setPlayerStorageValue(cid, STORAGE_TENTEN_TWIN_RISING_DRAGONS_TOKEN, math.max(0, twinRisingDragonsToken) + 1)
+    local twinRisingDragonsEvolutionToken = getPlayerStorageValue(cid, STORAGE_TENTEN_TWIN_RISING_DRAGONS_EVOLUTION_TOKEN)
+    setPlayerStorageValue(cid, STORAGE_TENTEN_TWIN_RISING_DRAGONS_EVOLUTION_TOKEN, math.max(0, twinRisingDragonsEvolutionToken) + 1)
     local kaitenToken = getPlayerStorageValue(cid, STORAGE_HINATA_KAITEN_TOKEN)
     setPlayerStorageValue(cid, STORAGE_HINATA_KAITEN_TOKEN, math.max(0, kaitenToken) + 1)
     local daiKaitenToken = getPlayerStorageValue(cid, STORAGE_HINATA_DAI_KAITEN_TOKEN)
@@ -121,9 +127,18 @@ function onLogin(cid)
     setPlayerStorageValue(cid, STORAGE_HINATA_BYAKUGAN_ACTIVE, -1)
     setPlayerStorageValue(cid, STORAGE_HINATA_SHUGO_RESIST_UNTIL, -1)
     setPlayerStorageValue(cid, STORAGE_HINATA_KAITEN_RESIST_UNTIL, -1)
+    setPlayerStorageValue(cid, STORAGE_NEJI_KAITEN_RESIST_UNTIL, -1)
     local vocation = getPlayerVocation(cid)
+    local level = getPlayerLevel(cid)
+
+    -- Correção de personagens Rock Lee criados com a vocação 48 do antigo cadastro.
+    if vocation == 48 and level == 1 then
+        doPlayerSetVocation(cid, 49)
+        doCreatureChangeOutfit(cid, {lookType = 373, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 0, lookAddons = 0})
+        vocation = 49
+    end
+
     if vocation >= 46 and vocation <= 48 then
-        local level = getPlayerLevel(cid)
         local baseVocation = level >= 250 and 45 or (level >= 180 and 44 or 43)
         doPlayerSetVocation(cid, baseVocation)
     end
@@ -248,6 +263,10 @@ function onLogin(cid)
             setPlayerStorageValue(cid, storage, 0)
         end
     end
+    doRemoveCondition(cid, CONDITION_HASTE, CONDITION_ROCK_LEE_GATE_SUBID)
+    doRemoveCondition(cid, CONDITION_ATTRIBUTES, CONDITION_ROCK_LEE_GATE_SUBID)
+    doRemoveCondition(cid, CONDITION_REGENERATION, CONDITION_ROCK_LEE_GATE_SUBID)
+    doRemoveCondition(cid, CONDITION_OUTFIT, CONDITION_ROCK_LEE_GATE_SUBID)
 
     -- mantem a vocação salva no storage 1992
     --if getPlayerStorageValue(cid, 1992) ~= -1 then

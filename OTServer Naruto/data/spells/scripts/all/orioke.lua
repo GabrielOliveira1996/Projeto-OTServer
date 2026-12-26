@@ -28,7 +28,7 @@ function onCastSpell(cid, var)
     if isCreature(target) then
         -- Ebisu trava de choque
         doCreatureSay(target, "O-O-O QUE E ISSO?! QUE TECNICA VULGAR E ESSA... MEU NARIZ!!!", TALKTYPE_SAY)
-        doSendMagicEffect(getThingPos(target), 0) -- Efeito 0 (geralmente exclamação ou choque)
+        doSendMagicEffect(getThingPos(target), CONST_ME_STUN)
         
         -- Paraliza o Ebisu (tira a velocidade)
         doChangeSpeed(target, -getCreatureSpeed(target)) 

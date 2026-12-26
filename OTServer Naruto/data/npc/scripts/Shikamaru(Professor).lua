@@ -12,20 +12,23 @@ if not npcHandler:isFocused(cid) then
 return false
 end
 
-if msgcontains(msg, 'teach') and getPlayerVocation(cid) == 1 or getPlayerVocation(cid) == 2 or getPlayerVocation(cid) == 3 or getPlayerVocation(cid) == 4 then
+if msgcontains(msg, 'teach') and (getPlayerVocation(cid) == 70 or getPlayerVocation(cid) == 71 or getPlayerVocation(cid) == 72 or getPlayerVocation(cid) == 73 or getPlayerVocation(cid) == 74) then
 doPlayerSendTextMessage(cid, 27, "Para aprender algum jutsu fale 'learn nome do jutsu'.")
 doPlayerSendTextMessage(cid, 27, "Kage Mane No Jutsu(Level 10)")
 doPlayerSendTextMessage(cid, 27, "Kage Kibaku Fuuda(Level 30)")
-doPlayerSendTextMessage(cid, 27, "Primeiro Treinamento(Level 50)")
+doPlayerSendTextMessage(cid, 27, "Primeiro Treinamento(Level 30)")
+doPlayerSendTextMessage(cid, 27, "Kage Koroi(Level 20)")
 doPlayerSendTextMessage(cid, 27, "Kage Nui(Level 50)")
-doPlayerSendTextMessage(cid, 27, "Kage Nui No Kimara(Level 80)")
-doPlayerSendTextMessage(cid, 27, "Kage Mane No Sensha(Level 100)")
-doPlayerSendTextMessage(cid, 27, "Kage Mane No Kibaru(Level 120)")
-doPlayerSendTextMessage(cid, 27, "Treinamento Shippuden(Level 150)")
-doPlayerSendTextMessage(cid, 27, "Kage No Kishashou(Level 150)")
+doPlayerSendTextMessage(cid, 27, "Kagefumi No Jutsu(Level 80)")
+doPlayerSendTextMessage(cid, 27, "Kage Mane Rensa(Level 100)")
+doPlayerSendTextMessage(cid, 27, "Kage Shibari(Level 120)")
+doPlayerSendTextMessage(cid, 27, "Treinamento Shippuden(Level 90)")
+doPlayerSendTextMessage(cid, 27, "Kage Tsugi(Level 150)")
 doPlayerSendTextMessage(cid, 27, "Kage Kishabari No Jutsu(Level 200)")
+doPlayerSendTextMessage(cid, 27, "Kage Yose(Level 250)")
 doPlayerSendTextMessage(cid, 27, "Kage Mane No Yaiba(Level 250)")
-doPlayerSendTextMessage(cid, 27, "Terceiro Treinamento(Level 300)")
+doPlayerSendTextMessage(cid, 27, "Terceiro Treinamento(Level 180)")
+doPlayerSendTextMessage(cid, 27, "Hokage Advisor Treinamento(Level 250)")
 end
 
 if msgcontains(msg, 'learn kage mane no jutsu') and getPlayerLevel(cid) >= 10 then
@@ -38,8 +41,13 @@ doPlayerLearnInstantSpell(cid, "kage kibaku fuuda")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'primeiro treinamento') and getPlayerVocation(cid) == 1 and getPlayerLevel(cid) >= 50 then
-doPlayerSetVocation(cid, 2)
+if msgcontains(msg, 'primeiro treinamento') and getPlayerVocation(cid) == 70 and getPlayerLevel(cid) >= 30 then
+doPlayerSetVocation(cid, 71)
+doSendMagicEffect(getPlayerPosition(cid), 12)
+end
+
+if msgcontains(msg, 'learn kage koroi') and getPlayerLevel(cid) >= 20 then
+doPlayerLearnInstantSpell(cid, "kage koroi")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
@@ -48,8 +56,8 @@ doPlayerLearnInstantSpell(cid, "kage nui")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'learn kage nui no kimara') and getPlayerLevel(cid) >= 80 then
-doPlayerLearnInstantSpell(cid, "kage nui no kimara")
+if msgcontains(msg, 'learn kagefumi no jutsu') and getPlayerLevel(cid) >= 80 then
+doPlayerLearnInstantSpell(cid, "kagefumi no jutsu")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
@@ -58,23 +66,28 @@ doPlayerLearnInstantSpell(cid, "tajuu kage bunshin no jutsu")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'learn kage mane no sensha') and getPlayerLevel(cid) >= 100 then
-doPlayerLearnInstantSpell(cid, "kage mane no sensha")
+if msgcontains(msg, 'learn kage mane rensa') and getPlayerLevel(cid) >= 100 then
+doPlayerLearnInstantSpell(cid, "kage mane rensa")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'learn kage mane no kibaru') and getPlayerLevel(cid) >= 120 then
-doPlayerLearnInstantSpell(cid, "kage mane no kibaru")
+if msgcontains(msg, 'learn kage yose') and getPlayerLevel(cid) >= 250 then
+doPlayerLearnInstantSpell(cid, "kage yose")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'treinamento shippuden') and getPlayerVocation(cid) == 2 and getPlayerLevel(cid) >= 150 then
-doPlayerSetVocation(cid, 3)
+if msgcontains(msg, 'learn kage shibari') and getPlayerLevel(cid) >= 120 then
+doPlayerLearnInstantSpell(cid, "kage shibari")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'learn kage no kishashou') and getPlayerLevel(cid) >= 150 then
-doPlayerLearnInstantSpell(cid, "kage no kishashou")
+if msgcontains(msg, 'treinamento shippuden') and getPlayerVocation(cid) == 71 and getPlayerLevel(cid) >= 90 then
+doPlayerSetVocation(cid, 72)
+doSendMagicEffect(getPlayerPosition(cid), 12)
+end
+
+if msgcontains(msg, 'learn kage tsugi') and getPlayerLevel(cid) >= 150 then
+doPlayerLearnInstantSpell(cid, "kage tsugi")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
@@ -88,8 +101,13 @@ doPlayerLearnInstantSpell(cid, "kage mane no yaiba")
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 
-if msgcontains(msg, 'terceiro treinamento') and getPlayerVocation(cid) == 3 and getPlayerLevel(cid) >= 300 then
-doPlayerSetVocation(cid, 4)
+if msgcontains(msg, 'terceiro treinamento') and getPlayerVocation(cid) == 72 and getPlayerLevel(cid) >= 180 then
+doPlayerSetVocation(cid, 73)
+doSendMagicEffect(getPlayerPosition(cid), 12)
+end
+
+if msgcontains(msg, 'hokage advisor treinamento') and getPlayerVocation(cid) == 73 and getPlayerLevel(cid) >= 250 then
+doPlayerSetVocation(cid, 74)
 doSendMagicEffect(getPlayerPosition(cid), 12)
 end
 return true

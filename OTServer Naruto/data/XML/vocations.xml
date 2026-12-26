@@ -568,38 +568,6 @@
 			fishing="1.1" experience="1.0" />
 	</vocation>
 
-	<!-- Rock Lee Transforms (Eight Inner Gates) -->
-	<!-- LV 35 -->
-	<vocation id="53" name="Rock Lee Third Gate" description="a rock lee third gate"
-		needpremium="0" gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="45"
-		gainmanaticks="1" gainmanaamount="0" manamultiplier="1.1" attackspeed="1600" soulmax="100"
-		gainsoulticks="1" gainsoulamount="2" fromvoc="49" manager="0">
-		<formula meleeDamage="1.9" distDamage="1.0" wandDamage="1.0" magDamage="1.0"
-			magHealingDamage="1.0" defense="1.1" magDefense="1.0" armor="1.0" />
-		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 200 -->
-	<vocation id="54" name="Rock Lee Sixth Gate" description="a rock lee sixth gate"
-		needpremium="0" gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="310"
-		gainmanaticks="1" gainmanaamount="0" manamultiplier="1.1" attackspeed="1400" soulmax="100"
-		gainsoulticks="1" gainsoulamount="3" fromvoc="50" manager="0">
-		<formula meleeDamage="3.0" distDamage="1.2" wandDamage="1.0" magDamage="1.0"
-			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
-		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 300 -->
-	<vocation id="55" name="Rock Lee Seventh Gate" description="a rock lee seventh gate"
-		needpremium="0" gaincap="30" gainhp="30" gainmana="0" gainhpticks="1" gainhpamount="500"
-		gainmanaticks="1" gainmanaamount="0" manamultiplier="1.1" attackspeed="1200" soulmax="100"
-		gainsoulticks="1" gainsoulamount="5" fromvoc="52" manager="0">
-		<formula meleeDamage="4.4" distDamage="1.5" wandDamage="1.0" magDamage="1.0"
-			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
-		<skill fist="1.1" club="1.1" sword="1.1" axe="1.1" distance="1.1" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-
 	<!-- Neji LV 0 -->
 	<vocation id="56" name="Neji" description="a neji" needpremium="0" gaincap="15" gainhp="15"
 		gainmana="15" gainhpticks="1" gainhpamount="7" gainmanaticks="1" gainmanaamount="7"
@@ -636,48 +604,6 @@
 		gainmanaamount="300" manamultiplier="1.3" attackspeed="2000" soulmax="100" gainsoulticks="0"
 		gainsoulamount="0" fromvoc="59" manager="0">
 		<formula meleeDamage="3.1" distDamage="1.3" wandDamage="1.0" magDamage="2.4"
-			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
-		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-
-	<!-- Neji Transforms -->
-	<!-- LV 30 -->
-	<vocation id="60" name="Neji Byakugan" description="a neji byakugan" needpremium="0"
-		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="35" gainmanaticks="1"
-		gainmanaamount="35" manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="0"
-		gainsoulamount="0" fromvoc="56" manager="0">
-		<formula meleeDamage="1.8" distDamage="1.0" wandDamage="1.0" magDamage="1.5"
-			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
-		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 100 -->
-	<vocation id="61" name="Neji Eight Trigrams" description="a neji eight trigrams" needpremium="0"
-		gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="135" gainmanaticks="1"
-		gainmanaamount="135" manamultiplier="1.2" attackspeed="2000" soulmax="100" gainsoulticks="0"
-		gainsoulamount="0" fromvoc="57" manager="0">
-		<formula meleeDamage="2.4" distDamage="1.1" wandDamage="1.0" magDamage="1.9"
-			magHealingDamage="1.0" defense="1.1" magDefense="1.1" armor="1.0" />
-		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 200 -->
-	<vocation id="62" name="Neji Heavenly Rotation" description="a neji heavenly rotation"
-		needpremium="0" gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="245"
-		gainmanaticks="1" gainmanaamount="245" manamultiplier="1.3" attackspeed="2000" soulmax="100"
-		gainsoulticks="0" gainsoulamount="0" fromvoc="58" manager="0">
-		<formula meleeDamage="3.0" distDamage="1.2" wandDamage="1.0" magDamage="2.3"
-			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
-		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 300 -->
-	<vocation id="63" name="Neji Byakugan Supreme" description="a neji byakugan supreme"
-		needpremium="0" gaincap="15" gainhp="15" gainmana="15" gainhpticks="1" gainhpamount="360"
-		gainmanaticks="1" gainmanaamount="360" manamultiplier="1.3" attackspeed="2000" soulmax="100"
-		gainsoulticks="0" gainsoulamount="0" fromvoc="59" manager="0">
-		<formula meleeDamage="3.4" distDamage="1.3" wandDamage="1.0" magDamage="2.6"
 			magHealingDamage="1.0" defense="1.2" magDefense="1.2" armor="1.0" />
 		<skill fist="1.1" club="1.4" sword="1.8" axe="1.8" distance="1.8" shielding="1.1"
 			fishing="1.1" experience="1.0" />
@@ -821,48 +747,6 @@
 		gainmanaticks="1" gainmanaamount="185" manamultiplier="1.1" attackspeed="2000" soulmax="100"
 		gainsoulticks="0" gainsoulamount="0" fromvoc="78" manager="0">
 		<formula meleeDamage="3.5" distDamage="1.3" wandDamage="1.0" magDamage="2.3"
-			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
-		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-
-	<!-- Chouji Transforms (Butterfly Mode por Patamar) -->
-	<!-- LV 35 (Base 74) -->
-	<vocation id="79" name="Chouji Butterfly Mode" description="a chouji butterfly mode"
-		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="55"
-		gainmanaticks="1" gainmanaamount="30" manamultiplier="1.1" attackspeed="2000" soulmax="100"
-		gainsoulticks="0" gainsoulamount="0" fromvoc="75" manager="0">
-		<formula meleeDamage="2.1" distDamage="1.1" wandDamage="1.0" magDamage="1.4"
-			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
-		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 100 (Base 75) -->
-	<vocation id="80" name="Chouji Shippuden Butterfly Mode" description="a chouji shippuden butterfly mode"
-		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="160"
-		gainmanaticks="1" gainmanaamount="90" manamultiplier="1.1" attackspeed="2000" soulmax="100"
-		gainsoulticks="0" gainsoulamount="0" fromvoc="76" manager="0">
-		<formula meleeDamage="2.7" distDamage="1.2" wandDamage="1.0" magDamage="1.9"
-			magHealingDamage="1.0" defense="1.2" magDefense="1.1" armor="1.0" />
-		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 200 (Base 76) -->
-	<vocation id="81" name="Chouji War Butterfly Mode" description="a chouji war butterfly mode"
-		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="290"
-		gainmanaticks="1" gainmanaamount="155" manamultiplier="1.1" attackspeed="2000" soulmax="100"
-		gainsoulticks="0" gainsoulamount="0" fromvoc="77" manager="0">
-		<formula meleeDamage="3.4" distDamage="1.2" wandDamage="1.0" magDamage="2.4"
-			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
-		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
-			fishing="1.1" experience="1.0" />
-	</vocation>
-	<!-- LV 300 (Base 77) -->
-	<vocation id="82" name="Chouji Akimichi Butterfly Mode" description="a chouji akimichi butterfly mode"
-		needpremium="0" gaincap="20" gainhp="20" gainmana="10" gainhpticks="1" gainhpamount="410"
-		gainmanaticks="1" gainmanaamount="220" manamultiplier="1.1" attackspeed="2000" soulmax="100"
-		gainsoulticks="0" gainsoulamount="0" fromvoc="78" manager="0">
-		<formula meleeDamage="4.0" distDamage="1.3" wandDamage="1.0" magDamage="2.8"
 			magHealingDamage="1.0" defense="1.3" magDefense="1.2" armor="1.0" />
 		<skill fist="1.1" club="1.3" sword="1.6" axe="1.5" distance="1.3" shielding="1.1"
 			fishing="1.1" experience="1.0" />

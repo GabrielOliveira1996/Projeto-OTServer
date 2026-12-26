@@ -139,28 +139,29 @@ local function applyControlPreferences()
   local console = modules.game_console
   if not console or not console.consolePanel or not console.consoleTextEdit then return end
 
-  if wasdEnabled then
+  console.consolePanel:setVisible(chatPanelVisible)
+  if wasdEnabled or not chatPanelVisible then
     console.disableChat()
   else
     console.enableChat()
   end
-
-  console.consolePanel:setVisible(chatPanelVisible)
 end
 
 function toggleWasd()
   local console = modules.game_console
-  if not console then return end
+  if not console or not console.consolePanel or not console.consoleTextEdit then return end
 
-  -- Em vez de tentar chamar toggleChat (que pode ser local), 
-  -- chamamos as funções que você já definiu como globais
-  if console.consoleTextEdit:isVisible() then
+  if console.consolePanel:isVisible() and console.consoleTextEdit:isVisible() then
     console.disableChat()
   else
+    chatPanelVisible = true
+    console.consolePanel:setVisible(true)
+    console.consolePanel:raise()
     console.enableChat()
   end
   
   updateWasdButton()
+  saveControlPreferences()
 end
 
 function updateWasdButton()
@@ -189,10 +190,17 @@ function toggleChatPanel()
   if not panel then return end
 
   chatPanelVisible = not panel:isVisible()
-  panel:setVisible(chatPanelVisible)
   if chatPanelVisible then
+    panel:setVisible(true)
     panel:raise()
-    panel:focus()
+    if console.enableChat then
+      console.enableChat()
+    end
+  else
+    if console.disableChat then
+      console.disableChat()
+    end
+    panel:setVisible(false)
   end
   saveControlPreferences()
 end

@@ -81,8 +81,11 @@ function g_tooltip.display(text)
   if not toolTipLabel then return end
 
   toolTipLabel:setText(text)
+  toolTipLabel:setTextWrap(true)
+  toolTipLabel:setTextAlign(AlignLeft)
+  toolTipLabel:setWidth(420)
   toolTipLabel:resizeToText()
-  toolTipLabel:resize(toolTipLabel:getWidth() + 4, toolTipLabel:getHeight() + 4)
+  toolTipLabel:resize(424, math.max(44, toolTipLabel:getHeight() + 12))
   toolTipLabel:show()
   toolTipLabel:raise()
   toolTipLabel:enable()

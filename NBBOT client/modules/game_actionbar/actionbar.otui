@@ -59,7 +59,83 @@ ActionButton < UIButton
   UIProgressRect
     id: cooldown
     anchors.fill: item
+    background-color: #000000aa
+    phantom: true
     visible: false
+
+CooldownGroupBar < Panel
+  size: 110 26
+  padding: 2
+  background-color: #101722dd
+  border-width: 1
+  border-color: #34445a
+  image-source: /data/images/game/spells/cooldown_groups_bar.png
+  image-size: 110 26
+  phantom: true
+
+  UIWidget
+    id: groupIconAttack
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 3
+    size: 22 22
+    !tooltip: tr('Attack')
+    focusable: false
+    phantom: false
+    UIProgressRect
+      id: cooldown
+      anchors.fill: parent
+      background-color: #000000aa
+      phantom: true
+      visible: false
+
+  UIWidget
+    id: groupIconHealing
+    anchors.left: groupIconAttack.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
+    size: 22 22
+    !tooltip: tr('Healing')
+    focusable: false
+    phantom: false
+    UIProgressRect
+      id: cooldown
+      anchors.fill: parent
+      background-color: #000000aa
+      phantom: true
+      visible: false
+
+  UIWidget
+    id: groupIconSupport
+    anchors.left: groupIconHealing.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
+    size: 22 22
+    !tooltip: tr('Support')
+    focusable: false
+    phantom: false
+    UIProgressRect
+      id: cooldown
+      anchors.fill: parent
+      background-color: #000000aa
+      phantom: true
+      visible: false
+
+  UIWidget
+    id: groupIconSpecial
+    anchors.left: groupIconSupport.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
+    size: 22 22
+    !tooltip: tr('Special')
+    focusable: false
+    phantom: false
+    UIProgressRect
+      id: cooldown
+      anchors.fill: parent
+      background-color: #000000aa
+      phantom: true
+      visible: false
 
 Panel
   id: actionBarPanel
